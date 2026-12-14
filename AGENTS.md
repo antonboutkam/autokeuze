@@ -8,6 +8,7 @@ Deze app helpt een particuliere koper aanschaf, maanduitgaven, risico en trekver
 - Houd tmp/autovergelijker_nederland.json en public_html/data/cars.json gelijk. Bewaar eigen invoer bij migraties van browseropslag.
 - Leg bij een marktprijs de bron, datum en overeenkomst in uitvoering, bouwjaar en kilometerstand vast. Onderscheid vraagprijs, uiteindelijke verkoopprijs en geschatte restwaarde. Laat onbekende informatie herkenbaar.
 - Gebruik voor advertentievoorbeelden een individuele advertentie-URL, geobserveerde prijs en peildatum. Een fout bij een bron zegt niets over de verkoopstatus van een auto. Bewaar toegangssleutels en privétransacties buiten public_html.
+- Laat voertuigfoto’s bij voorkeur op de bronserver staan. Bewaar een benodigde lokale kopie als WebP, met behoud van de beeldverhouding, maximaal 500 pixels aan de langste zijde en maximaal 64 KiB per foto.
 
 ## Controleren
 
