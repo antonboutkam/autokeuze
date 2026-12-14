@@ -127,7 +127,7 @@ try {
       history.replaceState(null, '', link)
     }
 
-    setupBudgetEditor(form, () => ({ settings: { ...settings, years }, tow, scenario, mode }),
+    setupBudgetEditor(form, dataset, () => ({ settings: { ...settings, years }, tow, scenario, mode }),
       (next, preference, nextScenario, nextMode) => {
         years = next.years
         settings = { ...next, years: settings.years }

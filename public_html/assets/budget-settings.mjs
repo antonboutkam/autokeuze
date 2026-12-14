@@ -1,4 +1,4 @@
-import { normalizeSettings, provinces, scenarios, settingsFields } from './core.mjs'
+import { activeSettings, normalizeSettings, provinces, scenarios, scenarioSettings, settingsFields } from './core.mjs'
 import { escape, exactMoney, km, money, number } from './view.mjs'
 import { settingInput } from './setting-input.mjs'
 
@@ -44,11 +44,35 @@ export function budgetSummary(active, tow, scenario, mode, settings) {
     scenarios[scenario] + ' scenario, ' + (mode === 'annual' ? 'kosten per jaar' : 'cumulatieve kosten'), ...overrides].join('. ') + '.'
 }
 
-export function setupBudgetEditor(form, getState, apply) {
+export function setupBudgetEditor(form, dataset, getState, apply) {
   const dialog = form.closest('dialog')
   const fields = form.elements
   const group = (name, keys, settings) => {
     form.querySelector('#budget-' + name + '-fields').innerHTML = keys.map(key => settingInput(key, settings)).join('')
+  }
+  function showScenarioValues() {
+    const scenario = fields.scenario.value
+    const defaults = activeSettings({}, dataset, scenario)
+    for (const key of Object.keys(scenarioSettings)) {
+      const input = fields[key]
+      const unit = settingsFields[key][1]
+      const label = input.closest('label')
+      let hint = label.querySelector('small')
+      if (!hint) {
+        hint = document.createElement('small')
+        hint.id = 'budget-default-' + key
+        input.setAttribute('aria-describedby', hint.id)
+        label.append(hint)
+      }
+      const value = defaults[key]
+      const display = value == null ? 'Onbekend' : value.toLocaleString('nl-NL', {
+        minimumFractionDigits: unit.startsWith('€') ? 2 : 0, maximumFractionDigits: 20,
+      })
+      input.placeholder = display
+      hint.textContent = value == null
+        ? `${scenarios[scenario]} heeft geen waarde voor dit veld.`
+        : `Bij leeg veld · ${scenarios[scenario]} · ${display} ${unit}`
+    }
   }
   function updateControls() {
     const finance = fields.finance.value === 'yes'
@@ -74,6 +98,7 @@ export function setupBudgetEditor(form, getState, apply) {
     fields.province.value = settings.province
     fields.scenario.innerHTML = Object.entries(scenarios).map(([key,title]) => '<option value="' + key + '">' + title + '</option>').join('')
     fields.scenario.value = scenario
+    showScenarioValues()
     fields.mode.value = mode
     fields.finance.value = settings.maxBorrow === 0 ? 'no' : 'yes'
     fields.maxBorrow.min = '1'
@@ -88,6 +113,7 @@ export function setupBudgetEditor(form, getState, apply) {
     dialog.scrollTop = 0
   })
   document.querySelector('#cancel-assumptions').addEventListener('click', () => dialog.close())
+  fields.scenario.addEventListener('change', showScenarioValues)
   form.addEventListener('input', updateControls)
   form.addEventListener('submit', event => {
     event.preventDefault()
