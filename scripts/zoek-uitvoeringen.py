@@ -15,7 +15,7 @@ import sys
 import subprocess
 import time
 import unicodedata
-from urllib.parse import urlsplit
+from urllib.parse import urljoin, urlsplit
 
 import requests
 
@@ -80,8 +80,66 @@ def wait_window(db):
         time.sleep(wait)
 
 
+class MarktplaatsPaused(Exception):
+    pass
+
+
+def retry_seconds(value, default):
+    try:
+        return max(2, int(value))
+    except (TypeError, ValueError):
+        try:
+            return max(2, math.ceil(parsedate_to_datetime(value).timestamp()-time.time()))
+        except (TypeError, ValueError, OverflowError, AttributeError):
+            return default
+
+
+def direct_marktplaats(db, params):
+    until = db.execute("SELECT value FROM meta WHERE key='mp_retry'").fetchone()
+    if until and until[0] > time.time():
+        raise MarktplaatsPaused(f'Marktplaats-pauze actief. Hervat over {math.ceil(until[0]-time.time())} seconden.')
+    page_size = 30
+    page = params['page']
+    query = {k:v for k,v in params.items() if k != 'page'}
+    endpoint = MARKET['MP_PUBLIC_SEARCH']
+    response = requests.get(endpoint, params={**query,'limit':page_size,'offset':(page-1)*page_size},
+                            timeout=(8,30), allow_redirects=False)
+    if response.status_code in (403,429) or (response.status_code == 503 and 'Retry-After' in response.headers):
+        delay = retry_seconds(response.headers.get('Retry-After'), 900)
+        with db:
+            db.execute("INSERT OR REPLACE INTO meta VALUES('mp_retry',?)",(math.ceil(time.time()+delay),))
+        raise MarktplaatsPaused(f'Marktplaats antwoordde HTTP {response.status_code}. Hervat na {delay} seconden.')
+    if response.status_code != 200:
+        raise ValueError(f'Marktplaats-zoekpagina antwoordde HTTP {response.status_code}')
+    result = response.json()
+    listings = result['listings']
+    if result.get('hasErrors') or not isinstance(listings,list):
+        raise ValueError('Marktplaats kon de zoekresultaten niet volledig leveren')
+    total = result['totalResultCount']
+    if not listings and total and page == 1:
+        raise ValueError('Marktplaats meldde resultaten maar gaf geen advertenties terug')
+    hits = []
+    for ad in listings:
+        if not isinstance(ad,dict):
+            raise ValueError('Onleesbare Marktplaats-advertentie')
+        if ad.get('reserved') or not ad.get('vipUrl'):
+            continue
+        price = ad.get('priceInfo') or {}
+        cents = price.get('priceCents')
+        attrs = {a['key']:a.get('value') for a in (ad.get('extendedAttributes') or []) + (ad.get('attributes') or [])}
+        hits.append(dict(title=ad.get('title'), description=ad.get('description'),
+                         url=urljoin(endpoint,ad['vipUrl']), price_type=price.get('priceType'),
+                         price_eur=cents/100 if type(cents) is int else None,
+                         year=attrs.get('constructionYear'), mileage_km=attrs.get('mileage'),
+                         fuel=attrs.get('fuel'), sponsored='ADMARKT_CONSOLE' in (ad.get('traits') or [])))
+    pages = math.ceil(total/page_size)
+    if result.get('maxAllowedPageNumber') is not None:
+        pages = min(pages,result['maxAllowedPageNumber'])
+    return {'hits':hits, 'pages':pages, 'received':len(listings)}
+
+
 def search_page(db, cycle, source, params):
-    recipe, field = ('marktplaats.nl/search-listings','listings') if source=='mp' else ('autoscout24.nl/search-cars','cars')
+    recipe = MARKET['MP_PUBLIC_SEARCH'] if source=='mp' else 'autoscout24.nl/search-cars'
     key = json.dumps([recipe,params], sort_keys=True)
     found = db.execute('SELECT result FROM cache WHERE round=? AND query=?',(cycle,key)).fetchone()
     if found:
@@ -90,18 +148,16 @@ def search_page(db, cycle, source, params):
             return saved
         if saved['missing_until'] > time.time():
             raise MissingSearchPath(saved['reason'])
+    if source=='mp':
+        result = direct_marktplaats(db,params)
+        with db:
+            db.execute('INSERT OR REPLACE INTO cache VALUES(?,?,?)',(cycle,key,json.dumps(result)))
+        return result
     while True:
         wait_window(db)
         response = requests.post('https://wield.run/api/v1/run',json={'recipe':recipe,'params':params},timeout=(8,40))
         if response.status_code == 429:
-            value = response.headers.get('Retry-After','3600')
-            try:
-                delay = int(value)
-            except ValueError:
-                try:
-                    delay = parsedate_to_datetime(value).timestamp()-time.time()
-                except (TypeError, ValueError, OverflowError):
-                    delay = 3600
+            delay = retry_seconds(response.headers.get('Retry-After'),3600)
             with db:
                 db.execute("INSERT OR REPLACE INTO meta VALUES('retry',?)",(math.ceil(time.time()+max(2,delay)),))
             continue
@@ -125,7 +181,7 @@ def search_page(db, cycle, source, params):
     if envelope.get('ok') is not True:
         raise ValueError('Zoekdienst: ' + str(envelope.get('error',{}).get('code','onbekende fout')))
     out = envelope['output']
-    hits = out[field]
+    hits = out['cars']
     if not isinstance(hits,list) or not all(isinstance(h,dict) for h in hits):
         raise ValueError('Onleesbare resultatenlijst')
     if not hits and out.get('total',0) and params['page']==1:
@@ -163,7 +219,10 @@ def parameters(row, source):
     fuel,cc,combustion,electric,body = spec
     if source=='mp':
         engine = f'{cc/1000:.1f}' if cc else (f'{electric} kW' if electric else '')
-        return {'query':' '.join(x for x in (make, model, engine, FUELS.get(fuel), body) if x)}
+        params = {'query':' '.join(x for x in (make, model, engine, FUELS.get(fuel), body) if x)}
+        if body != 'kampeerwagen':
+            params['l1CategoryId'] = 91
+        return params
     return {'make':norm(make).replace(' ','-'),'model':norm(model).replace(' ','-'),
             'year_from':min(y[0] for y in years)}
 
@@ -198,7 +257,10 @@ def candidate(hit, row, source):
         if hit.get('price_type') != 'FIXED' or not urlsplit(url).path.startswith(categories):
             return None
         specfuel = spec[0]
-        if specfuel=='electric' and (not re.search(r'\bkwh\b|\b[0-9]+e\b|elektromotor|volledig elektrisch', body,re.I)
+        fuel = norm(hit.get('fuel'))
+        if fuel in ('benzine','diesel','elektrisch') and specfuel in ('petrol','diesel','electric') and fuel != FUELS[specfuel]:
+            return None
+        if specfuel=='electric' and ((fuel != 'elektrisch' and not re.search(r'\bkwh\b|\b[0-9]+e\b|elektromotor|volledig elektrisch', body,re.I))
                                      or re.search(r'\bt[ -]?jet\b|\btdi\b|\bbenzine\b|\bdiesel\b', title,re.I)):
             return None
         model_words = [norm(model)]
@@ -210,6 +272,10 @@ def candidate(hit, row, source):
         year = int(match[1]) if match else None
         mileage = re.search(r'\b(\d{1,3}(?:\.\d{3})+|\d{4,7})\s*km\b',body,re.I)
         km = int(mileage[1].replace('.','')) if mileage else None
+        if re.fullmatch(r'[0-9]{4}', str(hit.get('year'))):
+            year = int(hit['year'])
+        if re.fullmatch(r'[0-9]{1,7}', str(hit.get('mileage_km'))):
+            km = int(hit['mileage_km'])
     else:
         names = {norm(model)}
         if spec[0] == 'electric':
@@ -260,15 +326,16 @@ def scan_market(db, cycle, row, source, pages, pause):
             params.pop('model')
             time.sleep(pause)
             out = search_page(db,cycle,source,{**params,'page':page})
-        seen += len(out['hits'])
+        received = out.get('received',len(out['hits']))
+        seen += received
         for hit in out['hits']:
             item = candidate(hit,row,source)
             if item:
                 found[item['url']] = item
-        if not out['hits'] or (out['pages'] and page>=out['pages']) or page==pages:
+        if not received or (out['pages'] is not None and page>=out['pages']) or page==pages:
             break
         time.sleep(pause)
-    return dict(query=params, pages=page, inspected=seen, candidates=list(found.values()), includes_camper_ads=row[3][4]=='kampeerwagen' and source=='mp')
+    return dict(query=params, route='marktplaats-direct' if source=='mp' else 'wield', pages=page, inspected=seen, candidates=list(found.values()), includes_camper_ads=row[3][4]=='kampeerwagen' and source=='mp')
 
 
 def report(db,cycle,key):
@@ -283,19 +350,24 @@ def run(db, motors, catalogue, args):
         with db:
             db.execute("UPDATE meta SET value=? WHERE key='round'",(cycle,))
     valid = {m[0] for m in motors}
-    done = {r[0] for r in db.execute('SELECT motor FROM step WHERE round=? AND ok=1 GROUP BY motor HAVING count(*)=3',(cycle,))} & valid
+    mp_only = getattr(args,'alleen_marktplaats',False)
+    steps = ('mp',) if mp_only else STEPS
+    condition = "round=? AND source='mp'" if mp_only else "round=?"
+    done = {r[0] for r in db.execute(f'SELECT motor FROM step WHERE {condition} AND ok=1 GROUP BY motor HAVING count(*)=?',
+                                     (cycle,len(steps)))} & valid
     campers = {m[0] for m in motors if m[3][4]=='kampeerwagen'}
     # Older Marktplaats checks discarded the entire camper category. Reuse their saved search pages.
     old_camper_mp = {k for (k,result) in db.execute(
         "SELECT motor,result FROM step WHERE round=? AND source='mp' AND ok=1",(cycle,))
         if k in campers and not json.loads(result).get('includes_camper_ads')}
     done -= old_camper_mp
-    errors = db.execute('SELECT COUNT(*) FROM step WHERE round=? AND ok=0',(cycle,)).fetchone()[0]
-    print(f'Ronde {cycle}: {len(done)}/{len(valid)} volledig afgewerkt, {errors} openstaande bronfouten.',flush=True)
+    errors = db.execute(f'SELECT COUNT(*) FROM step WHERE {condition} AND ok=0',(cycle,)).fetchone()[0]
+    scope = 'voor Marktplaats' if mp_only else 'volledig'
+    print(f'Ronde {cycle}: {len(done)}/{len(valid)} {scope} afgewerkt, {errors} openstaande bronfouten.',flush=True)
     if args.status:
         return
     count = 0
-    failed = {item[0] for item in db.execute('SELECT DISTINCT motor FROM step WHERE round=? AND ok=0',(cycle,))}
+    failed = {item[0] for item in db.execute(f'SELECT DISTINCT motor FROM step WHERE {condition} AND ok=0',(cycle,))}
     order = sorted((m for m in motors if m[0] not in done), key=lambda m: (
         m[0] in campers, m[0] in failed, -sum(y[1] for y in m[4]), m[0]))
     for i,row in enumerate(order,len(done)+1):
@@ -305,7 +377,7 @@ def run(db, motors, catalogue, args):
         count += 1
         print(f'[{i}/{len(motors)}] {row[1]} {row[2]} · {row[3]}',flush=True)
         stages = report(db,cycle,key)
-        for source in STEPS:
+        for source in steps:
             if stages.get(source,{}).get('ok') and not (source=='mp' and key in old_camper_mp):
                 continue
             try:
@@ -343,6 +415,7 @@ def main():
     parser.add_argument('--limiet',type=int,help='Maximum aantal nog te behandelen uitvoeringen in deze aanroep')
     parser.add_argument('--pauze',type=float,default=1,help='Seconden tussen stappen (standaard 1)')
     parser.add_argument('--paginas',type=int,default=1,help='Aantal te doorzoeken resultaatpagina’s per bron en uitvoering (standaard 1)')
+    parser.add_argument('--alleen-marktplaats',action='store_true',help='Zoek rechtstreeks op Marktplaats voor alle openstaande uitvoeringen')
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument('--nieuwe-ronde',action='store_true',help='Start een nieuwe zoekronde en behoud eerdere waarnemingen')
     mode.add_argument('--status',action='store_true',help='Toon voortgang en stop')
@@ -370,6 +443,8 @@ def main():
 if __name__ == '__main__':
     try:
         main()
+    except MarktplaatsPaused as error:
+        sys.exit(f'{error} De voortgang is bewaard. Gebruik hetzelfde commando zonder --nieuwe-ronde.')
     except KeyboardInterrupt:
         print('\nGestopt. Start hetzelfde commando zonder --nieuwe-ronde om verder te gaan.')
         sys.exit(130)

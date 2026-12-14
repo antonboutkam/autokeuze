@@ -44,6 +44,7 @@ PROFILES = {
     'volvo_245_1983_lpg': ('240', [r'\b245\b|240.*station', r'lpg', r'2[., ]1'], 'manual'),
     'vw_id4_2021_pro_performance_import': ('id-4', [r'id[. ]?4', r'pro performance', r'77\s?kwh|204\s?pk|150\s?kw'], ''),
 }
+MP_PUBLIC_SEARCH = 'https://www.marktplaats.nl/lrp/api/search'
 SOURCES = {'mp': 'www.marktplaats.nl', 'as24': 'www.autoscout24.nl'}
 
 
@@ -129,7 +130,7 @@ def public_search(provider, vehicle):
     archive = json.loads((DATA / 'market-examples.json').read_text())
     model_record = archive['models'].get(vehicle['id'], {})
     if provider == 'mp':
-        url = 'https://www.marktplaats.nl/lrp/api/search'
+        url = MP_PUBLIC_SEARCH
         query = model_record.get('marktplaatsQuery') or f"{ident['make']} {ident['model']} {year}"
         params = dict(l1CategoryId=91, query=query, limit=10)
         result = requests.get(url, params=params, timeout=16, allow_redirects=False)
