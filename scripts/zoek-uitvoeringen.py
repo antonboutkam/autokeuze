@@ -60,7 +60,7 @@ def initialize(db):
     """)
 
 
-class UnsupportedModel(Exception):
+class MissingSearchPath(ValueError):
     pass
 
 
@@ -85,7 +85,11 @@ def search_page(db, cycle, source, params):
     key = json.dumps([recipe,params], sort_keys=True)
     found = db.execute('SELECT result FROM cache WHERE round=? AND query=?',(cycle,key)).fetchone()
     if found:
-        return json.loads(found[0])
+        saved = json.loads(found[0])
+        if 'missing_until' not in saved:
+            return saved
+        if saved['missing_until'] > time.time():
+            raise MissingSearchPath(saved['reason'])
     while True:
         wait_window(db)
         response = requests.post('https://wield.run/api/v1/run',json={'recipe':recipe,'params':params},timeout=(8,40))
@@ -102,13 +106,20 @@ def search_page(db, cycle, source, params):
                 db.execute("INSERT OR REPLACE INTO meta VALUES('retry',?)",(math.ceil(time.time()+max(2,delay)),))
             continue
         break
-    if response.status_code == 502 and source == 'as24' and 'model' in params:
+    if response.status_code == 502 and source == 'as24':
         try:
             error = response.json().get('error', {})
         except ValueError:
             error = {}
-        if error.get('code') == 'expect_failed' and 'redirect' in error.get('message','').lower():
-            raise UnsupportedModel()
+        message = error.get('message','').lower()
+        if error.get('code') == 'expect_failed' and ('redirect' in message or 'http 404' in message):
+            reason = 'HTTP 404' if 'http 404' in message else 'doorverwijzing'
+            query = ' / '.join(params[k] for k in ('make','model') if k in params)
+            reason = f'AutoScout24-zoekpagina voor {query} niet beschikbaar ({reason})'
+            with db:
+                db.execute('INSERT OR REPLACE INTO cache VALUES(?,?,?)',(cycle,key,json.dumps(
+                    {'missing_until':time.time()+3600, 'reason':reason})))
+            raise MissingSearchPath(reason)
     response.raise_for_status()
     envelope = response.json()
     if envelope.get('ok') is not True:
@@ -121,7 +132,7 @@ def search_page(db, cycle, source, params):
         raise ValueError('De bron meldde resultaten maar gaf geen advertenties terug')
     result = {'hits':[{k:h[k] for k in FIELDS if k in h} for h in hits], 'pages':out.get('pages')}
     with db:
-        db.execute('INSERT INTO cache VALUES(?,?,?)',(cycle,key,json.dumps(result)))
+        db.execute('INSERT OR REPLACE INTO cache VALUES(?,?,?)',(cycle,key,json.dumps(result)))
     return result
 
 
@@ -183,7 +194,8 @@ def candidate(hit, row, source):
     year = km = None
     brand = norm(ALIASES.get(make,make))
     if source=='mp':
-        if hit.get('price_type') != 'FIXED' or not urlsplit(url).path.startswith('/v/auto-s/'):
+        categories = ('/v/auto-s/', '/v/caravans-en-kamperen/campers/') if spec[4]=='kampeerwagen' else ('/v/auto-s/',)
+        if hit.get('price_type') != 'FIXED' or not urlsplit(url).path.startswith(categories):
             return None
         specfuel = spec[0]
         if specfuel=='electric' and (not re.search(r'\bkwh\b|\b[0-9]+e\b|elektromotor|volledig elektrisch', body,re.I)
@@ -240,7 +252,9 @@ def scan_market(db, cycle, row, source, pages, pause):
     for page in range(1,pages+1):
         try:
             out = search_page(db,cycle,source,{**params,'page':page})
-        except UnsupportedModel:
+        except MissingSearchPath:
+            if 'model' not in params:
+                raise
             if page != 1:
                 raise ValueError('Modelzoekpagina is tijdens paginering gewijzigd')
             params.pop('model')
@@ -254,7 +268,7 @@ def scan_market(db, cycle, row, source, pages, pause):
         if not out['hits'] or (out['pages'] and page>=out['pages']) or page==pages:
             break
         time.sleep(pause)
-    return dict(query=params, pages=page, inspected=seen, candidates=list(found.values()))
+    return dict(query=params, pages=page, inspected=seen, candidates=list(found.values()), includes_camper_ads=row[3][4]=='kampeerwagen' and source=='mp')
 
 
 def report(db,cycle,key):
@@ -270,24 +284,29 @@ def run(db, motors, catalogue, args):
             db.execute("UPDATE meta SET value=? WHERE key='round'",(cycle,))
     valid = {m[0] for m in motors}
     done = {r[0] for r in db.execute('SELECT motor FROM step WHERE round=? AND ok=1 GROUP BY motor HAVING count(*)=3',(cycle,))} & valid
+    campers = {m[0] for m in motors if m[3][4]=='kampeerwagen'}
+    # Older Marktplaats checks discarded the entire camper category. Reuse their saved search pages.
+    old_camper_mp = {k for (k,result) in db.execute(
+        "SELECT motor,result FROM step WHERE round=? AND source='mp' AND ok=1",(cycle,))
+        if k in campers and not json.loads(result).get('includes_camper_ads')}
+    done -= old_camper_mp
     errors = db.execute('SELECT COUNT(*) FROM step WHERE round=? AND ok=0',(cycle,)).fetchone()[0]
     print(f'Ronde {cycle}: {len(done)}/{len(valid)} volledig afgewerkt, {errors} openstaande bronfouten.',flush=True)
     if args.status:
         return
     count = 0
     failed = {item[0] for item in db.execute('SELECT DISTINCT motor FROM step WHERE round=? AND ok=0',(cycle,))}
-    order = sorted(enumerate(motors,1), key=lambda entry: entry[1][0] in failed)
-    for i,row in order:
+    order = sorted((m for m in motors if m[0] not in done), key=lambda m: (
+        m[0] in campers, m[0] in failed, -sum(y[1] for y in m[4]), m[0]))
+    for i,row in enumerate(order,len(done)+1):
         key = row[0]
-        if key in done:
-            continue
         if args.limiet and count>=args.limiet:
             break
         count += 1
         print(f'[{i}/{len(motors)}] {row[1]} {row[2]} · {row[3]}',flush=True)
         stages = report(db,cycle,key)
         for source in STEPS:
-            if stages.get(source,{}).get('ok'):
+            if stages.get(source,{}).get('ok') and not (source=='mp' and key in old_camper_mp):
                 continue
             try:
                 result = find_photo(row,catalogue) if source=='foto' else scan_market(db,cycle,row,source,args.paginas,args.pauze)

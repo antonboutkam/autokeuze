@@ -43,3 +43,35 @@ class SearchTest(unittest.TestCase):
             report=json.loads((Path(work)/(motor[0]+'.json')).read_text())
             self.assertTrue(all(step['ok'] for step in report['steps'].values()))
         db.close()
+
+    def test_camper_category_is_only_used_for_campers(self):
+        camper = ['b'*16,'ADRIA','COMPACT DL',['diesel',2184,103,None,'kampeerwagen'],[[2019,2]]]
+        hit = dict(title='Adria Compact DL uit 2019', price_eur=49500, price_type='FIXED',
+                   url='https://www.marktplaats.nl/v/caravans-en-kamperen/campers/m123456789-test')
+        self.assertIsNotNone(scan.candidate(hit,camper,'mp'))
+        self.assertIsNone(scan.candidate(dict(hit,title='Toyota Aygo 1.0 2010'),motor,'mp'))
+
+    def test_missing_model_uses_make_and_caches_missing_paths(self):
+        db = sqlite3.connect(':memory:')
+        scan.initialize(db)
+        missing = SimpleNamespace(status_code=502,json=lambda:{'error':{'code':'expect_failed','message':'AutoScout24 Nederland answered HTTP 404'}})
+        with patch.object(scan.requests,'post',return_value=missing) as request:
+            for _ in range(2):
+                with self.assertRaisesRegex(scan.MissingSearchPath,'toyota niet beschikbaar'):
+                    scan.scan_market(db,1,motor,'as24',1,0)
+            self.assertEqual(request.call_count,2)
+            self.assertNotIn('model',request.call_args.kwargs['json']['params'])
+        db.close()
+
+    def test_popular_passenger_car_goes_before_camper_and_resume_keeps_all(self):
+        camper = ['b'*16,'ADRIA','COMPACT',['diesel',2184,103,None,'kampeerwagen'],[[2019,100]]]
+        small = ['c'*16,'TOYOTA','MODEL',['petrol',999,51,None,'sedan'],[[2010,1]]]
+        args = SimpleNamespace(nieuwe_ronde=False,status=False,limiet=1,paginas=1,pauze=0)
+        db = sqlite3.connect(':memory:')
+        scan.initialize(db)
+        def search(db,cycle,row,source,pages,pause):
+            return dict(candidates=[],inspected=0,pages=1,includes_camper_ads=row[3][4]=='kampeerwagen' and source=='mp')
+        with tempfile.TemporaryDirectory() as work, patch.object(scan,'REPORTS',Path(work)), patch.object(scan,'find_photo',return_value={'photo':None}) as photos, patch.object(scan,'scan_market',side_effect=search):
+            for _ in range(4): scan.run(db,[camper,small,motor],{},args)
+            self.assertEqual([x.args[0][0] for x in photos.call_args_list],[motor[0],small[0],camper[0]])
+        db.close()
