@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import { activeSettings, annualEconomicCosts, calculateBudget, calculateCost, calculateLoan, defaultSettings, matches, resolveCars, riskRemaining, towing } from '../public_html/assets/core.mjs'
 import { readDataset } from '../public_html/assets/dataset.mjs'
+import { economicBreakdown } from '../public_html/assets/budget-view.mjs'
 import { addRdwEntry } from '../public_html/assets/rdw-entry.mjs'
 
 const raw = JSON.parse(readFileSync(new URL('../public_html/data/cars.example.json', import.meta.url)))
@@ -207,6 +208,29 @@ test('annual economic costs allocate depreciation by month and charge interest a
   near(years[2].annual, annualBase / 2)
   near(years[1].cumulative, years[0].annual + years[1].annual)
   near(years[2].cumulative, cost.total)
+})
+
+test('tooltipbedragen sluiten aan op de gekozen periode, ook bij onbekende posten', () => {
+  const settings = { ...real, years: 2.5, loanMonths: 15, loanFee: 85, monthlyFee: 5 }
+  for (const apr of [8, 0, null]) {
+    const active = { ...settings, apr }
+    const cost = calculateCost(honda, 'realistic', active)
+    const row = {cost, years: annualEconomicCosts(cost, calculateBudget(cost, active))}
+    for (const [period, index, months, total] of [
+      ['monthly', null, 30, cost.monthly], ['annual', 2, 6, row.years[2].annual],
+      ['cumulative', 1, 24, row.years[1].cumulative], ['total', null, 30, cost.total],
+    ]) {
+      const result = economicBreakdown(row, period, index)
+      assert.equal(result.months, months)
+      assert.equal(result.total, total)
+      if (apr == null) {
+        assert.equal(result.items.find(item => item.label === 'Rente').value, null)
+        assert.ok(result.items.find(item => item.label === 'Verzekering').value > 0)
+      } else {
+        near(result.items.reduce((sum, item) => sum + item.value, 0), total)
+      }
+    }
+  }
 })
 
 test('all vehicle scenarios reconcile cumulative economic costs with the existing period total', () => {

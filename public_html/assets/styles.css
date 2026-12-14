@@ -362,6 +362,16 @@ thead .table-photo-button:focus-visible { outline-color: #ffce90; }
 .overview-table tbody .period-total { background: #eaf2f8; }
 .overview-table .linked-car th { box-shadow: inset 3px 0 #df8932, inset -1px 0 #dce3e9; }
 .budget-car { font-size: .93rem; padding: 0; }
+.budget-amount { border: 0; padding: .2rem .1rem; background: transparent; font: inherit; text-decoration: underline dotted #8499a8; text-underline-offset: .24em; cursor: help; font-variant-numeric: tabular-nums; }
+.budget-amount:hover, .budget-amount[aria-expanded="true"] { color: #155486; }
+.cost-tooltip { width: min(335px, calc(100vw - 16px)); max-height: calc(100dvh - 16px); overflow: auto; padding: .7rem .85rem; font-size: .83rem; }
+.cost-tip-photo { margin-bottom: .45rem; }
+.cost-tip-photo img { height: min(105px, 17vh); aspect-ratio: auto; }
+.cost-tip-photo small, .cost-tooltip p { display: block; color: var(--muted); font-size: .75rem; }
+.cost-tooltip dl { margin: .45rem 0 0; }
+.cost-tooltip dl div { display: flex; justify-content: space-between; gap: .75rem; padding: .13rem 0; }
+.cost-tooltip dd { margin: 0; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.cost-tip-total { margin-top: .3rem; border-top: 1px solid var(--line); font-weight: 720; }
 .budget-car-description, .budget-car-warning { display: block; font-size: .73rem; font-weight: 500; color: var(--muted); }
 .budget-car-warning { color: var(--orange-dark); }
 @media (max-width: 760px) {

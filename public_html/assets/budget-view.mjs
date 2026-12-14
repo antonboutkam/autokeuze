@@ -15,6 +15,41 @@ export const budgetCarDescription = car => [car.trim ?? car.model.trim, car.year
 ].filter(Boolean).join(' · ')
 export const monthLabel = months => `${months} ${months === 1 ? 'maand' : 'maanden'}`
 
+const economicLabels = {
+  energy: 'Brandstof en stroom', maintenance: 'Onderhoud, reparaties en banden', tax: 'Motorrijtuigenbelasting',
+  insurance: 'Verzekering', depreciation: 'Afschrijving', interestPaid: 'Rente', monthlyFees: 'Maandelijkse leningkosten', loanFee: 'Afsluitkosten',
+}
+
+export function economicBreakdown(row, period, index) {
+  const {cost, years} = row
+  let periods = years
+  let total = cost.total
+  let title = 'Hele gebruiksperiode'
+  if (period === 'monthly') {
+    total = cost.monthly
+    title = 'Gemiddeld per maand'
+  } else if (period === 'annual' || period === 'cumulative') {
+    periods = period === 'annual' ? [years[index]] : years.slice(0, index + 1)
+    total = years[index][period]
+    title = (period === 'annual' ? 'Jaar ' : 'Tot en met jaar ') + (index + 1)
+  }
+  const months = periods.reduce((sum, year) => sum + year.months, 0)
+  const divisor = period === 'monthly' ? months : 1
+  const items = Object.entries(economicLabels).map(([key, label]) => {
+    const values = periods.map(year => year.items[key])
+    const value = values.some(v => v == null) ? null : values.reduce((sum, v) => sum + v, 0) / divisor
+    return { label, value }
+  })
+  return {title, months, total, items}
+}
+
+export function renderAmountBreakdown(row, period, index) {
+  const {title, months, total, items} = economicBreakdown(row, period, index)
+  const lines = items.map(({label, value}) => `<div><dt>${label}</dt><dd>${amount(value)}</dd></div>`).join('')
+  return `<strong>${escape(name(row.car))}</strong><p>${title} · ${monthLabel(months)}</p>
+    <dl>${lines}<div class="cost-tip-total"><dt>Totaal</dt><dd>${amount(total)}</dd></div></dl>`
+}
+
 export function renderCashBudget(car, cost, budget, scenario) {
   const { opening, years, closing, total } = budget
   const warnings = [

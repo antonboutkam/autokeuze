@@ -366,13 +366,15 @@ export function calculateBudget(cost, settings) {
 export function annualEconomicCosts(cost, budget) {
   let cumulative = 0
   return budget.years.map((year, index) => {
-    const expenses = [cost.running, cost.depreciation, year.interestPaid, year.monthlyFees, budget.opening.loanFee]
-    const annual = expenses.some(amount => amount == null) ? null : (
-      cost.running * year.months + cost.depreciation * year.months / cost.months
-      + year.interestPaid + year.monthlyFees + (index === 0 ? budget.opening.loanFee : 0)
-    )
+    const items = {
+      energy: year.energy, maintenance: year.maintenance, tax: year.tax, insurance: year.insurance,
+      depreciation: cost.depreciation == null ? null : cost.depreciation * year.months / cost.months,
+      interestPaid: year.interestPaid, monthlyFees: year.monthlyFees, loanFee: index === 0 ? budget.opening.loanFee : 0,
+    }
+    const amounts = Object.values(items)
+    const annual = amounts.some(amount => amount == null) ? null : amounts.reduce((sum, amount) => sum + amount, 0)
     cumulative = cumulative == null || annual == null ? null : cumulative + annual
-    return { months: year.months, annual, cumulative }
+    return { months: year.months, annual, cumulative, items }
   })
 }
 

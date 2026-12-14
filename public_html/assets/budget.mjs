@@ -3,14 +3,18 @@ import { databaseCars } from './comparison-db.mjs'
 import { activeSettings, annualEconomicCosts, calculateBudget, calculateCost, defaultSettings, matches, normalizeSettings, resolveCars, scenarios, towing } from './core.mjs'
 import { keys, loadAdjustments, loadDataset } from './saved-data.mjs'
 import { budgetLink, escape, icon, money, name, number, photoTableLabel, vehicleLink } from './view.mjs'
-import { budgetCarDescription, monthLabel, renderCashBudget } from './budget-view.mjs'
+import { budgetCarDescription, monthLabel, renderAmountBreakdown, renderCashBudget } from './budget-view.mjs'
 import { setupPhotoTooltips } from './photo-tooltip.mjs'
 import { loadHistory, ownFocusId, resolveOwnFocus } from './history.mjs'
 
 import { loadOffers, resolveOffers } from './offers.mjs'
 
 const $ = selector => document.querySelector(selector)
-const dismissPhotoTooltip = setupPhotoTooltips()
+const rowsById = new Map()
+const dismissPhotoTooltip = setupPhotoTooltips(button => {
+  const row = rowsById.get(button.closest('tr').dataset.rowId)
+  return renderAmountBreakdown(row, button.dataset.period, Number(button.dataset.year))
+})
 
 function showNotice(message) {
   const notice = $('#budget-notice')
@@ -21,6 +25,10 @@ function showNotice(message) {
 function readStorage(key) {
   try { return JSON.parse(localStorage.getItem(key)) }
   catch { showNotice('Opgeslagen gegevens konden niet worden gelezen. Voor die gegevens gebruiken we de standaardwaarden.'); return null }
+}
+
+function amountButton(value, period, index = '') {
+  return `<button type="button" class="budget-amount" data-period="${period}" data-year="${index}" aria-expanded="false" aria-controls="car-photo-tooltip">${money(value)}</button>`
 }
 
 function renderOverview(rows, mode, linkedId, scenario, totalCount) {
@@ -35,17 +43,17 @@ function renderOverview(rows, mode, linkedId, scenario, totalCount) {
     <div class="table-scroll budget-table overview-table" tabindex="0" role="region" aria-labelledby="overview-budget-title">
       <table><caption class="sr-only">Begrote gebruikskosten per auto over de gekozen periode</caption>
         <thead><tr><th scope="col">Auto</th><th scope="col">Per maand<small>Gemiddeld over de periode</small></th>${headings}${cumulative ? '' : '<th scope="col" class="period-total">Totaal</th>'}</tr></thead>
-        <tbody>${rows.map(({ car, cost, years: periods }) => `<tr${car.id === linkedId ? ' class="linked-car"' : ''}>
+        <tbody>${rows.map(({ car, cost, years: periods }) => `<tr data-row-id="${escape(car.id)}"${car.id === linkedId ? ' class="linked-car"' : ''}>
           <th scope="row">${photoTableLabel(car, {
             label: `<button class="text-button budget-car" type="button" data-car-id="${escape(car.id)}" aria-haspopup="dialog">${escape(name(car))}</button>`,
             detailsHref: vehicleLink(car.id, scenario, cost.months / 12),
           })}<span class="budget-car-description">${escape(car.id === ownFocusId ? 'Historische kostenreferentie · total loss' : budgetCarDescription(car))}</span>${cost.trialPrice ? '<span class="budget-car-warning">Eigen proefprijs</span>' : ''}${cost.residualMismatch ? '<span class="budget-car-warning">Restwaarde voorlopig</span>' : ''}</th>
-          <td>${money(cost.monthly)}</td>
-          ${periods.map((year, index) => `<td${cumulative && index === periods.length - 1 ? ' class="period-total"' : ''}>${money(year[mode])}</td>`).join('')}${cumulative ? '' : `<td class="period-total">${money(cost.total)}</td>`}
+          <td>${amountButton(cost.monthly, 'monthly')}</td>
+          ${periods.map((year, index) => `<td${cumulative && index === periods.length - 1 ? ' class="period-total"' : ''}>${amountButton(year[mode], mode, index)}</td>`).join('')}${cumulative ? '' : `<td class="period-total">${amountButton(cost.total, 'total')}</td>`}
         </tr>`).join('')}</tbody>
       </table>
     </div>
-    <p class="budget-overview-note">Klik op een auto voor de uitsplitsing van de kasuitgaven.</p>
+    <p class="budget-overview-note">Beweeg over een bedrag of tik erop voor de kostenposten. Klik op een auto voor de kasbegroting.</p>
   </section>`
 }
 
@@ -83,7 +91,6 @@ try {
     $('.budget-assumptions').hidden = true
     view.innerHTML = '<p class="empty">De actieve dataset bevat geen auto’s.</p>'
   } else {
-    let rowsById
     let page = 0
     let locate = Boolean(linkedId)
     const reference = cars.find(car => car.id === ownFocusId)
@@ -112,7 +119,8 @@ try {
         const budget = calculateBudget(row.cost, active)
         return {...row, budget, years: annualEconomicCosts(row.cost, budget)}
       })
-      rowsById = new Map(visible.map(row => [row.car.id, row]))
+      rowsById.clear()
+      for (const row of visible) rowsById.set(row.car.id, row)
       $('#budget-pages').hidden = pages <= 1
       $('#budget-prev').disabled = page === 0
       $('#budget-next').disabled = page + 1 >= pages

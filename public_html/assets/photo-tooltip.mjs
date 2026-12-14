@@ -1,9 +1,13 @@
 import { escape } from './view.mjs'
 
-const anchorFor = element => element?.closest?.('.table-photo-label')
+const buttonFor = anchor => anchor.matches('button') ? anchor : anchor.querySelector('.table-photo-button')
 
 export function positionTooltip(tooltip, button) {
   const targetRect = button.getBoundingClientRect()
+  if (tooltip.classList.contains('cost-tooltip')) {
+    const room = Math.max(targetRect.top, window.innerHeight - targetRect.bottom)
+    tooltip.style.maxHeight = Math.max(32, room - 14) + 'px'
+  }
   const { width, height } = tooltip.getBoundingClientRect()
   const availableWidth = document.documentElement.clientWidth
   const left = Math.max(8, Math.min(targetRect.left + (targetRect.width - width) / 2, availableWidth - width - 8))
@@ -13,7 +17,9 @@ export function positionTooltip(tooltip, button) {
   tooltip.style.top = `${top}px`
 }
 
-export function setupPhotoTooltips() {
+export function setupPhotoTooltips(renderAmount) {
+  const selector = renderAmount ? '.table-photo-label, .budget-amount' : '.table-photo-label'
+  const anchorFor = element => element?.closest?.(selector)
   const tooltip = document.createElement('figure')
   tooltip.id = 'car-photo-tooltip'
   tooltip.className = 'car-photo-tooltip'
@@ -25,7 +31,7 @@ export function setupPhotoTooltips() {
   function dismiss() {
     clearTimeout(timer)
     if (!anchor) return
-    const button = anchor.querySelector('.table-photo-button')
+    const button = buttonFor(anchor)
     anchor = null
     pinned = false
     button.setAttribute('aria-expanded', 'false')
@@ -41,16 +47,23 @@ export function setupPhotoTooltips() {
     dismiss()
     anchor = target
     pinned = pin
-    const { photoCaption, photoHref, photoLinkLabel } = anchor.dataset
-    const button = anchor.querySelector('.table-photo-button')
+    const isAmount = anchor.matches('.budget-amount')
+    const photo = isAmount ? anchor.closest('tr').querySelector('.table-photo-label') : anchor
+    const { photoCaption, photoHref, photoLinkLabel } = photo?.dataset ?? {}
+    tooltip.classList.toggle('cost-tooltip', isAmount)
+    tooltip.style.maxHeight = ''
+    const button = buttonFor(anchor)
     button.setAttribute('aria-expanded', 'true')
-    const image = anchor.querySelector('template').innerHTML
-    if (photoHref) tooltip.removeAttribute('role')
+    const image = photo?.querySelector('template')?.innerHTML ?? ''
+    if (photoHref && !isAmount) tooltip.removeAttribute('role')
     else {
       tooltip.setAttribute('role', 'tooltip')
       button.setAttribute('aria-describedby', tooltip.id)
     }
-    tooltip.innerHTML = `${photoHref ? `<a class="photo-link" href="${escape(photoHref)}" aria-label="${escape(photoLinkLabel)}">${image}</a>` : image}<figcaption>${escape(photoCaption)}</figcaption>`
+    if (isAmount) {
+      tooltip.innerHTML = (image ? `<div class="cost-tip-photo">${image}<small>${escape(photoCaption)}</small></div>` : '') + renderAmount(button)
+      tooltip.querySelector('img')?.addEventListener('error', event => { event.target.parentElement.hidden = true })
+    } else tooltip.innerHTML = `${photoHref ? `<a class="photo-link" href="${escape(photoHref)}" aria-label="${escape(photoLinkLabel)}">${image}</a>` : image}<figcaption>${escape(photoCaption)}</figcaption>`
     const parent = anchor.closest('dialog') ?? document.body
     if (tooltip.parentElement !== parent) parent.append(tooltip)
     tooltip.hidden = false
@@ -81,6 +94,7 @@ export function setupPhotoTooltips() {
     if (target) show(target)
   })
   document.addEventListener('focusout', event => {
+    if (event.target === anchor && anchor?.matches('.budget-amount')) { dismiss(); return }
     if (tooltip.contains(event.target) && !tooltip.contains(event.relatedTarget) && !anchor?.contains(event.relatedTarget)) {
       dismiss()
       return
@@ -90,7 +104,7 @@ export function setupPhotoTooltips() {
       && !anchor.matches(':hover') && !tooltip.matches(':hover')) scheduleDismiss()
   })
   document.addEventListener('click', event => {
-    const button = event.target.closest('.table-photo-button')
+    const button = event.target.closest('.table-photo-button, .budget-amount')
     if (!button) { if (!tooltip.contains(event.target)) dismiss(); return }
     const target = anchorFor(button)
     if (target === anchor && pinned) dismiss()
@@ -103,13 +117,13 @@ export function setupPhotoTooltips() {
     if (event.key !== 'Escape' || !anchor) return
     event.preventDefault()
     event.stopPropagation()
-    if (tooltip.contains(document.activeElement)) anchor.querySelector('.table-photo-button').focus({ preventScroll: true })
+    if (tooltip.contains(document.activeElement)) buttonFor(anchor).focus({ preventScroll: true })
     dismiss()
   }, true)
   document.addEventListener('close', event => { if (event.target.contains(anchor)) dismiss() }, true)
-  document.addEventListener('scroll', () => {
-    if (!anchor) return
-    const button = anchor.querySelector('.table-photo-button')
+  document.addEventListener('scroll', event => {
+    if (!anchor || event.target === tooltip) return
+    const button = buttonFor(anchor)
     const rect = button.getBoundingClientRect()
     const scrollArea = button.closest('.table-scroll')?.getBoundingClientRect()
     const inView = rect.bottom > 0 && rect.top < window.innerHeight
