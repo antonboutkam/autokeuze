@@ -1,3 +1,4 @@
+import { setupFieldHelp } from './budget-field-help.mjs'
 import { activeSettings, normalizeSettings, provinces, scenarios, scenarioSettings, settingsFields } from './core.mjs'
 import { escape, exactMoney, km, money, number } from './view.mjs'
 import { settingInput } from './setting-input.mjs'
@@ -45,6 +46,7 @@ export function budgetSummary(active, tow, scenario, mode, settings) {
 }
 
 export function setupBudgetEditor(form, dataset, getState, apply) {
+  const attachFieldHelp = setupFieldHelp(form)
   const dialog = form.closest('dialog')
   const fields = form.elements
   const group = (name, keys, settings) => {
@@ -109,6 +111,7 @@ export function setupBudgetEditor(form, dataset, getState, apply) {
     fields.weight.value = Object.hasOwn(weightNames, tow.minTow) ? String(tow.minTow) : 'custom'
     fields.customKg.value = tow.minTow
     updateControls()
+    attachFieldHelp()
     dialog.showModal()
     dialog.scrollTop = 0
   })

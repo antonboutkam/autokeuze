@@ -2,6 +2,17 @@ import { escape } from './view.mjs'
 
 const anchorFor = element => element?.closest?.('.table-photo-label')
 
+export function positionTooltip(tooltip, button) {
+  const targetRect = button.getBoundingClientRect()
+  const { width, height } = tooltip.getBoundingClientRect()
+  const availableWidth = document.documentElement.clientWidth
+  const left = Math.max(8, Math.min(targetRect.left + (targetRect.width - width) / 2, availableWidth - width - 8))
+  const fitsBelow = targetRect.bottom + height + 12 <= window.innerHeight
+  const top = fitsBelow ? targetRect.bottom + 5 : Math.max(8, targetRect.top - height - 5)
+  tooltip.style.left = `${left}px`
+  tooltip.style.top = `${top}px`
+}
+
 export function setupPhotoTooltips() {
   const tooltip = document.createElement('figure')
   tooltip.id = 'car-photo-tooltip'
@@ -44,18 +55,7 @@ export function setupPhotoTooltips() {
     if (tooltip.parentElement !== parent) parent.append(tooltip)
     tooltip.hidden = false
     if (typeof tooltip.showPopover === 'function') tooltip.showPopover()
-    position(button)
-  }
-
-  function position(button) {
-    const targetRect = button.getBoundingClientRect()
-    const { width, height } = tooltip.getBoundingClientRect()
-    const availableWidth = document.documentElement.clientWidth
-    const left = Math.max(8, Math.min(targetRect.left + (targetRect.width - width) / 2, availableWidth - width - 8))
-    const fitsBelow = targetRect.bottom + height + 12 <= window.innerHeight
-    const top = fitsBelow ? targetRect.bottom + 5 : Math.max(8, targetRect.top - height - 5)
-    tooltip.style.left = `${left}px`
-    tooltip.style.top = `${top}px`
+    positionTooltip(tooltip, button)
   }
 
   function scheduleDismiss() {
@@ -114,7 +114,7 @@ export function setupPhotoTooltips() {
     const scrollArea = button.closest('.table-scroll')?.getBoundingClientRect()
     const inView = rect.bottom > 0 && rect.top < window.innerHeight
       && (!scrollArea || (rect.right > scrollArea.left && rect.left < scrollArea.right && rect.bottom > scrollArea.top && rect.top < scrollArea.bottom))
-    if ((anchor.contains(document.activeElement) || tooltip.contains(document.activeElement)) && inView) position(button)
+    if ((anchor.contains(document.activeElement) || tooltip.contains(document.activeElement)) && inView) positionTooltip(tooltip, button)
     else dismiss()
   }, { capture: true, passive: true })
   window.addEventListener('resize', dismiss)
