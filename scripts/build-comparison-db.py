@@ -106,6 +106,11 @@ def build(root, db=None, history=None):
     examples = json.loads((data/'cars.json').read_bytes())['vehicle_examples']
     existing = json.loads((data/'market-listings.json').read_bytes())['listings']
     observations = json.loads((root/'data/motor-prices.json').read_bytes())
+    scan = root/'data/uitvoeringen.sqlite3'
+    if scan.exists():
+        with sqlite3.connect(scan.resolve().as_uri() + '?mode=ro', uri=True) as db_scan:
+            if db_scan.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='verified'").fetchone():
+                observations.extend(json.loads(row[0]) for row in db_scan.execute('SELECT record FROM verified'))
     feed_path = root/'data/dealer-stock.json'
     feeds = json.loads(feed_path.read_bytes()) if feed_path.exists() else {}
     inventory = {r['url']: r for feed in feeds.values() for r in feed['offers']}

@@ -49,3 +49,18 @@ De tweede opdracht vergelijkt de laatst gepubliceerde voorraad zonder netwerkver
 De [voorraad-API van Auto Duo](https://www.autoduo.nl/api/voorraad) levert één JSON-object met `dealer.name`, `dealer.url`, `count` en de volledige array `vehicles`. Een extra feed moet dezelfde structuur gebruiken. Per beschikbaar voertuig zijn `url` (HTTPS-advertentie bij de dealer), `status` (beschikbaar), `price` (hele euro’s), `priceCurrency` (EUR), `year`, `mileageKm`, `brand`, `model`, `fuel` en `title` nodig. Optioneel zijn `trim`, `powerKw`, `bodyType` en `images` met externe HTTPS-afbeeldingen. Prijs op aanvraag telt apart. De import herkent de statussen verkocht en gereserveerd.
 
 De vraagprijs hoort bij het aangeboden exemplaar. Alleen een eenduidige overeenkomst in merk, model, jaar, aandrijving, carrosserie en vermogen in de RDW-selectie levert een kostenreferentie op. Bij een hybride is het geadverteerde systeemvermogen onvoldoende voor die koppeling. Het trekgewicht van een exemplaar blijft open tot het afzonderlijk is bevestigd.
+
+## Zoekronde per RDW-uitvoering
+
+```bash
+python3 scripts/zoek-uitvoeringen.py
+python3 scripts/zoek-uitvoeringen.py --limiet 5 --pauze 1
+python3 scripts/zoek-uitvoeringen.py --status
+python3 scripts/zoek-uitvoeringen.py --nieuwe-ronde --paginas 2
+```
+
+De lijst komt uit de actuele vergelijkingsdatabase-export. Iedere uitvoering heeft een eigen RDW-motor-ID. Het script zoekt een foto in de gelicentieerde modelfotocatalogus en probeert voor ontbrekende foto’s Wikipedia en Wikimedia Commons. Op de detailpagina staat de fotograaf en licentie. De foto blijft op de bronserver.
+
+Daarna zoekt het script via de openbare Wield-zoekdienst bij [Marktplaats](https://wield.run/mcp/marktplaats) en [AutoScout24 Nederland](https://wield.run/apis/autoscout24). Een sleutel is niet nodig. De standaard is één resultaatpagina per bron en één seconde pauze tussen stappen. Gelijke zoekopdrachten worden binnen de ronde hergebruikt. Bij een onbekende AutoScout24-modelslug probeert het script het merk en filtert het de resultaten op het model. Zoekfouten blijven zichtbaar en kunnen bij een volgende run opnieuw worden geprobeerd. Het script respecteert de limiet van 60 Wield-aanvragen per uur en een eventueel langere wachttijd van de bron. Reken voor duizenden uitvoeringen op meerdere dagen.
+
+De voortgang staat in `data/uitvoeringen.sqlite3`. Op iedere doorzochte RDW-motordetailpagina verschijnen de individuele advertentielinks met vraagprijs, controledatum en waar bekend jaar en tellerstand. Een gevonden advertentie kan bij een andere motor of carrosserie horen. Als een zoekresultaat expliciet een Nederlands kenteken en tellerstand bevat, controleert het script merk, model, motor, carrosserie en jaar bij de RDW. Alleen bevestigde prijswaarnemingen gaan bij afronding van de aanroep naar de gewone vergelijkingsdatabase. De zoekronde en gevonden kandidaten zijn lokale gegevens.

@@ -1,3 +1,4 @@
+import { showSearchReport } from './uitvoering-zoekwerk.mjs'
 import { databaseCars } from './comparison-db.mjs'
 import { loadOffers, resolveOffers } from './offers.mjs'
 import { activeSettings, annualEconomicCosts, calculateBudget, calculateCost, maximumAskingPrice, costFields, defaultSettings, normalizeSettings, resolveCars, scenarios, towing } from './core.mjs'
@@ -55,6 +56,7 @@ try {
     years.value = normalizeSettings({ years: Number(query.get('years')) }, settings).years
     document.title = `${name(car)} · Autokeuze`
     $('#vehicle-title').textContent = name(car)
+    showSearchReport(car, $('#uitvoering-zoekwerk')).catch(() => {})
 
     if (car.fromMarket) {
       const link = document.createElement('a')

@@ -9,6 +9,14 @@ python3 -m http.server 8080 --bind 127.0.0.1 --directory public_html
 
 Open http://127.0.0.1:8080/. De demo bevat modelvoorbeelden en een landelijke vergelijkingsselectie. Eigen voertuigen, kostenhistorie en persoonlijke keuzes worden lokaal beheerd. De volledige technische RDW-catalogus kun je apart opbouwen met de instructies hieronder.
 
+## Alle RDW-uitvoeringen nalopen
+
+```bash
+python3 scripts/zoek-uitvoeringen.py
+```
+
+Per motoruitvoering zoekt het script eerst een modelfoto, dan op Marktplaats en dan op AutoScout24. Het bewaart de resultaten na iedere stap. Met Ctrl-C onderbreek je de ronde. Hetzelfde commando gaat verder. Bekijk de [instellingen, voortgang en bronlimieten](docs/marktaanbod.md#zoekronde-per-rdw-uitvoering).
+
 ## Voertuigen zoeken en foto’s toevoegen
 
 Voer deze commando’s uit in de projectmap met Python 3, requests, beautifulsoup4 en Pillow. Installeer ontbrekende pakketten indien nodig via `python3 -m pip install requests beautifulsoup4 Pillow` in een virtuele omgeving.
