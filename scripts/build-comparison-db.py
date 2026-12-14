@@ -77,6 +77,22 @@ def load_profiles(data, manifest, motors):
     return profiles, coverage
 
 
+def dealer_matches(motors, profiles):
+    """One RDW cost reference for the same make, model, year, fuel, body and stated power."""
+    matches = {}
+    for make, model, spec, years in motors:
+        fuel, _, combustion, electric, body = spec
+        power = electric if fuel == 'electric' else combustion
+        if not power or fuel in ('hybrid', 'phev'):
+            continue  # An advertised system power cannot be compared to engine power.
+        ident = motor_id(make, model, spec)
+        for year in years:
+            key = (make.casefold(), model.casefold(), int(year), fuel, body.casefold(), power)
+            if (ident, int(year)) in profiles:
+                matches[key] = None if key in matches else ident
+    return matches
+
+
 def mysql_snapshot(data=None):
     command = ['php', str(ROOT/'scripts/comparison-mysql.php'), 'export' if data is None else 'import']
     return subprocess.run(command, input=None if data is None else rdw.compact(data),
@@ -90,6 +106,9 @@ def build(root, db=None, history=None):
     examples = json.loads((data/'cars.json').read_bytes())['vehicle_examples']
     existing = json.loads((data/'market-listings.json').read_bytes())['listings']
     observations = json.loads((root/'data/motor-prices.json').read_bytes())
+    feed_path = root/'data/dealer-stock.json'
+    feeds = json.loads(feed_path.read_bytes()) if feed_path.exists() else {}
+    inventory = {r['url']: r for feed in feeds.values() for r in feed['offers']}
     # Include advertised configurations (and years) outside the popularity selection
     # only when they can be independently recovered from the original RDW blocks.
     by_key = {(m, n, tuple(k)): years for m, n, k, years in motors}
@@ -114,13 +133,19 @@ def build(root, db=None, history=None):
         con.executemany('INSERT INTO motor_year VALUES (?,?,?,?,?,?,?,?,?,?)',
             [(ident, year, count, *stats) for (ident,year), (count, largest, *stats) in profiles.items()])
         con.executemany('INSERT OR REPLACE INTO example VALUES (?,?)', [(e['id'], json.dumps(e)) for e in examples])
+        matches = dealer_matches(motors, profiles) if inventory else {}
         latest = {}
-        for record in [*existing, *observations]:
+        for record in [*existing, *observations, *inventory.values()]:
             ident = motor_id(record['make'], record['model'], record['motor']) if 'motor' in record else None
+            if 'vehicle' in record:
+                v = record['vehicle']
+                match = (v['make'].casefold(), v['model'].casefold(), record['year'], v['fuel'],
+                         (v['body'] or '').casefold(), v['power'])
+                ident = matches.get(match)
             con.execute('INSERT OR REPLACE INTO price_observation VALUES (?,?,?,?,?,?,?,?,?)',
                 (record['url'],record['observed_at'],record['source'],record.get('vehicle_id'),ident,record['year'],
                  record['price_eur'],record['odometer_km'],json.dumps(record,ensure_ascii=False)))
-            if ident and (ident,record['year']) in profiles:
+            if 'vehicle' in record or (ident and (ident,record['year']) in profiles):
                 url = record['url']
                 if url not in latest or latest[url][0] < record['observed_at']:
                     latest[url] = (record['observed_at'],ident,record['year'])
@@ -147,11 +172,13 @@ def build(root, db=None, history=None):
             r = json.loads(row)
             offers.append(dict(id='stock-'+hashlib.sha256(url.encode()).hexdigest()[:16],motor=ident,year=year,
                 source=r['source'],title=r['title'],price=r['price_eur'],km=r['odometer_km'],url=url,date=day,braked=r['braked'],unbraked=r['unbraked']))
+            if 'vehicle' in r:
+                offers[-1]['vehicle'] = r['vehicle']
         content = rdw.compact(dict(date=manifest['date'], motors=list(catalog.values()), offers=offers))
         # Commit before publishing; the atomic export is independently readable during a rebuild.
         con.commit()
         rdw.publish_file(data/'comparison.json',content)
-    print(f'{len(catalog)} motoren, {len(profiles)} bouwjaarcombinaties, {len(offers)} extra occasions op exact RDW-profiel.')
+    print(f'{len(catalog)} motoren, {len(profiles)} bouwjaarcombinaties, {len(offers)} gepubliceerde occasions.')
 
 
 if __name__ == '__main__':

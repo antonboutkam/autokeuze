@@ -133,7 +133,7 @@ export function card(row, selected, dataset) {
   const dated = dateState(car.checkedAt, dataset.staleAfterDays)
   const caveats = [cost.overBorrow && 'Boven leenlimiet', cost.residualMismatch && 'Restwaarde op referentiebasis', cost.taxMismatch && 'MRB voor andere provincie', dated && `Peildatum ${dated.toLowerCase()}`].filter(Boolean)
   return `<article class="car-card">${modelPhoto(car, detailsHref)}
-    <div class="card-head"><span class="fuel-pill ${fuel}">${icon(fuelIcon)} ${fuels[fuel]}</span><span class="record-type">${owned ? 'Mijn auto' : car.kind === 'listing' ? 'Advertentie' : car.fromDatabase ? 'RDW-profiel' : 'Voorbeeld'}</span></div>
+    <div class="card-head"><span class="fuel-pill ${fuel}">${icon(fuelIcon)} ${escape(fuels[fuel] ?? car.model.fuelLabel ?? 'Onbekend')}</span><span class="record-type">${owned ? 'Mijn auto' : car.kind === 'listing' ? 'Advertentie' : car.fromDatabase ? 'RDW-profiel' : 'Voorbeeld'}</span></div>
     <h3>${escape(name(car))}</h3>
     <p class="trim" title="${escape(car.trim ?? car.model.trim)}">${escape(car.trim ?? car.model.trim ?? 'Uitvoering onbekend')}</p>
     <p class="car-meta">${condition[car.condition]} <span>·</span> ${car.year ?? 'Bouwjaar onbekend'} <span>·</span> ${km(car.mileageKm)}${owned && car.odometerDate ? ` <span>·</span> ${shortDate(car.odometerDate)}` : ''}</p>
@@ -213,7 +213,7 @@ export function vehicleSummary(row, dataset) {
     cost.residualMismatch && `De gebruikte restwaarde is geraamd voor ${input.residualYears != null ? `${number(input.residualYears)} jaar` : 'een onbekende periode'} en ${input.residualAnnualKm != null ? `${km(input.residualAnnualKm)} per jaar` : 'een onbekend jaarkilometrage'}${input.residualOdometer != null ? `, met een eindstand van ${km(input.residualOdometer)}` : ''}. De uitkomst is voorlopig. Vul hieronder een passende restwaarde in.`,
   ].filter(Boolean)
   return `<div class="vehicle-summary-copy">
-    <div class="detail-intro"><span class="fuel-pill ${car.model.fuel}">${fuels[car.model.fuel]}</span><span>${car.kind === 'owned' ? 'Mijn auto' : car.kind === 'listing' ? 'Advertentie' : car.fromDatabase ? 'RDW-profiel' : 'Hypothetisch voorbeeld'} · ${condition[car.condition]}</span></div>
+    <div class="detail-intro"><span class="fuel-pill ${car.model.fuel}">${escape(fuels[car.model.fuel] ?? car.model.fuelLabel ?? 'Onbekend')}</span><span>${car.kind === 'owned' ? 'Mijn auto' : car.kind === 'listing' ? 'Advertentie' : car.fromDatabase ? 'RDW-profiel' : 'Hypothetisch voorbeeld'} · ${condition[car.condition]}</span></div>
     <p>${escape(car.trim ?? car.model.trim ?? 'Uitvoering onbekend')} · ${car.year ?? 'Bouwjaar onbekend'} · ${km(car.mileageKm)}${car.comparisonBasis === 'as_purchased' ? ' bij aankoop' : ''}</p>
     <p class="small muted">Peildatum ${shortDate(car.checkedAt)}${car.checkedAt && dated ? ` · ${dated}` : ''}</p>
     ${car.url ? `<p><a href="${escape(car.url)}" target="_blank" rel="noopener">Bekijk advertentie</a>${car.location ? ` · ${escape(car.location)}` : ''}${car.availability ? ` · Beschikbaarheid ${escape(car.availability)}` : ''}</p>` : ''}

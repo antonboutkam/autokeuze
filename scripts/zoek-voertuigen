@@ -6,8 +6,13 @@ if [ "$#" -eq 0 ]; then
     exec python3 "$script_dir/market-listings.py" --list-vehicles
 fi
 case "$1" in
+    --alles)
+        shift
+        exec python3 "$script_dir/collect-inventory.py" "$@"
+        ;;
     -h|--help)
         echo "Gebruik: $0 [voertuig-id [--provider mp|as24] [--output bestand.json]]"
+        echo "Volledige voorraad: $0 --alles [--feed bestand-of-url]"
         echo "Zonder argumenten toont het script alle beschikbare zoekprofielen."
         exit 0
         ;;

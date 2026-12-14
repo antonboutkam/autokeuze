@@ -36,3 +36,16 @@ De eerste momentopname is op 14 december 2026 gemaakt door bestaande voorbeeldli
 ## Eén advertentie toevoegen
 
 Gebruik `--url` voor een individueel gevonden advertentieadres, samen met `--provider` en `--vehicle`. Herhalen werkt de bestaande rij bij. Met `--legacy` controleer je de platformlinks uit `market-examples.json`. Als je een nieuwe uitvoering toevoegt aan de catalogus, vul je de herkenningskenmerken in `PROFILES` in het script aan. Gebruik `--output /pad/naar/test.json` om een aparte momentopname te maken.
+
+## Complete voorraden
+
+```bash
+./scripts/zoek-voertuigen --alles
+node scripts/compare-inventory.mjs
+```
+
+De tweede opdracht vergelijkt de laatst gepubliceerde voorraad zonder netwerkverzoeken. Beide opdrachten gebruiken de rekenkern van de website. Voor de eerste opdracht zijn de gebruikelijke lokale RDW-import en MySQL-configuratie nodig.
+
+De [voorraad-API van Auto Duo](https://www.autoduo.nl/api/voorraad) levert één JSON-object met `dealer.name`, `dealer.url`, `count` en de volledige array `vehicles`. Een extra feed moet dezelfde structuur gebruiken. Per beschikbaar voertuig zijn `url` (HTTPS-advertentie bij de dealer), `status` (beschikbaar), `price` (hele euro’s), `priceCurrency` (EUR), `year`, `mileageKm`, `brand`, `model`, `fuel` en `title` nodig. Optioneel zijn `trim`, `powerKw`, `bodyType` en `images` met externe HTTPS-afbeeldingen. Prijs op aanvraag telt apart. De import herkent de statussen verkocht en gereserveerd.
+
+De vraagprijs hoort bij het aangeboden exemplaar. Alleen een eenduidige overeenkomst in merk, model, jaar, aandrijving, carrosserie en vermogen in de RDW-selectie levert een kostenreferentie op. Bij een hybride is het geadverteerde systeemvermogen onvoldoende voor die koppeling. Het trekgewicht van een exemplaar blijft open tot het afzonderlijk is bevestigd.

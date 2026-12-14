@@ -14,6 +14,7 @@ Open http://127.0.0.1:8080/. De demo bevat modelvoorbeelden en een landelijke ve
 Voer deze commando’s uit in de projectmap met Python 3, requests, beautifulsoup4 en Pillow. Installeer ontbrekende pakketten indien nodig via `python3 -m pip install requests beautifulsoup4 Pillow` in een virtuele omgeving.
 
 ```bash
+./scripts/zoek-voertuigen --alles
 ./scripts/zoek-voertuigen
 ./scripts/zoek-voertuigen toyota_aygo_2010_10_comfort
 ./scripts/zoek-voertuigen toyota_aygo_2010_10_comfort --provider mp
@@ -21,6 +22,10 @@ python3 scripts/collect-motor-prices.py --model skoda/fabia --per-model 3
 python3 scripts/listing-photos.py --missing
 python3 scripts/collect-model-photos.py
 ```
+
+Met `./scripts/zoek-voertuigen --alles` haal je per aangesloten voorraadbron alle modellen in één keer op. De eerste bron is de openbare Auto Duo-voorraad in De Kwakel. De import controleert het brontotaal, werkt de lokale MySQL-database en browserexport bij en toont de vijf goedkoopste doorrekenbare advertenties op basis van de datasetinstellingen. De site gebruikt ook je eigen browserinstellingen. Open `index.html?aanbod=advertenties` voor het hele advertentieoverzicht. Eerder waargenomen platformadvertenties tellen mee met hun eigen controledatum. De openbare zoekpagina’s van Marktplaats, AutoScout24 en AutoTrack leveren hier geen integrale landelijke voorraad.
+
+Een actuele voorraad vervangt de vorige voor dezelfde aanbieder. Daardoor verdwijnen verkochte en verwijderde auto’s uit het actieve aanbod en blijven eerdere prijswaarnemingen in MySQL staan. Als een aangevraagde feed onbereikbaar of onvolledig is, stopt de import vóór publicatie. Voor een extra voorraad in hetzelfde JSON-formaat gebruik je `--alles --feed /pad/naar/voorraad.json` of een HTTPS-feed. Geef deze optie eenmaal per extra bron op. Volgende bulkimports verversen alle lokaal opgeslagen bronadressen. Het formaat en de verplichte velden staan in [de bronbeschrijving](docs/marktaanbod.md#complete-voorraden).
 
 Zonder argumenten toont het zoekscript de ondersteunde profielen. Met een profiel doorzoekt het de openbare zoek-API van Marktplaats en de openbare zoekpagina van AutoScout24. Met `--provider mp` of `--provider as24` kies je één bron. Het controleert de detailpagina’s en koppelt de passende advertenties aan het model. Een volledige run ververst ook de fotokoppelingen. Met een lokale databaseconfiguratie en RDW-import wordt ook de landelijke vergelijking herbouwd. Voor een afzonderlijke zoekproef gebruik je `--output /tmp/zoekproef.json`.
 

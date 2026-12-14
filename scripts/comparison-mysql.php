@@ -106,7 +106,8 @@ function exportCatalogue(PDO $db): array
         $record = json_decode($row['record'], true, flags: JSON_THROW_ON_ERROR);
         $offers[] = ['id'=>'stock-' . substr($row['url_hash'], 0, 16), 'motor'=>$row['motor_id'], 'year'=>$row['year'],
             'source'=>$row['provider'], 'title'=>$record['title'], 'price'=>$row['price_eur'], 'km'=>$row['odometer_km'], 'url'=>$row['url'],
-            'date'=>$row['observed_on'], 'braked'=>$record['braked'], 'unbraked'=>$record['unbraked']];
+            'date'=>$row['observed_on'], 'braked'=>$record['braked'], 'unbraked'=>$record['unbraked']]
+            + (isset($record['vehicle']) ? ['vehicle'=>$record['vehicle']] : []);
     }
     $db->commit();
     return ['date'=>$day, 'motors'=>array_values($catalogue), 'offers'=>$offers];

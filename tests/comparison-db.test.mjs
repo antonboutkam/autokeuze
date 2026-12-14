@@ -29,3 +29,16 @@ test('one motor with two years and a priced occasion remains comparable on its s
   assert.equal(calculateCost(offer,'realistic',settings).price,4200)
   assert.equal(calculateCost(profile,'realistic',settings,{price:5000}).trialPrice,false)
 })
+
+test('een geprijsde dealerauto blijft zonder RDW-match vindbaar en houdt onbekende kosten', async () => {
+  const {snapshotCars} = await import('../public_html/assets/comparison-db.mjs')
+  const offer = {id:'stock-demo', motor:null, year:2018, km:80000, price:6000, url:'https://example.org/auto',
+    title:'Demo', source:'Dealer', vehicle:{make:'Merk', model:'Model', fuel:'petrol', image:'https://example.org/foto.jpg'}}
+  const snapshot = {motors:[], offers:[offer]}
+  const [car] = snapshotCars(snapshot)
+  assert.equal(car.price,6000)
+  assert.equal(car.adPhoto.src,offer.vehicle.image)
+  assert.equal(towing(car,900,'braked').status,'unknown')
+  assert.equal(calculateCost(car,'realistic',defaultSettings({defaults:{}})).monthly,null)
+  assert.deepEqual(snapshotCars(snapshot,{},new Set(['ander'])),[])
+})

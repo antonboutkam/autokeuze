@@ -150,7 +150,9 @@ function render() {
   const sort = $('#sort').value
   const inventory = inventoryCars()
   const reference = inventory.find(car => car.id === ownFocusId && car.kind === 'owned')
-  const candidates = inventory.filter(car => car !== reference && (!car.fromMarket || $('#show-offers').checked))
+  const aanbod = $('#aanbod-filter').value
+  const candidates = inventory.filter(car => car !== reference &&
+    (aanbod === 'alles' || (aanbod === 'advertenties') === (car.kind === 'listing')))
   const baseline = reference && rowFor(reference, scenario, filter.minTow, filter.brakeType)
   const active = activeSettings(settings, dataset, scenario)
   let inView = candidates.map(car => rowFor(car, scenario, filter.minTow, filter.brakeType, active, false))
@@ -357,6 +359,7 @@ function bind() {
     $('#settings-dialog').close()
     if (saved) toast('Instellingen opgeslagen in deze browser.')
   })
+  if (new URLSearchParams(location.search).get('aanbod') === 'advertenties') $('#aanbod-filter').value = 'advertenties'
   $('#filter-form').addEventListener('submit', event => event.preventDefault())
   $('#filter-form').addEventListener('input', render)
   $('#towing-form').addEventListener('submit', event => event.preventDefault())
