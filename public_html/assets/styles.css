@@ -284,6 +284,7 @@ thead .table-photo-button:focus-visible { outline-color: #ffce90; }
 .market-results { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(225px, 100%), 1fr)); gap: .6rem; margin: .85rem 0 0; padding: 0; }
 .market-results li { min-width: 0; padding: .72rem; border: 1px solid var(--line); border-radius: 8px; }
 .offer-thumbnail { display: block; margin-bottom: .5rem; }
+#uitvoering-zoekwerk .offer-thumbnail { display: inline-block; vertical-align: middle; width: min(8rem, 28vw); margin: .25rem .5rem .25rem 0; }
 .offer-thumbnail img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: #edf2f6; border-radius: 6px; }
 .market-result-heading { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .4rem; color: var(--muted); font-size: .76rem; }
 .market-context { padding-inline: .35rem; border-radius: 5px; background: #eef2f5; }

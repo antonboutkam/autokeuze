@@ -94,6 +94,25 @@ def retry_seconds(value, default):
             return default
 
 
+def listing_image(ad):
+    pictures = ad.get('pictures')
+    urls = [p.get('mediumUrl') for p in pictures if isinstance(p,dict)] if isinstance(pictures,list) else []
+    if isinstance(ad.get('imageUrls'),list):
+        urls.extend(ad['imageUrls'])
+    for url in urls:
+        if not isinstance(url,str):
+            continue
+        if url.startswith('//'):
+            url = 'https:' + url
+        try:
+            uri = urlsplit(url)
+        except ValueError:
+            continue
+        if uri.scheme == 'https' and uri.netloc == 'images.marktplaats.com' and uri.path.startswith('/api/v1/') and not uri.fragment:
+            return url
+    return None
+
+
 def direct_marktplaats(db, params):
     until = db.execute("SELECT value FROM meta WHERE key='mp_retry'").fetchone()
     if until and until[0] > time.time():
@@ -127,7 +146,7 @@ def direct_marktplaats(db, params):
         price = ad.get('priceInfo') or {}
         cents = price.get('priceCents')
         attrs = {a['key']:a.get('value') for a in (ad.get('extendedAttributes') or []) + (ad.get('attributes') or [])}
-        hits.append(dict(title=ad.get('title'), description=ad.get('description'),
+        hits.append(dict(title=ad.get('title'), description=ad.get('description'), image=listing_image(ad),
                          url=urljoin(endpoint,ad['vipUrl']), price_type=price.get('priceType'),
                          price_eur=cents/100 if type(cents) is int else None,
                          year=attrs.get('constructionYear'), mileage_km=attrs.get('mileage'),
@@ -140,7 +159,8 @@ def direct_marktplaats(db, params):
 
 def search_page(db, cycle, source, params):
     recipe = MARKET['MP_PUBLIC_SEARCH'] if source=='mp' else 'autoscout24.nl/search-cars'
-    key = json.dumps([recipe,params], sort_keys=True)
+    cache_key = [recipe,params,'listing-image-v1'] if source == 'mp' else [recipe,params]
+    key = json.dumps(cache_key, sort_keys=True)
     found = db.execute('SELECT result FROM cache WHERE round=? AND query=?',(cycle,key)).fetchone()
     if found:
         saved = json.loads(found[0])
@@ -297,6 +317,8 @@ def candidate(hit, row, source):
     if year and year not in valid_years:
         return None
     result = dict(title=title,url=url,price_eur=int(price),year=year,odometer_km=km)
+    if source == 'mp' and hit.get('image'):
+        result['image'] = hit['image']
     # Only an expressly identified Dutch registration can establish an exact RDW match.
     plate = re.search(r'\bkenteken\s*[:=]\s*([A-Z0-9]{1,3}-[A-Z0-9]{1,3}-[A-Z0-9]{1,3}|[A-Z0-9]{6})\b',body,re.I)
     if plate and km is not None:
@@ -306,6 +328,8 @@ def candidate(hit, row, source):
                 r = VERIFY(code,year,title,int(price),km,NAMES[source],url)
                 if (r['make'],r['model'],r['motor']) != (make,model,spec) or r['year'] not in valid_years:
                     return None
+                if result.get('image'):
+                    r['image'] = result['image']
                 result['verified'] = r
             except (KeyError, ValueError):
                 pass
@@ -335,7 +359,35 @@ def scan_market(db, cycle, row, source, pages, pause):
         if not received or (out['pages'] is not None and page>=out['pages']) or page==pages:
             break
         time.sleep(pause)
-    return dict(query=params, route='marktplaats-direct' if source=='mp' else 'wield', pages=page, inspected=seen, candidates=list(found.values()), includes_camper_ads=row[3][4]=='kampeerwagen' and source=='mp')
+    return dict(query=params, photos_checked=source=='mp', route='marktplaats-direct' if source=='mp' else 'wield', pages=page, inspected=seen, candidates=list(found.values()), includes_camper_ads=row[3][4]=='kampeerwagen' and source=='mp')
+
+
+def complete_listing_photos(db, cycle, row, previous, pause):
+    # Keep the original price, candidates and date. Match by the stable listing ID even if its title changed.
+    result = {k:v for k,v in previous.items() if k not in ('checked','ok')}
+    page_count = previous['pages']
+    remaining = {MARKET['key']('mp',item['url']):item for item in result['candidates'] if not item.get('image')}
+    for page in range(1,page_count+1):
+        out = search_page(db,cycle,'mp',{**parameters(row,'mp'),'page':page})
+        for hit in out['hits']:
+            if not hit.get('image'):
+                continue
+            try:
+                ident = MARKET['key']('mp',hit['url'])
+            except ValueError:
+                continue
+            item = remaining.pop(ident,None)
+            if item is not None:
+                item['image'] = hit['image']
+                if item.get('verified'):
+                    item['verified']['image'] = hit['image']
+        if not remaining or not out.get('received') or page >= (out.get('pages') or page_count):
+            break
+        if page < page_count:
+            time.sleep(pause)
+    result['photos_checked'] = True
+    result['photos_checked_at'] = stamp()
+    return result
 
 
 def report(db,cycle,key):
@@ -356,11 +408,14 @@ def run(db, motors, catalogue, args):
     done = {r[0] for r in db.execute(f'SELECT motor FROM step WHERE {condition} AND ok=1 GROUP BY motor HAVING count(*)=?',
                                      (cycle,len(steps)))} & valid
     campers = {m[0] for m in motors if m[3][4]=='kampeerwagen'}
-    # Older Marktplaats checks discarded the entire camper category. Reuse their saved search pages.
-    old_camper_mp = {k for (k,result) in db.execute(
-        "SELECT motor,result FROM step WHERE round=? AND source='mp' AND ok=1",(cycle,))
-        if k in campers and not json.loads(result).get('includes_camper_ads')}
-    done -= old_camper_mp
+    old_camper_mp, missing_photos = set(), set()
+    for key, raw in db.execute("SELECT motor,result FROM step WHERE round=? AND source='mp' AND ok=1",(cycle,)):
+        previous = json.loads(raw)
+        if key in campers and not previous.get('includes_camper_ads'):
+            old_camper_mp.add(key)
+        elif previous.get('candidates') and not previous.get('photos_checked'):
+            missing_photos.add(key)
+    done -= old_camper_mp | missing_photos
     errors = db.execute(f'SELECT COUNT(*) FROM step WHERE {condition} AND ok=0',(cycle,)).fetchone()[0]
     scope = 'voor Marktplaats' if mp_only else 'volledig'
     print(f'Ronde {cycle}: {len(done)}/{len(valid)} {scope} afgewerkt, {errors} openstaande bronfouten.',flush=True)
@@ -378,16 +433,28 @@ def run(db, motors, catalogue, args):
         print(f'[{i}/{len(motors)}] {row[1]} {row[2]} · {row[3]}',flush=True)
         stages = report(db,cycle,key)
         for source in steps:
-            if stages.get(source,{}).get('ok') and not (source=='mp' and key in old_camper_mp):
+            photo_update = source == 'mp' and key in missing_photos
+            if stages.get(source,{}).get('ok') and not photo_update and not (source=='mp' and key in old_camper_mp):
                 continue
             try:
-                result = find_photo(row,catalogue) if source=='foto' else scan_market(db,cycle,row,source,args.paginas,args.pauze)
+                if photo_update:
+                    result = complete_listing_photos(db,cycle,row,stages[source],args.pauze)
+                else:
+                    result = find_photo(row,catalogue) if source=='foto' else scan_market(db,cycle,row,source,args.paginas,args.pauze)
                 ok = True
                 summary = ('gevonden' if result.get('photo') else 'geen modelfoto') if source=='foto' else f"{len(result['candidates'])} kandidaat(en) uit {result['inspected']} resultaten"
+                if source == 'mp':
+                    photos = sum(bool(item.get('image')) for item in result['candidates'])
+                    summary += f', {photos} met foto'
             except (requests.RequestException, ValueError, KeyError, TypeError, IndexError) as error:
+                if photo_update:
+                    print(f'  mp: foto-update mislukt, eerdere resultaten behouden: {error}',flush=True)
+                    if args.pauze:
+                        time.sleep(args.pauze)
+                    continue
                 ok, result, summary = False, {'error':str(error)[:250]}, 'bronfout: '+str(error)[:150]
             with db:
-                day = stamp()
+                day = stages[source]['checked'] if photo_update else stamp()
                 for item in result.get('candidates',[]):
                     verified = item.get('verified')
                     if verified:

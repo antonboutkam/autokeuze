@@ -11,7 +11,7 @@ export function loadListingPhotos() {
 }
 
 export function listingPhoto(index, offer) {
-  const src = index?.[offer.url]
+  const src = offer.image ?? index?.[offer.url]
   if (typeof src !== 'string') return null
   try {
     const url = new URL(src)

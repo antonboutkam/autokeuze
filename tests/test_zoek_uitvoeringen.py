@@ -18,6 +18,8 @@ class SearchTest(unittest.TestCase):
         ad = dict(title='Toyota Aygo APK 2027', vipUrl='/v/auto-s/toyota/m123456789-test',
                   priceInfo={'priceCents':245000,'priceType':'FIXED'},
                   attributes=[{'key':'constructionYear','value':'2010'},{'key':'mileage','value':'180000'}])
+        image = '//images.marktplaats.com/api/v1/test.jpg'
+        ad['imageUrls'] = ['https://example.com/other.jpg', image]
         response = SimpleNamespace(status_code=200,json=lambda:dict(listings=[ad],totalResultCount=40))
         with sqlite3.connect(':memory:') as db, patch.object(scan.requests,'get',return_value=response) as get:
             scan.initialize(db)
@@ -28,8 +30,23 @@ class SearchTest(unittest.TestCase):
             self.assertEqual(get.call_args.kwargs['params']['offset'],30)
             self.assertEqual(result['pages'],2)
             item = scan.candidate(result['hits'][0],motor,'mp')
+            self.assertEqual(item['image'],'https:' + image)
             self.assertEqual((item['year'],item['odometer_km'],item['price_eur']),(2010,180000,2450))
             self.assertEqual(db.execute('SELECT COUNT(*) FROM requests').fetchone()[0],0)
+
+    def test_old_step_only_adds_photos_for_matching_ad_ids(self):
+        image = 'https://images.marktplaats.com/api/v1/test.jpg'
+        url = 'https://www.marktplaats.nl/v/auto-s/toyota/m123456789-'
+        old = dict(pages=1,checked='2025-01-02',ok=True,inspected=4,
+                   candidates=[dict(url=url+'old',price_eur=3250),dict(url=url.replace('789','999')+'old')])
+        out = dict(pages=1,received=3,hits=[dict(url=url+'new',price_eur=4000,image=image),
+                                           dict(url='https://example.org/ad',image=image)])
+        with patch.object(scan,'search_page',return_value=out):
+            result = scan.complete_listing_photos(None,1,motor,old,0)
+        self.assertTrue(result['photos_checked'])
+        self.assertEqual(result['candidates'][0], dict(url=url+'old',price_eur=3250,image=image))
+        self.assertNotIn('image',result['candidates'][1])
+        self.assertIsNone(scan.listing_image({'pictures':[None, {'mediumUrl':'https://[bad'}]}))
 
     def test_direct_rate_limit_is_persistent_and_does_not_finish_the_step(self):
         response = SimpleNamespace(status_code=429,headers={'Retry-After':'60'})

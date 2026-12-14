@@ -15,3 +15,10 @@ test('advertentiefoto blijft gekoppeld aan de juiste advertentie en heeft een ei
   assert.equal(listingPhoto({[ad.url]:'https://example.com/image'}, ad),null)
   assert.match(modelPhoto({...car,adPhoto:null}), /Wikimedia Commons/)
 })
+
+test('Marktplaats-zoekresultaat gebruikt de eigen externe hoofdfoto', () => {
+  const ad = {url:'https://www.marktplaats.nl/v/auto-s/toyota/m123456789-aygo', source:'Marktplaats',
+    title:'Toyota Aygo', image:'https://images.marktplaats.com/api/v1/test.jpg'}
+  assert.equal(listingPhoto({},ad).src, ad.image)
+  assert.equal(listingPhoto({}, {...ad, image:'https://example.com/test.jpg'}), null)
+})

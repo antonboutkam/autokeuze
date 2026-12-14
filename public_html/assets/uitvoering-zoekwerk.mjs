@@ -1,4 +1,5 @@
-import { escape, money, km } from './view.mjs'
+import { listingPhoto } from './listing-photos.mjs'
+import { escape, money, km, offerThumbnail } from './view.mjs'
 
 const https = value => {
   try { const u = new URL(value); return u.protocol === 'https:' && !u.username && !u.password ? escape(u.href) : null }
@@ -23,8 +24,12 @@ export async function showSearchReport(car, section) {
     if (!s) { rows.push('<p>Nog niet doorzocht.</p>'); continue }
     rows.push(`<p>${escape(s.checked.slice(0,10))} · ${s.ok ? `${s.pages} pagina(’s), ${s.inspected} resultaten bekeken.` : 'Zoeken mislukt. Deze stap staat nog open.'}</p>`)
     if (!s.ok) continue
-    const links = s.candidates.filter(c => https(c.url)).map(c =>
-      `<li><a href="${https(c.url)}" target="_blank" rel="noopener">${escape(c.title)}</a> · ${money(c.price_eur)} · ${c.year ?? 'bouwjaar onbekend'} · ${km(c.odometer_km)} · ${c.verified ? 'RDW-match bevestigd' : 'uitvoering te controleren'}</li>`)
+    const links = s.candidates.filter(c => https(c.url)).map(c => {
+      const offer = {...c, source:label}
+      offer.adPhoto = listingPhoto(null,offer)
+      const photo = offer.adPhoto ? offerThumbnail(offer) + ' ' : ''
+      return `<li>${photo}<a href="${https(c.url)}" target="_blank" rel="noopener">${escape(c.title)}</a> · ${money(c.price_eur)} · ${escape(c.year ?? 'bouwjaar onbekend')} · ${km(c.odometer_km)} · ${c.verified ? 'RDW-match bevestigd' : 'uitvoering te controleren'}</li>`
+    })
     rows.push(links.length ? '<ul>'+links.join('')+'</ul>' : '<p>Geen passende kandidaat op de bekeken pagina’s.</p>')
   }
   section.innerHTML = '<h2>Zoekresultaten voor deze motoruitvoering</h2>'+rows.join('')

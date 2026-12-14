@@ -177,6 +177,8 @@ def build(root, db=None, history=None):
             r = json.loads(row)
             offers.append(dict(id='stock-'+hashlib.sha256(url.encode()).hexdigest()[:16],motor=ident,year=year,
                 source=r['source'],title=r['title'],price=r['price_eur'],km=r['odometer_km'],url=url,date=day,braked=r['braked'],unbraked=r['unbraked']))
+            if r.get('image'):
+                offers[-1]['image'] = r['image']
             if 'vehicle' in r:
                 offers[-1]['vehicle'] = r['vehicle']
         content = rdw.compact(dict(date=manifest['date'], motors=list(catalog.values()), offers=offers))
