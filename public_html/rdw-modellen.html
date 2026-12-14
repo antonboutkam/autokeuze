@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Motoruitvoeringen zoeken · Autokeuze</title>
+  <link rel="icon" href="data:,"><link rel="stylesheet" href="assets/styles.css">
+  <script type="module" src="assets/rdw-modellen.mjs"></script>
+</head>
+<body>
+  <header class="topbar"><div class="shell topbar-inner">
+    <a class="brand" href="index.html">Autokeuze</a>
+    <nav aria-label="Hoofdnavigatie"><a href="index.html#overzicht">Overzicht</a><a href="begroting.html">Begroting</a></nav>
+  </div></header>
+  <main class="shell rdw-page">
+    <h1>Motoruitvoeringen zoeken</h1>
+    <p id="coverage">De selectie uit de RDW-catalogus wordt geladen…</p>
+    <form class="panel fields rdw-filters" id="motor-filter" role="search">
+      <label>Merk, model of motor<input type="search" name="q" placeholder="Bijv. Škoda Fabia 1.2"></label>
+      <label>Aandrijving<select name="fuel"><option value="">Alle aandrijvingen</option></select></label>
+    </form>
+    <p class="status" id="motor-status" role="status"></p>
+    <div class="rdw-results" id="motors"></div>
+    <nav class="rdw-pagination" id="pages" aria-label="Resultaatpagina’s" hidden>
+      <button class="button outline" id="previous">Vorige</button><span id="page"></span><button class="button outline" id="next">Volgende</button>
+    </nav>
+    <p class="small muted">Zoek je een zeldzame uitvoering of heb je een RDW-code? <a href="rdw.html">Open de volledige technische catalogus</a>.</p>
+  </main>
+</body></html>

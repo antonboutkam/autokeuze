@@ -1,0 +1,11 @@
+#keuzes { padding-block: 2rem; }
+#choices, #results { padding: clamp(1rem, 3vw, 2rem); margin-block: 1rem; }
+#choices fieldset { border: 1px solid #cbd4dd; border-radius: .5rem; padding: 1rem; min-width: 0; }
+#choices [hidden], #keuzes [hidden] { display: none; }
+#choices label:has(input[type=checkbox]) { display: flex; align-items: center; gap: .6rem; }
+#choices input[type=checkbox] { width: auto; }
+.decision-values { margin-block: 1rem; }
+.decision-values > div { display: flex; justify-content: space-between; gap: 1rem; border-bottom: 1px solid #ced7df; padding: .5rem 0; }
+.decision-values dd { text-align: right; font-weight: 650; }
+
+#presets { display: flex; flex-wrap: wrap; gap: .6rem; }

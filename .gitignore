@@ -1,0 +1,14 @@
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.pyc
+/tmp/
+/log/
+/data/*.sqlite*
+/public_html/data/cars.json
+/public_html/data/keuzes.json
+/public_html/data/offer-checks.json
+/public_html/data/rdw/
+/public_html/assets/cars/models/

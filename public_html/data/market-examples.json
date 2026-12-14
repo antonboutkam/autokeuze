@@ -1,0 +1,735 @@
+{
+  "checkedAt": "2026-12-14",
+  "models": {
+    "ford_focus_wagon_2010_18": {
+      "make": "Ford",
+      "model": "Focus Wagon",
+      "year": 2010,
+      "checkedAt": "2026-12-14",
+      "autoscoutPath": "/lst/ford/focus",
+      "filters": {
+        "fregfrom": 2010,
+        "fregto": 2010,
+        "body": "5",
+        "fuel": "B"
+      },
+      "marktplaatsQuery": "ford focus wagon 1.8 limited 2010",
+      "note": "De marktprijs van dit vervangende exemplaar staat los van de historische aanschafprijs van mijn eigen Focus.",
+      "examples": [
+        {
+          "source": "dealer",
+          "url": "https://www.noord-hollandmobiel.nl/tweedehands-auto/ford/focus-wagon-18-limited-airco-cruise-cr-nieuwe-koppeling/23104835",
+          "price": 2499,
+          "year": 2010,
+          "mileageKm": 221960,
+          "title": "Focus Wagon 1.8 Limited 92 kW",
+          "note": "Nescar. Handgeschakelde stationwagen rond de referentiestand.",
+          "context": false,
+          "checkedAt": "2026-12-14"
+        },
+        {
+          "source": "as24",
+          "url": "https://www.autoscout24.nl/aanbod/ford-focus-wagon-1-8-limited-airco-cruise-controle-clima-benzine-zwart-cat_ma29gr15537ge272va263mt636tr480220-c7d53c4d-d154-41a0-8d80-960ab0ea2360",
+          "price": 2499,
+          "year": 2010,
+          "mileageKm": 242965,
+          "title": "Ford Focus Wagon 1.8 Limited AIRCO",
+          "note": "Vergelijkbare handgeschakelde uitvoering en tellerstand.",
+          "context": false,
+          "checkedAt": "2026-12-14"
+        },
+        {
+          "source": "as24",
+          "url": "https://www.autoscout24.nl/aanbod/ford-focus-wagon-1-8-limited-flex-f-benzine-zwart-cat_ma29gr15537ge272va263mt636tr480220-1878eb19-d615-4f4d-8027-6830c127de55",
+          "price": 2950,
+          "year": 2010,
+          "mileageKm": 221632,
+          "title": "Ford Focus Wagon 1.8 Limited Flex.F.",
+          "note": "Vergelijkbare handgeschakelde uitvoering en tellerstand.",
+          "context": false,
+          "checkedAt": "2026-12-14"
+        }
+      ]
+    },
+    "honda_jazz_2014_14": {
+      "make": "Honda",
+      "model": "Jazz",
+      "year": 2014,
+      "autoscoutPath": "/lst/honda/jazz",
+      "filters": {
+        "fregfrom": 2013,
+        "fregto": 2015,
+        "fuel": "B"
+      },
+      "marktplaatsQuery": "honda jazz 2014",
+      "note": "Weinig passende voorbeelden. Een eerder geadverteerde handgeschakelde 1.4 Comfort Plus uit 2014 met 179.262 km stond voor € 6.450. De SI en de 1.2 geven alleen context.",
+      "examples": [
+        {
+          "source": "mp",
+          "url": "https://www.marktplaats.nl/v/auto-s/honda/m2470410482-honda-jazz-1-4-i-vtec-100pk-si",
+          "price": 9950,
+          "year": 2014,
+          "mileageKm": 58066,
+          "title": "Jazz 1.4 i-VTEC SI",
+          "note": "Handgeschakeld, maar een andere uitvoering en circa 92.000 km minder.",
+          "context": true,
+          "checkedAt": "2026-12-14"
+        },
+        {
+          "source": "as24",
+          "url": "https://www.autoscout24.nl/aanbod/honda-jazz-1-2-i-vtec-s-cool-benzine-cat_ma31gr200624ge2004va4925mt7013tr484311-6120b117-6a8f-4878-8128-e2bdfc746fa7",
+          "price": 6250,
+          "year": 2014,
+          "mileageKm": 120000,
+          "title": "1.2 i-VTEC S Cool",
+          "note": "Andere motor (1.2).",
+          "context": true,
+          "checkedAt": "2026-12-14"
+        }
+      ],
+      "checkedAt": "2026-12-14"
+    },
+    "kia_ceed_sw_2019_10": {
+      "make": "Kia",
+      "model": "Ceed Sportswagon",
+      "year": 2019,
+      "autoscoutPath": "/lst/kia/ceed",
+      "filters": {
+        "fregfrom": 2019,
+        "fregto": 2019,
+        "body": "5",
+        "fuel": "B"
+      },
+      "marktplaatsQuery": "kia ceed sportswagon 2019",
+      "note": "Twee DynamicLine-exemplaren met vergelijkbare kilometerstanden.",
+      "examples": [
+        {
+          "source": "as24",
+          "url": "https://www.autoscout24.nl/aanbod/kia-ceed-sportswagon-1-0-t-gdi-dynamicline-benzine-grijs-cat_ma39gr200738ge961va1316mt2407tr482501-e96ec162-a0c2-449c-b62b-dd3742a234cb",
+          "price": 11450,
+          "year": 2019,
+          "mileageKm": 103290,
+          "title": "Sportswagon 1.0 T-GDi DynamicLine",
+          "note": "Bouwjaar, motor en uitvoering sluiten aan.",
+          "context": false,
+          "checkedAt": "2026-12-14"
+        },
+        {
+          "source": "as24",
+          "url": "https://www.autoscout24.nl/aanbod/kia-ceed-sportswagon-1-0-t-gdi-dynamicline-stoel-stuurver-benzine-grijs-cat_ma39gr200738ge961va1316mt2407tr482501-56a9f8b8-b7eb-4f17-80e8-7e669e291d80",
+          "price": 13745,
+          "year": 2019,
+          "mileageKm": 116167,
+          "title": "Sportswagon 1.0 T-GDi DynamicLine",
+          "note": "Circa 11.000 km meer.",
+          "context": false,
+          "checkedAt": "2026-12-14"
+        }
+      ],
+      "checkedAt": "2026-12-14"
+    },
+    "kia_ceed_sw_2020_10_gt": {
+      "make": "Kia",
+      "model": "Ceed Sportswagon",
+      "year": 2020,
+      "autoscoutPath": "/lst/kia/ceed",
+      "filters": {
+        "fregfrom": 2020,
+        "fregto": 2020,
+        "body": "5",
+        "fuel": "B"
+      },
+      "marktplaatsQuery": "kia ceed sportswagon 2020",
+      "note": "Voor de exacte GT-PlusLine is alleen een veel hogere tellerstand gevonden. De twee vergelijkingen met lagere kilometerstand wijken in uitrusting af.",
+      "examples": [
+        {
+          "source": "as24",
+          "url": "https://www.autoscout24.nl/aanbod/kia-ceed-sportswagon-1-0-t-gdi-nap-dab-navi-clima-cruise-pd-benzine-grijs-cat_ma39gr200738ge962va1316mt2407tr481310-231afa1f-c687-475f-9046-aefa5ffd914c",
+          "price": 13500,
+          "year": 2020,
+          "mileageKm": 83684,
+          "title": "Sportswagon 1.0 T-GDi",
+          "note": "Vergelijkbare kilometerstand. GT-PlusLine staat niet vermeld.",
+          "context": false,
+          "checkedAt": "2026-12-14"
+        },
+        {
+          "source": "mp",
+          "url": "https://www.marktplaats.nl/v/auto-s/kia/m2468441110-kia-ceed-sportswagon-1-0-t-gdi-120-pk-gt-line-panoramadak",
+          "price": 14895,
+          "year": 2020,
+          "mileageKm": 110205,
+          "title": "Sportswagon 1.0 T-GDi GT-Line",
+          "note": "GT-Line, circa 25.000 km meer.",
+          "context": false,
+          "checkedAt": "2026-12-14"
+        },
+        {
+          "source": "mp",
+          "url": "https://www.marktplaats.nl/v/auto-s/kia/m2471365294-kia-ceed-sportswagon-1-0-t-gdi-gt-plusline-panorama-gt-l",
+          "price": 10999,
+          "year": 2020,
+          "mileageKm": 242115,
+          "title": "Sportswagon 1.0 T-GDi GT-PlusLine",
+          "note": "Zelfde uitvoering, circa 157.000 km meer.",
+          "context": true,
+          "checkedAt": "2026-12-14"
+        }
+      ],
+      "checkedAt": "2026-12-14"
+    },
+    "skoda_octavia_2018_16tdi": {
+      "make": "Skoda",
+      "model": "Octavia Combi",
+      "year": 2018,
+      "autoscoutPath": "/lst/skoda/octavia",
+      "filters": {
+        "fregfrom": 2017,
+        "fregto": 2019,
+        "body": "5",
+        "fuel": "D"
+      },
+      "marktplaatsQuery": "skoda octavia 2018 1.6 tdi combi",
+      "note": "Eén handgeschakelde 1.6 TDI stationwagen bij vergelijkbare kilometerstand. Ambition Business wijkt in uitrusting af.",
+      "examples": [
+        {
+          "source": "as24",
+          "url": "https://www.autoscout24.nl/aanbod/skoda-octavia-combi-1-6-tdi-greentech-ambition-business-trekhaa-diesel-zwart-cat_ma65gr15222ge293va287mt650tr1133-1bfb3da7-0fed-437f-9ec8-d20f6e106cfb",
+          "price": 9899,
+          "year": 2018,
+          "mileageKm": 176990,
+          "title": "Combi 1.6 TDI Greentech Ambition Business",
+          "note": "Vergelijkbare kilometerstand. Ambition Business in plaats van ClEVer.",
+          "context": false,
+          "checkedAt": "2026-12-14"
+        }
+      ],
+      "checkedAt": "2026-12-14"
+    },
+    "toyota_auris_ts_2018_hybrid": {
+      "make": "Toyota",
+      "model": "Auris Touring Sports",
+      "year": 2018,
+      "autoscoutPath": "/lst/toyota/auris",
+      "filters": {
+        "fregfrom": 2017,
+        "fregto": 2019,
+        "body": "5"
+      },
+      "marktplaatsQuery": "toyota auris touring sports hybrid 2018",
+      "note": "De twee vergelijkingen zijn hybride stationwagens met rijkere uitrusting. Bij de witte Active spreken advertentietitel en carrosserieveld elkaar tegen.",
+      "examples": [
+        {
+          "source": "as24",
+          "url": "https://www.autoscout24.nl/aanbod/toyota-auris-touring-sports-1-8-hybrid-active-aut-navi-nap-elektro-benzine-wit-cat_ma70gr201446ge1209va2084mt3579tr489588-4edb2e13-7b5f-458e-a39f-55658251f368",
+          "price": 14950,
+          "year": 2018,
+          "mileageKm": 110865,
+          "title": "Touring Sports 1.8 Hybrid Active",
+          "note": "De titel noemt Touring Sports en het carrosserieveld noemt hatchback. Controleer de carrosserie.",
+          "context": true,
+          "checkedAt": "2026-12-14"
+        },
+        {
+          "source": "as24",
+          "url": "https://www.autoscout24.nl/aanbod/toyota-auris-touring-sports-1-8-hybrid-style-camera-led-elektro-benzine-blauw-cat_ma70gr201446ge1209va2084mt3579tr489588-3d733f6f-c1ad-49e2-9a55-6ecc3786eaf5",
+          "price": 15999,
+          "year": 2018,
+          "mileageKm": 119734,
+          "title": "Touring Sports 1.8 Hybrid Style",
+          "note": "Andere uitvoering, circa 10.000 km minder.",
+          "context": false,
+          "checkedAt": "2026-12-14"
+        },
+        {
+          "source": "mp",
+          "url": "https://www.marktplaats.nl/v/auto-s/toyota/m2470993462-toyota-auris-touring-sports-1-8-hybr-freestyle-trekhaak",
+          "price": 15995,
+          "year": 2018,
+          "mileageKm": 107000,
+          "title": "Touring Sports 1.8 Hybrid Freestyle",
+          "note": "Andere uitvoering, circa 23.000 km minder.",
+          "context": false,
+          "checkedAt": "2026-12-14"
+        }
+      ],
+      "checkedAt": "2026-12-14"
+    },
+    "toyota_prius_wagon_2015": {
+      "make": "Toyota",
+      "model": "Prius Wagon",
+      "year": 2015,
+      "autoscoutPath": "/lst/toyota/prius%2B",
+      "filters": {
+        "fregfrom": 2014,
+        "fregto": 2016
+      },
+      "marktplaatsQuery": "toyota prius wagon",
+      "note": "Eén Nederlandse zevenzits Aspiration Limited uit 2015. De kilometerstand ligt boven de referentie.",
+      "examples": [
+        {
+          "source": "as24",
+          "url": "https://www.autoscout24.nl/aanbod/toyota-prius+-prius-wagon-1-8-aspiration-pano-navi-camera-elektro-benzine-wit-cat_ma70gr201467ge11057mt12949tr483376-b87242b4-2890-436b-9169-5338e436d066",
+          "price": 13999,
+          "year": 2015,
+          "mileageKm": 210675,
+          "title": "Prius Wagon 1.8 Aspiration",
+          "note": "Aspiration zonder bevestiging van Limited, circa 41.000 km meer.",
+          "context": true,
+          "checkedAt": "2026-12-14"
+        },
+        {
+          "source": "dealer",
+          "url": "https://www.belgiemobiel.be/tweedehands-auto/toyota/prius-wagon-18-aspiration-limited-7-prs/22663068",
+          "price": 16950,
+          "year": 2015,
+          "mileageKm": 194579,
+          "title": "Prius Wagon 1.8 Aspiration Limited 7p.",
+          "note": "Nederlands exemplaar in Heerhugowaard, circa 25.000 km meer.",
+          "context": false,
+          "checkedAt": "2026-12-14"
+        }
+      ],
+      "checkedAt": "2026-12-14"
+    },
+    "hyundai_kona_2020_64": {
+      "make": "Hyundai",
+      "model": "Kona Electric",
+      "year": 2020,
+      "autoscoutPath": "/lst/hyundai/kona",
+      "filters": {
+        "fregfrom": 2020,
+        "fregto": 2020,
+        "fuel": "E"
+      },
+      "marktplaatsQuery": "hyundai kona ev 2020 64 kwh",
+      "note": "Twee 64 kWh-exemplaren uit 2020, beide rond 100.000 km.",
+      "examples": [
+        {
+          "source": "mp",
+          "url": "https://www.marktplaats.nl/v/auto-s/hyundai/m2472679389-hyundai-kona-ev-comfort-64-kwh-soh-100-nederlandse-auto-app",
+          "price": 19950,
+          "year": 2020,
+          "mileageKm": 100107,
+          "title": "Kona EV Comfort 64 kWh",
+          "note": "Circa 5.000 km meer.",
+          "context": false,
+          "checkedAt": "2026-12-14"
+        },
+        {
+          "source": "as24",
+          "url": "https://www.autoscout24.nl/aanbod/hyundai-kona-ev-fashion-64-kwh-soh-100-acc-carplay-elektrisch-grijs-cat_ma33gr74663ge929va2449mt2284tr484530-c1516faa-c266-402b-8622-92419df4c31a",
+          "price": 20445,
+          "year": 2020,
+          "mileageKm": 98353,
+          "title": "Kona EV Fashion 64 kWh",
+          "note": "Circa 3.000 km meer.",
+          "context": false,
+          "checkedAt": "2026-12-14"
+        }
+      ],
+      "checkedAt": "2026-12-14"
+    },
+    "mg_zs_2022_standard": {
+      "make": "MG",
+      "model": "ZS EV",
+      "year": 2022,
+      "autoscoutPath": "/lst/mg/zs",
+      "filters": {
+        "fregfrom": 2022,
+        "fregto": 2022,
+        "fuel": "E"
+      },
+      "marktplaatsQuery": "mg zs ev",
+      "note": "Eén Standard Range Luxury bij vergelijkbare kilometerstand, met 50 kWh in de beschrijving.",
+      "examples": [
+        {
+          "source": "as24",
+          "url": "https://www.autoscout24.nl/aanbod/mg-zs-ev-standard-range-luxury-50-kwh-leder-navi-p-elektrisch-zwart-cat_ma48gr200995ge1731va1534mt13289tr5236-f931c386-f6fc-4b39-9f1f-bb97672b1cd7",
+          "price": 19995,
+          "year": 2022,
+          "mileageKm": 64656,
+          "title": "ZS EV Standard Range Luxury 50 kWh",
+          "note": "Vergelijkbare kilometerstand. De advertentie noemt de accu 50 kWh.",
+          "context": false,
+          "checkedAt": "2026-12-14"
+        }
+      ],
+      "checkedAt": "2026-12-14"
+    },
+    "mg4_2023_64": {
+      "make": "MG",
+      "model": "MG4 Electric",
+      "year": 2023,
+      "autoscoutPath": "/lst/mg/mg4",
+      "filters": {
+        "fregfrom": 2023,
+        "fregto": 2023,
+        "fuel": "E"
+      },
+      "marktplaatsQuery": "mg4 2023 64 kwh",
+      "note": "Twee 64 kWh-exemplaren bij circa 55.000 km. De Luxury met bijna 79.000 km geeft aanvullende context.",
+      "examples": [
+        {
+          "source": "as24",
+          "url": "https://www.autoscout24.nl/aanbod/mg-mg4-long-range-luxury-64-kwh-elektrisch-grijs-cat_ma48gr200996ge1727mt13284tr5240-f12df7ad-f00b-44ad-b8c4-5ed6d99bc102",
+          "price": 21495,
+          "year": 2023,
+          "mileageKm": 54734,
+          "title": "MG4 Long Range Luxury 64 kWh",
+          "note": "Vergelijkbare kilometerstand.",
+          "context": false,
+          "checkedAt": "2026-12-14"
+        },
+        {
+          "source": "as24",
+          "url": "https://www.autoscout24.nl/aanbod/mg-mg4-long-range-comfort-64kwh-elektrisch-grijs-cat_ma48gr200996ge1727mt13284tr2109-e58fbba7-34d4-43ea-8db3-1daff70bd388",
+          "price": 21995,
+          "year": 2023,
+          "mileageKm": 53695,
+          "title": "MG4 Long Range Comfort 64 kWh",
+          "note": "Vergelijkbare kilometerstand. Comfort-uitvoering.",
+          "context": false,
+          "checkedAt": "2026-12-14"
+        },
+        {
+          "source": "mp",
+          "url": "https://www.marktplaats.nl/v/auto-s/mg/m2471492052-mg-mg4-electric-luxury-64-kwh-acc-carplay-pdc-12-maa",
+          "price": 19900,
+          "year": 2023,
+          "mileageKm": 78679,
+          "title": "MG4 Electric Luxury 64 kWh",
+          "note": "Circa 24.000 km meer.",
+          "context": true,
+          "checkedAt": "2026-12-14"
+        }
+      ],
+      "checkedAt": "2026-12-14"
+    },
+    "kia_niro_ev_2023_648": {
+      "make": "Kia",
+      "model": "Niro EV",
+      "year": 2023,
+      "autoscoutPath": "/lst/kia/niro",
+      "filters": {
+        "fregfrom": 2023,
+        "fregto": 2023,
+        "fuel": "E"
+      },
+      "marktplaatsQuery": "kia niro ev 2023 64.8",
+      "note": "De advertenties voor de 64,8 kWh DynamicLine en DynamicPlusLine liggen dicht bij de referentiestand.",
+      "examples": [
+        {
+          "source": "as24",
+          "url": "https://www.autoscout24.nl/aanbod/kia-niro-ev-dynamicplusline-64-8-kwh-automaat-leder-nav-elektrisch-zwart-cat_ma39gr200745ge972va1330mt12501tr484087-a166e7eb-8c31-4ba5-9046-c1e3c98879c5",
+          "price": 28993,
+          "year": 2023,
+          "mileageKm": 43481,
+          "title": "Niro EV DynamicPlusLine 64,8 kWh",
+          "note": "Vergelijkbare kilometerstand.",
+          "context": false,
+          "checkedAt": "2026-12-14"
+        },
+        {
+          "source": "mp",
+          "url": "https://www.marktplaats.nl/v/auto-s/kia/m2472291125-kia-niro-ev-dynamicline-64-8-kwh-soh-97-3-all-seasonban",
+          "price": 28950,
+          "year": 2023,
+          "mileageKm": 54059,
+          "title": "Niro EV DynamicLine 64,8 kWh",
+          "note": "Circa 9.000 km meer.",
+          "context": false,
+          "checkedAt": "2026-12-14"
+        }
+      ],
+      "checkedAt": "2026-12-14"
+    },
+    "tesla_model3_2021_pana": {
+      "make": "Tesla",
+      "model": "Model 3",
+      "year": 2021,
+      "autoscoutPath": "/lst/tesla/model-3",
+      "filters": {
+        "fregfrom": 2021,
+        "fregto": 2021,
+        "fuel": "E"
+      },
+      "marktplaatsQuery": "tesla model 3 2021",
+      "note": "Slechts één Standard Range Plus bij vergelijkbare tellerstand. De exacte PANA-accucode is onbevestigd en de advertentie bevat tegenstrijdige batterijgegevens.",
+      "examples": [
+        {
+          "source": "mp",
+          "url": "https://www.marktplaats.nl/v/auto-s/tesla/m2468349532-tesla-model-3-standard-rwd-plus-60-kwh-soh-360-camera",
+          "price": 22945,
+          "year": 2021,
+          "mileageKm": 116300,
+          "title": "Model 3 Standard RWD Plus",
+          "note": "Circa 16.000 km meer. De advertentiekop noemt 60 kWh, de specificaties noemen 55 kWh.",
+          "context": false,
+          "checkedAt": "2026-12-14"
+        },
+        {
+          "source": "as24",
+          "url": "https://www.autoscout24.nl/aanbod/tesla-model-3-standard-rwd-plus-60-kwh-lfp-93-soh-autopilot-elektrisch-zwart-cat_ma51520gr201429ge1416mt13666tr15318-c1d9b8e2-6c5f-4188-a9b9-4c9e854bd3e6",
+          "price": 25440,
+          "year": 2021,
+          "mileageKm": 100088,
+          "title": "Model 3 Standard RWD Plus 60 kWh LFP",
+          "note": "Zelfde kilometerstand. LFP-accu wijkt af van het PANA-voorbeeld.",
+          "context": true,
+          "checkedAt": "2026-12-14"
+        }
+      ],
+      "checkedAt": "2026-12-14"
+    },
+    "mg4_2026_premium_new": {
+      "make": "MG",
+      "model": "MG4",
+      "year": 2026,
+      "autoscoutPath": "/lst/mg/mg4",
+      "filters": {
+        "fregfrom": 2026,
+        "fregto": 2026,
+        "fuel": "E",
+        "ustate": "N"
+      },
+      "marktplaatsQuery": "mg4 premium",
+      "note": "Eén nieuwe Premium 64 kWh met 10 km. De configurator geeft aanvullend prijscontext.",
+      "examples": [
+        {
+          "source": "as24",
+          "url": "https://www.autoscout24.nl/aanbod/mg-mg4-premium-64-kwh-lfp-direct-leverbaar-7-jaar-ga-elektrisch-groen-cat_ma48gr200996ge1727mt13283tr483831-dad6c7e0-42e2-4d98-8b74-703c0019e991",
+          "price": 34600,
+          "year": 2026,
+          "mileageKm": 10,
+          "title": "MG4 EV Premium 64 kWh LFP",
+          "note": "Nieuw aanbod van het vernieuwde model, met 10 km op de teller.",
+          "context": false,
+          "checkedAt": "2026-12-14"
+        },
+        {
+          "source": "mg",
+          "url": "https://www.mgmotor.nl/configurator/mg4-ev",
+          "price": 35950,
+          "title": "Nieuwe MG4 EV 64 kWh Premium",
+          "note": "Prijs in de Nederlandse configurator inclusief genoemde kortingen en voorraadvoordeel.",
+          "context": true,
+          "checkedAt": "2026-12-14"
+        }
+      ],
+      "checkedAt": "2026-12-14"
+    },
+    "toyota_corolla_ts_2020_18": {
+      "make": "Toyota",
+      "model": "Corolla Touring Sports",
+      "year": 2020,
+      "checkedAt": "2026-12-14",
+      "autoscoutPath": "/lst/toyota/corolla",
+      "filters": {
+        "fregfrom": 2020,
+        "fregto": 2020,
+        "cy": "NL",
+        "fuel": "2"
+      },
+      "marktplaatsQuery": "Toyota Corolla Touring Sports 2020",
+      "note": "De dealer noemt eerste toelating in 2020. De gestructureerde gegevens vermelden modeljaar 2019.",
+      "examples": [
+        {
+          "source": "dealer",
+          "url": "https://lg-ict-io-p-we-app-ocf-fe.azurewebsites.net/auto/287245347",
+          "price": 17950,
+          "year": 2020,
+          "mileageKm": 174287,
+          "location": "Emmen",
+          "title": "Corolla Touring Sports 1.8 Hybrid Active",
+          "note": "ADG Emmen. Controleer de trekhaak bij het exemplaar.",
+          "checkedAt": "2026-12-14"
+        }
+      ]
+    },
+    "mazda6_sportbreak_2018_145": {
+      "make": "Mazda",
+      "model": "Mazda6 Sportbreak",
+      "year": 2018,
+      "checkedAt": "2026-12-14",
+      "autoscoutPath": "/lst/mazda/6",
+      "filters": {
+        "fregfrom": 2018,
+        "fregto": 2018,
+        "cy": "NL",
+        "fuel": "B"
+      },
+      "marktplaatsQuery": "Mazda Mazda6 Sportbreak 2018",
+      "note": "De advertentie vermeldt bouwjaar 2018, eerste tenaamstelling oktober 2019 en 80.941 km.",
+      "examples": [
+        {
+          "source": "dealer",
+          "url": "https://www.jamesjansen.nl/occasions/56279/mazda-6-sportbreak-20-skyactiv-g-145-ts-navigatie-cruise",
+          "price": 18895,
+          "year": 2018,
+          "mileageKm": 80941,
+          "location": "Deventer",
+          "title": "Mazda6 Sportbreak 2.0 SkyActiv-G 145 TS",
+          "note": "De aanbieder vermeldt bouwjaar 2018 en eerste tenaamstelling in oktober 2019.",
+          "checkedAt": "2026-12-14"
+        }
+      ]
+    },
+    "dacia_jogger_2022_ecog": {
+      "make": "Dacia",
+      "model": "Jogger",
+      "year": 2022,
+      "checkedAt": "2026-12-14",
+      "autoscoutPath": "/lst/dacia/jogger",
+      "filters": {
+        "fregfrom": 2022,
+        "fregto": 2022,
+        "cy": "NL",
+        "fuel": "L"
+      },
+      "marktplaatsQuery": "Dacia Jogger LPG",
+      "note": "De dealer publiceert € 15.735. Verifieer de actuele tellerstand en LPG-registratie van het exemplaar.",
+      "examples": [
+        {
+          "source": "dealer",
+          "url": "https://www.zeeuwenzeeuw.nl/voorraad/dacia/jogger/1-0-tce-bi-fuel-comfort-lpgbenzine-andriodapplecarplay-airco-pdccamera-l-m-velgen-1-jaar-garantie-395422173/",
+          "price": 15735,
+          "year": 2022,
+          "mileageKm": 63193,
+          "location": "Leiderdorp",
+          "title": "Jogger TCe 100 Bi-Fuel Comfort 5p.",
+          "note": "De detailpagina vermeldt 63.193 km en de voorraadlijst 68.758 km. De uitrustingslijst vermeldt een LPG-installatie. Controleer het MRB-bedrag voor LPG G3.",
+          "checkedAt": "2026-12-14"
+        }
+      ]
+    },
+    "volvo_245_1983_lpg": {
+      "make": "Volvo",
+      "model": "245",
+      "year": 1983,
+      "checkedAt": "2026-12-14",
+      "autoscoutPath": "/lst/volvo/240",
+      "filters": {
+        "fregfrom": 1980,
+        "fregto": 1986,
+        "cy": "NL",
+        "fuel": "L"
+      },
+      "marktplaatsQuery": "Volvo 245 LPG",
+      "note": "Eén zeldzaam Nederlands exemplaar bij een specialist. Een andere staat of historie kan veel prijsverschil geven.",
+      "examples": [
+        {
+          "source": "dealer",
+          "url": "https://www.belgiemobiel.be/tweedehands-auto/volvo/240-245-station-lpg/22680643",
+          "price": 23900,
+          "year": 1983,
+          "mileageKm": 160258,
+          "title": "Volvo 245 2.1 station LPG",
+          "note": "Nederlandse dealer in Leek. LPG staat in de beschrijving; de advertentierubriek vermeldt benzine.",
+          "context": false,
+          "checkedAt": "2026-12-14"
+        }
+      ]
+    },
+    "vw_id4_2021_pro_performance_import": {
+      "make": "Volkswagen",
+      "model": "ID.4",
+      "year": 2021,
+      "checkedAt": "2026-12-12",
+      "autoscoutPath": "/lst/volkswagen/id-4",
+      "filters": {
+        "fregfrom": 2021,
+        "fregto": 2021,
+        "cy": "D",
+        "fuel": "E"
+      },
+      "marktplaatsQuery": "Volkswagen ID.4 2021",
+      "note": "Duitse bruto prijs vóór invoer. Opnieuw openen van de advertentie lukte op 14 december niet. De raming gebruikt de laatste lokale waarneming van 12 december. De Nederlandse referentie heeft meer kilometers.",
+      "examples": [
+        {
+          "source": "mobile",
+          "url": "https://suchen.mobile.de/fahrzeuge/details.html?id=53539656261056&vip=1",
+          "price": 23380,
+          "year": 2021,
+          "mileageKm": 99998,
+          "location": "Halle (Westf.), Duitsland",
+          "title": "ID.4 Pro Performance · Duitse vraagprijs",
+          "note": "Bruto prijs met Duitse btw. De dealer vermeldt een trekhaak en 91,9% accugezondheid. Vóór invoer.",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "source": "autotrack",
+          "url": "https://www.autotrack.nl/a/volkswagen-id-4-elektriciteit-2021-60514378",
+          "price": 19925,
+          "year": 2021,
+          "mileageKm": 136586,
+          "location": "Alkmaar",
+          "title": "ID.4 Pro Performance · Nederlands prijsvoorbeeld",
+          "note": "Nederlandse auto met trekhaak en circa 36.600 km meer.",
+          "context": true,
+          "checkedAt": "2026-12-14"
+        }
+      ]
+    },
+    "toyota_aygo_2010_10_comfort": {
+      "make": "Toyota",
+      "model": "Aygo",
+      "year": 2010,
+      "marktplaatsQuery": "toyota aygo 1.0 comfort 2010",
+      "autoscoutPath": "/lst/toyota/aygo",
+      "filters": {
+        "fregfrom": 2010,
+        "fregto": 2010,
+        "fuel": "B"
+      },
+      "examples": [
+        {
+          "source": "dealer",
+          "url": "https://www.noord-brabantmobiel.nl/tweedehands-auto/toyota/aygo-10-12v-comfort/22899525",
+          "price": 3450,
+          "year": 2010,
+          "mileageKm": 156846,
+          "title": "Aygo 1.0-12V Comfort 5-deurs",
+          "note": "Rivan, Breda. Zelfde uitvoering en bouwjaar.",
+          "context": false,
+          "checkedAt": "2026-12-14"
+        },
+        {
+          "source": "dealer",
+          "url": "https://occasions.garagetcentrum.nl/stock/sort/datum_toegevoegd/DESC/vehicles/96/details/58450064/toyota-aygo-1-0-12v-comfort/",
+          "price": 3599,
+          "year": 2010,
+          "mileageKm": 145375,
+          "title": "Aygo 1.0-12V Comfort 5-deurs",
+          "note": "Garage ’t Centrum. Zelfde uitvoering, circa 15.000 km minder.",
+          "context": false,
+          "checkedAt": "2026-12-14"
+        },
+        {
+          "source": "mp",
+          "url": "https://www.marktplaats.nl/v/auto-s/toyota/m2473345441-toyota-aygo-1-0-12v-comfort-nwe-apk-airco-bj-2010",
+          "price": 2450,
+          "year": 2010,
+          "mileageKm": 155668,
+          "title": "Toyota Aygo 1.0-12V Comfort Nwe APK airco (bj 2010)",
+          "note": "Vergelijkbare handgeschakelde uitvoering en tellerstand.",
+          "context": false,
+          "checkedAt": "2026-12-14"
+        },
+        {
+          "source": "as24",
+          "url": "https://www.autoscout24.nl/aanbod/toyota-aygo-1-0-12v-comfort-airco-carplay-nieuwe-apk-benzine-grijs-cat_ma70gr201443ge1214va3888mt12928tr483270-591a2b6a-7f9a-4089-ae29-7aaaddf38bd3",
+          "price": 2750,
+          "year": 2010,
+          "mileageKm": 175609,
+          "title": "Toyota Aygo 1.0-12V Comfort Airco carplay Nieuwe apk",
+          "note": "Vergelijkbare handgeschakelde uitvoering en tellerstand.",
+          "context": false,
+          "checkedAt": "2026-12-14"
+        }
+      ],
+      "note": "Vier handgeschakelde vijfdeurs Comforts van 2010 met 145.375 tot 175.609 km.",
+      "checkedAt": "2026-12-14"
+    }
+  }
+}

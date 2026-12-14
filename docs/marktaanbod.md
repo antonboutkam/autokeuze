@@ -1,0 +1,38 @@
+# Advertenties zoeken en controleren
+
+Draai de opdrachten vanuit de projectmap met Python 3, requests en beautifulsoup4. Het script koppelt een aanbod aan de stabiele id in `vehicle_examples`. Per advertentie bewaart het de prijs in euro, de tellerstand, het bouwjaar, de bron, de link en de controledatum in `public_html/data/market-listings.json`. De detailpagina gebruikt deze momentopname. Een prijs of een aangeboden uitvoering kan na controle veranderen.
+
+## Actuele voorbeelden hercontroleren
+
+```bash
+python3 scripts/market-listings.py --refresh
+```
+
+Een verlopen advertentie of doorverwijzing naar een overzicht verdwijnt uit de actuele selectie. Bij een netwerkfout behoudt een bestaande rij haar laatste prijs en controledatum en krijgt ze de status `unconfirmed`. Het script meldt deze gevallen en eindigt dan met exitcode 1. Bij een mislukte zoekopdracht blijft de vorige momentopname behouden. De uitgave wordt atomair vervangen. Een exclusieve vergrendeling op de uitvoermap voorkomt dat twee gelijktijdige runs elkaars resultaten overschrijven.
+
+## Een persoonlijke zoekopdracht zonder sleutel
+
+```bash
+python3 scripts/market-listings.py --public-search --provider mp --vehicle toyota_aygo_2010_10_comfort
+python3 scripts/market-listings.py --public-search --provider as24 --vehicle ford_focus_wagon_2010_18
+```
+
+Per opdracht zoekt het script eenmaal voor één uitvoering. Het controleert maximaal tien individuele advertenties. Marktplaats geeft de zoekresultaten van de website terug via de openbare JSON-zoekfunctie. Voor AutoScout24 leest het script de Nederlandse resultatenpagina voor het model en het bouwjaar. Een gerichte zoekopdracht kan ook nul vergelijkbare auto's opleveren. De actie volgt geen volgende pagina en vraagt geen account of laadtegoed. Fouten en bereikbaarheidsbeperkingen worden zichtbaar gemeld.
+
+## Zoeken met een API-account
+
+De zoekfunctie vraagt per opdracht één resultatenpagina voor het gekozen voertuig op. Er vindt geen automatische periodieke zoekopdracht plaats. Elk resultaat wordt op de individuele advertentiepagina nagegaan. Bouwjaar, merk, relevante model-, motor- en carrosseriekenmerken en eventueel transmissie moeten overeenkomen. Waar uitrusting of tellerstand afwijkt, dient het resultaat als vergelijkingsmateriaal. Onderhoudsstaat en trekgewicht moeten bij een concreet koopbesluit apart worden vastgesteld.
+
+```bash
+python3 scripts/market-listings.py --search --provider mp --vehicle toyota_aygo_2010_10_comfort
+python3 scripts/market-listings.py --search --provider as24 --vehicle toyota_corolla_ts_2020_18
+```
+
+- **Marktplaats (`mp`).** Stel de omgevingsvariabele `MARKTPLAATS_ACCESS_TOKEN` in met een OAuth-token dat zoekrechten heeft. Het script gebruikt de officiële v2-zoekfunctie. De publiek zichtbare zoekfunctie van de website heeft een afzonderlijk intern endpoint. Voor herhaalde API-import gebruikt het script de gedocumenteerde partnerroute. [Marktplaats zoek-API](https://api.marktplaats.nl/docs/v2/search-advertisements.html) · [Authenticatie](https://api.marktplaats.nl/docs/v2/authentication.html)
+- **AutoScout24 (`as24`).** De adapter gebruikt de externe zoekdienst SearchApi met `country=nl` en een eigen `SEARCHAPI_API_KEY`. Een succesvolle zoekopdracht kan op het account credits verbruiken. Locaties buiten Nederland worden overgeslagen. AutoScout24 biedt daarnaast zijn eigen zakelijke GraphQL SEARCH API via aanvraag. Om die rechtstreeks te integreren zijn de toegangsgegevens en het contract van die dienst nodig. [SearchApi voor AutoScout24](https://www.searchapi.io/autoscout24-api) · [AutoScout24 SEARCH API](https://www.autoscout24.de/haendlerportal/schnittstelle-search-api/)
+
+De eerste momentopname is op 14 december 2026 gemaakt door bestaande voorbeeldlinks en individueel geselecteerde openbare advertenties opnieuw te controleren. De persoonlijke zoekroutes zijn vervolgens live op beide platforms gecontroleerd. De twee adapters voor een API-account gaven zonder sleutel HTTP 401 terug. De publieke AutoScout24 MCP-server leverde op 14 december 2026 een sessie, maar antwoordde met HTTP 404 op de initialisatie van die sessie. De persoonlijke AutoScout24-zoekroute gebruikt daarom de resultatenpagina.
+
+## Eén advertentie toevoegen
+
+Gebruik `--url` voor een individueel gevonden advertentieadres, samen met `--provider` en `--vehicle`. Herhalen werkt de bestaande rij bij. Met `--legacy` controleer je de platformlinks uit `market-examples.json`. Als je een nieuwe uitvoering toevoegt aan de catalogus, vul je de herkenningskenmerken in `PROFILES` in het script aan. Gebruik `--output /pad/naar/test.json` om een aparte momentopname te maken.

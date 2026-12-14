@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101f31">
+  <title>RDW-catalogus · Autokeuze</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="module" src="assets/rdw.mjs"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="brand" href="index.html">Autokeuze</a>
+      <nav aria-label="Hoofdnavigatie">
+        <a href="index.html#overzicht">Overzicht</a>
+        <a href="begroting.html">Begroting</a>
+      </nav>
+    </div>
+  </header>
+  <main class="shell rdw-page">
+    <h1>RDW-catalogus</h1>
+    <p><a id="rdw-back" href="rdw-modellen.html">Naar de selectie van motoruitvoeringen</a></p>
+    <p>Vergelijk groepen op hun geschatte gebruikskosten en zoek daarna naar occasions onder je maximale vraagprijs.</p>
+    <p id="rdw-status" class="status" role="status">RDW-index laden…</p>
+    <div id="rdw-ready" hidden>
+      <details class="panel rdw-budget-settings">
+        <summary>Budget en rekenprijs</summary>
+        <form class="fields rdw-filters" id="rdw-budget-form">
+          <div id="rdw-budget-fields" class="fields rdw-budget-fields"></div>
+          <label>Rekenprijs voor alle groepen <input name="referencePrice" type="number" min="0" max="10000000" step="1" value="10000" required></label>
+          <label>Kostenscenario <select name="scenario"><option value="realistic">Realistisch</option><option value="optimistic">Optimistisch</option><option value="pessimistic">Pessimistisch</option></select></label>
+        </form>
+        <p class="small muted">De rekenprijs is een bedrag om groepen op gelijke voet te vergelijken. De maximale vraagprijs volgt uit je budget. Onderhoud, verzekering en restwaarde zijn schattingen. De automatische MRB gebruikt Noord-Holland 2026 en het gewone LPG-tarief. Een eigen MRB-bedrag kun je instellen via Alle instellingen in het overzicht.</p>
+      </details>
+      <form class="panel fields rdw-filters" id="rdw-filters" role="search">
+        <label><span id="rdw-make-label">Merk</span> <select name="make" aria-labelledby="rdw-make-label" required></select></label>
+        <label><span id="rdw-year-label">Jaar eerste toelating</span> <select name="year" aria-labelledby="rdw-year-label" required></select></label>
+        <label>Carrosserie <select name="body"><option value="">Alle carrosserieën</option></select></label>
+        <label class="check"><input type="checkbox" name="onlyTow"><span id="rdw-tow-label">Voldoet aan mijn trekgewicht</span></label>
+        <label>Model of uitvoeringscode <input name="model" type="search" placeholder="Bijvoorbeeld Corolla"></label>
+      </form>
+      <div id="motor-selection" class="panel rdw-card" hidden><p id="chosen-motor"></p><button class="button outline" type="button" id="clear-motor">Toon ook andere motoruitvoeringen</button></div>
+      <p class="small muted" id="rdw-source"></p>
+      <p id="rdw-results-status" class="status" role="status">Kies een merk en jaar.</p>
+      <div id="rdw-results" class="rdw-results"></div>
+      <div id="rdw-pagination" class="rdw-pagination" hidden>
+        <button type="button" class="button outline" id="rdw-previous">Vorige</button>
+        <span id="rdw-page-number"></span>
+        <button type="button" class="button outline" id="rdw-next">Volgende</button>
+      </div>
+      <p class="small muted"><a href="https://data.overheid.nl/dataset/basisregistratie-voertuigen---rdw" target="_blank" rel="noopener">RDW Open Data (CC0)</a>. Controleer trekgewicht, verbruik, belasting en kosten van de specifieke occasion.</p>
+    </div>
+  </main>
+  <dialog id="rdw-add-dialog" aria-labelledby="rdw-add-title">
+    <div class="dialog-header">
+      <h2 id="rdw-add-title">Toevoegen aan Autokeuze</h2>
+      <form method="dialog"><button class="button outline" type="submit">Sluiten</button></form>
+    </div>
+    <form class="dialog-body fields" id="rdw-add-form">
+      <p id="rdw-add-name"></p>
+      <label>Commerciële uitvoering uit de advertentie (optioneel)<input name="trim" maxlength="160" placeholder="Bijv. Comfortline"></label>
+      <label>Verwachte aankoopprijs (optioneel)
+        <span class="unit-input"><input type="number" name="price" min="0" max="10000000" step="0.01"><span>€</span></span>
+      </label>
+      <p class="small muted">Gebruik de vraagprijs van de occasion of je eigen schatting. Bij een leeg bedrag blijft de aankoopprijs onbekend.</p>
+      <p id="rdw-add-status" class="status invalid" role="status" hidden></p>
+      <div class="dialog-actions"><button class="button accent" type="submit">Toevoegen en details openen</button></div>
+    </form>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101f31">
+  <title>Autokeuze · Kosten en geschiktheid vergelijken</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="module" src="assets/app.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#overzicht">Naar het overzicht</a>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="brand" href="#" aria-label="Autokeuze, naar boven"><span class="brand-icon" data-icon="car"></span>Autokeuze</a>
+      <nav aria-label="Hoofdnavigatie">
+        <a href="#overzicht" class="nav-overview">Overzicht</a>
+        <a href="#vergelijking">Vergelijken <span id="nav-count" class="nav-count">0</span></a>
+        <a id="open-budget" href="begroting.html">Begroting</a>
+        <a href="scenario.html">Scenario’s</a>
+      </nav>
+      <button id="open-data" type="button" class="button outline dataset-button"><span data-icon="database"></span> Dataset beheren</button>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-content">
+        <p class="hero-label">KOSTEN &amp; GESCHIKTHEID</p>
+        <h1 id="page-title">Wat kost jouw<br>volgende auto?</h1>
+        <p>Vergelijk aanschaf, gebruik en financiering op basis van jouw kilometers en budget.</p>
+      </div>
+    </section>
+    <p id="startup" class="status" role="status">Dataset laden…</p>
+    <noscript><p class="status">Schakel JavaScript in om auto's te vergelijken.</p></noscript>
+    <div id="ready" hidden>
+      <div id="dataset-banner" class="data-banner" hidden><span data-icon="info"></span><p id="dataset-message"></p><button class="text-button" type="button" id="banner-data">Dataset beheren <span data-icon="arrow-right"></span></button></div>
+      <div class="dashboard">
+        <aside aria-label="Instellingen en trekgewicht" class="sidebar">
+          <form id="quick-settings" class="panel config-panel">
+            <h2><span class="section-icon" data-icon="sliders"></span> Jouw uitgangspunten</h2>
+            <p class="small muted">De startinleg is een rekenvoorbeeld. Stel je eigen inleg en eventuele budgetgrenzen in.</p>
+            <div class="fields" id="quick-fields"></div>
+            <button type="button" id="open-settings" class="button outline wide"><span data-icon="settings"></span> Alle instellingen</button>
+          </form>
+          <section id="knaus" class="panel towing-panel" aria-labelledby="towing-title">
+            <h2 id="towing-title"><span class="section-icon" data-icon="trailer"></span> Mijn Knaus 8203</h2>
+            <form id="towing-form" class="fields">
+              <label class="check"><input type="checkbox" name="onlyTow"> <span>Moet mijn Knaus kunnen trekken</span></label>
+              <div id="knaus-controls"></div>
+              <label class="check" id="include-unknown" hidden><input type="checkbox" name="includeUnknown"> <span>Toon ook auto's met onbekend trekgewicht</span></label>
+            </form>
+            <p class="small muted">Controleer het trekgewicht van de specifieke auto, de trekhaak en de rijbewijsregels. <a href="https://www.rdw.nl/paginas/gegevens-op-het-kentekenbewijs" target="_blank" rel="noopener">RDW</a> · <a href="https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/rijbewijs/met-welk-rijbewijs-mag-ik-een-motorvoertuig-met-aanhangwagen-besturen" target="_blank" rel="noopener">Rijksoverheid</a></p>
+          </section>
+        </aside>
+        <section id="overzicht" class="inventory" aria-labelledby="inventory-title">
+          <div class="inventory-heading">
+            <h2 id="inventory-title">Auto-overzicht</h2>
+            <fieldset id="scenario-form" class="segmented">
+              <legend class="sr-only">Kostenscenario</legend>
+              <label><input type="radio" name="scenario" value="optimistic"><span>Optimistisch</span></label>
+              <label><input type="radio" name="scenario" value="realistic" checked><span>Realistisch</span></label>
+              <label><input type="radio" name="scenario" value="pessimistic"><span>Pessimistisch</span></label>
+            </fieldset>
+          </div>
+          <p class="rdw-entry"><a class="button outline" id="rdw-model-search" href="rdw-modellen.html">Zoek motoruitvoeringen in de RDW-catalogus</a></p>
+          <form id="filter-form" class="filter-panel">
+            <div class="primary-filters">
+              <label class="search"><span class="sr-only">Zoek merk, model of uitvoering</span><span data-icon="search"></span><input type="search" name="query" placeholder="Zoek merk of model"></label>
+              <label><span class="sr-only">Conditie</span><select name="condition"><option value="">Nieuw en gebruikt</option><option value="used">Gebruikt</option><option value="new">Nieuw</option></select></label>
+              <label><span class="sr-only">Aandrijving</span><select name="fuel"><option value="">Alle aandrijvingen</option><option value="petrol">Benzine</option><option value="lpg">LPG</option><option value="hybrid">Hybride (alle typen)</option><option value="electric">Elektrisch</option><option value="diesel">Diesel</option></select></label>
+              <button type="button" id="toggle-filters" class="button outline" aria-expanded="false" aria-controls="more-filters"><span data-icon="filter"></span> Filters</button>
+            </div>
+            <label class="check"><input type="checkbox" id="show-offers" checked> Ook gecontroleerde advertenties tonen</label>
+            <label class="check"><input type="checkbox" id="all-motor-years"> Toon elk toelatingsjaar van de RDW-motoruitvoeringen afzonderlijk</label>
+            <label class="check"><input type="checkbox" id="complete-cost"> Alleen opties met berekende gebruikskosten</label>
+            <label class="check"><input type="checkbox" name="onlyAffordable"> Alleen binnen mijn ingestelde budgetgrenzen</label>
+            <div id="more-filters" class="more-filters fields" hidden>
+              <label>Min. aanschafprijs <span class="unit-input"><input type="number" name="minPrice" min="0" step="1"><span>€</span></span></label>
+              <label>Max. aanschafprijs <span class="unit-input"><input type="number" name="maxPrice" min="0" step="1"><span>€</span></span></label>
+              <label>Max. kilometerstand <span class="unit-input"><input type="number" name="maxMileage" min="0" step="1"><span>km</span></span></label>
+              <label>Max. gebruikskosten p/m <span class="unit-input"><input type="number" name="maxMonthly" min="0" step="1"><span>€</span></span></label>
+              <button class="text-button" id="clear-filters" type="button">Filters wissen</button>
+            </div>
+          </form>
+          <div class="result-line"><p id="result-count" role="status"></p><label><span>Sorteren op</span> <select id="sort"><option value="monthly">Gebruikskosten</option><option value="running">Rijden en bezit excl. aanschaf en financiering</option><option value="cash">Maanduitgaven</option><option value="price">Aanschafprijs</option><option value="mileage">Kilometerstand</option><option value="name">Merk en model</option></select></label></div>
+          <p id="reference-cost" class="small" hidden></p>
+          <p id="database-coverage" class="small muted"></p>
+          <div id="cars" class="car-grid"></div>
+          <nav id="inventory-pages" class="rdw-pagination" aria-label="Pagina’s met koopopties" hidden>
+            <button type="button" class="button outline" id="inventory-prev">Vorige</button><span id="inventory-page"></span><button type="button" class="button outline" id="inventory-next">Volgende</button>
+          </nav>
+        </section>
+      </div>
+      <section id="vergelijking" class="compare-section" aria-labelledby="comparison-title">
+        <div class="inventory-heading"><h2 id="comparison-title" tabindex="-1">Vergelijking</h2><label class="check"><input id="all-scenarios" type="checkbox"> Alle drie scenario's tonen</label></div>
+        <div id="comparison"></div>
+        <section class="panel history-panel" id="werkelijke-autokosten" aria-labelledby="history-title">
+          <div class="history-heading">
+            <h3 id="history-title">Werkelijke autokosten</h3>
+            <label>Importeer kostengeschiedenis <input id="history-file" type="file" accept=".json,application/json"></label>
+          </div>
+          <p id="history-status" role="status">Importeer een kostenbestand om je eigen auto’s met de geselecteerde modellen te vergelijken. De gegevens blijven in deze browser.</p>
+          <div id="history-comparison"></div>
+        </section>
+      </section>
+      <details class="panel methods" id="rekenmethode">
+        <summary>Hoe worden de kosten berekend?</summary>
+        <div class="methods-body">
+          <p><strong>Aankoop en lening.</strong> Totale aankoopkosten = aanschafprijs + vermelde aankoopkosten. Eigen inleg is maximaal dit bedrag. Leenbedrag = totale aankoopkosten − eigen inleg. Afsluitkosten betaal je bij aanvang als er een lening is. Eventuele maandelijkse leningkosten betaal je bij de maandtermijn.</p>
+          <p><strong>Annuïteit.</strong> Bij een jaarlijkse rente <var>r</var> is de maandrente <var>i</var> = <var>r</var> ÷ 12 (met <var>r</var> als fractie). Maandtermijn = leenbedrag × <var>i</var> ÷ (1 − (1 + <var>i</var>)<sup>−looptijd</sup>). Bij 0% delen we het bedrag door de looptijd. Tijdens de looptijd zijn de maanduitgaven de maandtermijn plus de gebruiksuitgaven. Na aflossing blijven alleen de gebruiksuitgaven over.</p>
+          <p><strong>Economische kosten.</strong> Totale aankoopkosten − restwaarde + gebruiksuitgaven over de periode + betaalde rente binnen die periode + afsluitkosten. We rekenen bij een langere lening met verkoop tegen de geschatte restwaarde en aflossing van het openstaande saldo aan het eind van de periode. Betaalde rente = betaalde termijnen − afgeloste hoofdsom. Eventuele boetes bij vervroegde aflossing zijn buiten beschouwing. Dit is een rekenvoorbeeld. Werkelijke leenvoorwaarden kunnen afwijken.</p>
+          <p><strong>Gebruik.</strong> Energie = afstand × verbruik per km × prijs. De stroomprijs is het gewogen gemiddelde van thuisladen, laden op werk, publiek AC-laden en snelladen. Stroom afgenomen bij de laadpaal = verbruik van de auto ÷ (1 − laadverliesfractie). Onderhoud, reparaties, verzekering en motorrijtuigenbelasting rekenen we om naar vaste maandbedragen. Toekomstige belastingtarieven en EV-kortingen kunnen de werkelijke MRB wijzigen.</p>
+          <p><strong>Restwaarde.</strong> De dataset schat een verkoopbedrag voor een referentieperiode en kilometrage. Bij een afwijking gebruiken we dezelfde referentieraming en markeren we de uitkomst als voorlopig. In de autodetails kun je per scenario een restwaarde voor jouw periode en afstand opslaan.</p>
+          <p><strong>Onvolledige cijfers.</strong> Een totaal met ontbrekende kosten krijgt ‘Onbekend’. Een onbekende waarde voldoet alleen aan een actief trekfilter als je hiervoor kiest. Bij andere actieve numerieke filters valt een onbekende waarde buiten de resultaten.</p>
+        </div>
+      </details>
+    </div>
+  </main>
+  <footer class="shell footer"><span>Autokeuze</span><a href="#rekenmethode" id="method-link">Rekenmethode</a></footer>
+  <div id="compare-bar" class="compare-bar" hidden><div class="shell"><div><strong id="bar-count"></strong><button type="button" class="text-button" id="clear-selection">Wis selectie</button></div><a href="#vergelijking" class="button accent">Bekijk vergelijking <span data-icon="arrow-right"></span></a></div></div>
+  <dialog id="settings-dialog" aria-labelledby="settings-title">
+    <div class="dialog-header"><h2 id="settings-title">Instellingen</h2><button class="button icon-button" type="button" data-close aria-label="Sluiten"><span data-icon="close"></span></button></div>
+    <form id="settings-form" class="dialog-body">
+      <div id="advanced-fields"></div>
+      <div class="dialog-actions"><button type="button" class="button outline" id="reset-settings">Standaardwaarden invullen</button><button type="submit" class="button accent">Instellingen opslaan</button></div>
+    </form>
+  </dialog>
+  <dialog id="data-dialog" aria-labelledby="data-title">
+    <div class="dialog-header"><h2 id="data-title">Dataset beheren</h2><button class="button icon-button" type="button" data-close aria-label="Sluiten"><span data-icon="close"></span></button></div>
+    <div class="dialog-body data-actions">
+      <p id="data-state"></p>
+      <div><button id="export-data" class="button outline" type="button"><span data-icon="download"></span> Exporteer huidige JSON</button></div>
+      <label class="file-label">Bekijk een bijgewerkte dataset <input id="import-file" type="file" accept=".json,application/json"></label>
+      <p id="import-status" class="status" role="status" hidden></p>
+      <div id="import-preview" class="import-preview" hidden></div>
+      <a href="data/cars.json" download>Download de voorbeeld-JSON</a>
+    </div>
+  </dialog>
+  <p id="storage-status" class="toast" role="status" hidden></p>
+</body>
+</html>

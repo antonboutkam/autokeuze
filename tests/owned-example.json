@@ -1,0 +1,93 @@
+{
+  "id": "eigen-focus-2010",
+  "base_vehicle_id": "ford_focus_wagon_2010_18",
+  "odometer_km": 150000,
+  "odometer_checked_on": "2024-01-01",
+  "checked_on": "2024-01-01",
+  "towing": {
+    "braked_kg": 1200,
+    "unbraked_kg": 670,
+    "towbar_presence": "unknown"
+  },
+  "actual_costs": {
+    "id": "focus-2010",
+    "name": "Fictieve testauto",
+    "from": "2022-01-01",
+    "through": "2024-01-01",
+    "purchase": 4000,
+    "costs": {
+      "energy": 3000,
+      "tax": null,
+      "insurance": 1000,
+      "maintenance": 600,
+      "damage": 0,
+      "parking": 0,
+      "roadside": null,
+      "fines": 0,
+      "other": 0
+    },
+    "mileage": {
+      "km": 20000,
+      "energy": 3000,
+      "running": null,
+      "from": "2022-01-01",
+      "through": "2024-01-01"
+    },
+    "notes": [
+      "Fictieve bedragen voor de rekenproef."
+    ]
+  },
+  "forecast_costs": {
+    "purchase_price": {
+      "unit": "EUR",
+      "status": "verified",
+      "values": {
+        "optimistic": 4000,
+        "realistic": 4000,
+        "pessimistic": 4000
+      },
+      "assumptions": "Fictieve testwaarde.",
+      "source_ids": []
+    },
+    "residual_value": {
+      "unit": "EUR",
+      "status": "estimate",
+      "values": {
+        "optimistic": 500,
+        "realistic": 500,
+        "pessimistic": 500
+      },
+      "assumptions": "Fictieve testwaarde.",
+      "source_ids": []
+    },
+    "residual_reference": {
+      "status": "estimate",
+      "years": 4,
+      "annual_km": 25000,
+      "odometer_at_sale_km": 230000
+    },
+    "consumption": {
+      "unit": "L/100_km",
+      "status": "estimate",
+      "values": {
+        "optimistic": 9,
+        "realistic": 9,
+        "pessimistic": 9
+      },
+      "assumptions": "Fictieve testwaarde.",
+      "source_ids": []
+    },
+    "motor_vehicle_tax": {
+      "unit": "EUR/year",
+      "status": "estimate",
+      "values": {
+        "optimistic": 720,
+        "realistic": 720,
+        "pessimistic": 720
+      },
+      "assumptions": "Fictieve testwaarde.",
+      "source_ids": []
+    }
+  },
+  "comparison_basis": "as_purchased"
+}

@@ -1,0 +1,582 @@
+[
+  {
+    "make": "SUZUKI",
+    "model": "ALTO",
+    "year": 2011,
+    "motor": [
+      "petrol",
+      996,
+      50,
+      null,
+      "hatchback"
+    ],
+    "title": "SUZUKI ALTO 1.0 Comfort",
+    "price_eur": 3250,
+    "odometer_km": 161458,
+    "source": "Autocoach",
+    "url": "https://autokopen.autocoach.nl/kenteken/23STD9",
+    "observed_at": "2026-12-14",
+    "braked": 200,
+    "unbraked": 100
+  },
+  {
+    "make": "SUZUKI",
+    "model": "SWIFT",
+    "year": 2012,
+    "motor": [
+      "petrol",
+      1242,
+      69,
+      null,
+      "hatchback"
+    ],
+    "title": "SUZUKI SWIFT 1.2 Summer EASSS | 12 MAANDEN GARANTIE",
+    "price_eur": 4995,
+    "odometer_km": 203411,
+    "source": "Autocoach",
+    "url": "https://autokopen.autocoach.nl/kenteken/TH498R",
+    "observed_at": "2026-12-14",
+    "braked": 1000,
+    "unbraked": 400
+  },
+  {
+    "make": "NISSAN",
+    "model": "LEAF 40KWH",
+    "year": 2018,
+    "motor": [
+      "electric",
+      null,
+      null,
+      110,
+      "mpv"
+    ],
+    "title": "Nissan LEAF 40 kWh Camera|Navigatie|Stoel-Stuurverwarming",
+    "price_eur": 12444,
+    "odometer_km": 52872,
+    "source": "Autocoach",
+    "url": "https://autokopen.autocoach.nl/kenteken/R073VS",
+    "observed_at": "2026-12-14",
+    "braked": null,
+    "unbraked": null
+  },
+  {
+    "make": "SUZUKI",
+    "model": "SWIFT",
+    "year": 2012,
+    "motor": [
+      "petrol",
+      1242,
+      69,
+      null,
+      "hatchback"
+    ],
+    "title": "SUZUKI SWIFT 1.2 GLX | Schuifdak | Keyless | Cruise |Carplay",
+    "price_eur": 5495,
+    "odometer_km": 182633,
+    "source": "Autocoach",
+    "url": "https://autokopen.autocoach.nl/kenteken/G975JD",
+    "observed_at": "2026-12-14",
+    "braked": 1000,
+    "unbraked": 400
+  },
+  {
+    "make": "SUZUKI",
+    "model": "SWIFT",
+    "year": 2013,
+    "motor": [
+      "petrol",
+      1242,
+      69,
+      null,
+      "hatchback"
+    ],
+    "title": "SUZUKI SWIFT 1.2 Exclusive OPENDAK!!! Cruise! Volle auto!!",
+    "price_eur": 8950,
+    "odometer_km": 66000,
+    "source": "Autocoach",
+    "url": "https://autokopen.autocoach.nl/kenteken/3KNZ75",
+    "observed_at": "2026-12-14",
+    "braked": 200,
+    "unbraked": 200
+  },
+  {
+    "make": "SKODA",
+    "model": "FABIA",
+    "year": 2012,
+    "motor": [
+      "petrol",
+      1197,
+      63,
+      null,
+      "hatchback"
+    ],
+    "title": "SKODA FABIA 1.2 TSI Ambition AIRCO/CRUIS/PDC/TREKH/NAP/1EIG",
+    "price_eur": 3750,
+    "odometer_km": 186411,
+    "source": "Autocoach",
+    "url": "https://autokopen.autocoach.nl/kenteken/10TTH9",
+    "observed_at": "2026-12-14",
+    "braked": 1100,
+    "unbraked": 550
+  },
+  {
+    "make": "TOYOTA",
+    "model": "YARIS HYBRID",
+    "year": 2014,
+    "motor": [
+      "hybrid",
+      1497,
+      55,
+      null,
+      "mpv"
+    ],
+    "title": "TOYOTA TOYOTA YARIS HYBRID 1.5 Full Hybrid Aspiration",
+    "price_eur": 7495,
+    "odometer_km": 192999,
+    "source": "Autocoach",
+    "url": "https://autokopen.autocoach.nl/kenteken/1TTH18",
+    "observed_at": "2026-12-14",
+    "braked": null,
+    "unbraked": null
+  },
+  {
+    "make": "SKODA",
+    "model": "FABIA",
+    "year": 2016,
+    "motor": [
+      "petrol",
+      1197,
+      66,
+      null,
+      "stationwagen"
+    ],
+    "title": "Skoda Fabia Benzine",
+    "price_eur": 8995,
+    "odometer_km": 128911,
+    "source": "AutoTrack",
+    "url": "https://www.autotrack.nl/a/skoda-fabia-benzine-2016-60562744",
+    "observed_at": "2026-12-14",
+    "braked": 1000,
+    "unbraked": 560
+  },
+  {
+    "make": "SKODA",
+    "model": "FABIA",
+    "year": 2019,
+    "motor": [
+      "petrol",
+      999,
+      55,
+      null,
+      "stationwagen"
+    ],
+    "title": "Skoda Fabia Benzine",
+    "price_eur": 7950,
+    "odometer_km": 143867,
+    "source": "AutoTrack",
+    "url": "https://www.autotrack.nl/a/skoda-fabia-benzine-2019-60573631",
+    "observed_at": "2026-12-14",
+    "braked": 800,
+    "unbraked": 550
+  },
+  {
+    "make": "SUZUKI",
+    "model": "SWIFT",
+    "year": 2019,
+    "motor": [
+      "petrol",
+      1373,
+      103,
+      null,
+      "hatchback"
+    ],
+    "title": "Suzuki Swift Benzine",
+    "price_eur": 18950,
+    "odometer_km": 91740,
+    "source": "AutoTrack",
+    "url": "https://www.autotrack.nl/a/suzuki-swift-benzine-2019-60588038",
+    "observed_at": "2026-12-14",
+    "braked": null,
+    "unbraked": null
+  },
+  {
+    "make": "SUZUKI",
+    "model": "SWIFT",
+    "year": 2020,
+    "motor": [
+      "petrol",
+      1242,
+      66,
+      null,
+      "hatchback"
+    ],
+    "title": "Suzuki Swift Benzine",
+    "price_eur": 16995,
+    "odometer_km": 84101,
+    "source": "AutoTrack",
+    "url": "https://www.autotrack.nl/a/suzuki-swift-benzine-2020-60566777",
+    "observed_at": "2026-12-14",
+    "braked": 1000,
+    "unbraked": 400
+  },
+  {
+    "make": "SUZUKI",
+    "model": "SWIFT",
+    "year": 2018,
+    "motor": [
+      "petrol",
+      1242,
+      66,
+      null,
+      "hatchback"
+    ],
+    "title": "Suzuki Swift Benzine",
+    "price_eur": 16945,
+    "odometer_km": 40500,
+    "source": "AutoTrack",
+    "url": "https://www.autotrack.nl/a/suzuki-swift-benzine-2018-60574047",
+    "observed_at": "2026-12-14",
+    "braked": 1000,
+    "unbraked": 400
+  },
+  {
+    "make": "DACIA",
+    "model": "SANDERO",
+    "year": 2019,
+    "motor": [
+      "petrol",
+      898,
+      66,
+      null,
+      "hatchback"
+    ],
+    "title": "Dacia Sandero Benzine",
+    "price_eur": 6950,
+    "odometer_km": 139851,
+    "source": "AutoTrack",
+    "url": "https://www.autotrack.nl/a/dacia-sandero-benzine-2019-60562095",
+    "observed_at": "2026-12-14",
+    "braked": 1090,
+    "unbraked": 555
+  },
+  {
+    "make": "DACIA",
+    "model": "SANDERO",
+    "year": 2016,
+    "motor": [
+      "petrol",
+      898,
+      66,
+      null,
+      "hatchback"
+    ],
+    "title": "Dacia Sandero Benzine",
+    "price_eur": 6950,
+    "odometer_km": 129759,
+    "source": "AutoTrack",
+    "url": "https://www.autotrack.nl/a/dacia-sandero-benzine-2016-60586319",
+    "observed_at": "2026-12-14",
+    "braked": 1100,
+    "unbraked": 545
+  },
+  {
+    "make": "DACIA",
+    "model": "SANDERO",
+    "year": 2017,
+    "motor": [
+      "petrol",
+      898,
+      66,
+      null,
+      "hatchback"
+    ],
+    "title": "Dacia Sandero Benzine",
+    "price_eur": 5799,
+    "odometer_km": 86723,
+    "source": "AutoTrack",
+    "url": "https://www.autotrack.nl/a/dacia-sandero-benzine-2017-60579735",
+    "observed_at": "2026-12-14",
+    "braked": 1080,
+    "unbraked": 525
+  },
+  {
+    "make": "HYUNDAI",
+    "model": "IONIQ",
+    "year": 2019,
+    "motor": [
+      "electric",
+      null,
+      null,
+      88,
+      "hatchback"
+    ],
+    "title": "Hyundai Ioniq Elektriciteit",
+    "price_eur": 15490,
+    "odometer_km": 105186,
+    "source": "AutoTrack",
+    "url": "https://www.autotrack.nl/a/hyundai-ioniq-elektriciteit-2019-60591224",
+    "observed_at": "2026-12-14",
+    "braked": null,
+    "unbraked": null
+  },
+  {
+    "make": "HYUNDAI",
+    "model": "IONIQ",
+    "year": 2017,
+    "motor": [
+      "hybrid",
+      1580,
+      77,
+      null,
+      "hatchback"
+    ],
+    "title": "Hyundai Ioniq Hybride benzine",
+    "price_eur": 13935,
+    "odometer_km": 122527,
+    "source": "AutoTrack",
+    "url": "https://www.autotrack.nl/a/hyundai-ioniq-benzine-2017-60583330",
+    "observed_at": "2026-12-14",
+    "braked": null,
+    "unbraked": null
+  },
+  {
+    "make": "HYUNDAI",
+    "model": "IONIQ",
+    "year": 2020,
+    "motor": [
+      "electric",
+      null,
+      null,
+      88,
+      "hatchback"
+    ],
+    "title": "Hyundai Ioniq Elektriciteit",
+    "price_eur": 17900,
+    "odometer_km": 22976,
+    "source": "AutoTrack",
+    "url": "https://www.autotrack.nl/a/hyundai-ioniq-elektriciteit-2020-60593057",
+    "observed_at": "2026-12-14",
+    "braked": null,
+    "unbraked": null
+  },
+  {
+    "make": "RENAULT",
+    "model": "CLIO",
+    "year": 2018,
+    "motor": [
+      "petrol",
+      1618,
+      147,
+      null,
+      "hatchback"
+    ],
+    "title": "Renault Clio Benzine",
+    "price_eur": 16700,
+    "odometer_km": 116682,
+    "source": "AutoTrack",
+    "url": "https://www.autotrack.nl/a/renault-clio-benzine-2018-60593681",
+    "observed_at": "2026-12-14",
+    "braked": null,
+    "unbraked": null
+  },
+  {
+    "make": "RENAULT",
+    "model": "CLIO",
+    "year": 2017,
+    "motor": [
+      "petrol",
+      898,
+      66,
+      null,
+      "stationwagen"
+    ],
+    "title": "Renault Clio Benzine",
+    "price_eur": 6450,
+    "odometer_km": 138952,
+    "source": "AutoTrack",
+    "url": "https://www.autotrack.nl/a/renault-clio-benzine-2017-60591156",
+    "observed_at": "2026-12-14",
+    "braked": 1200,
+    "unbraked": 580
+  },
+  {
+    "make": "VOLKSWAGEN",
+    "model": "GOLF",
+    "year": 2020,
+    "motor": [
+      "petrol",
+      999,
+      85,
+      null,
+      "stationwagen"
+    ],
+    "title": "Volkswagen Golf Benzine",
+    "price_eur": 16940,
+    "odometer_km": 104749,
+    "source": "AutoTrack",
+    "url": "https://www.autotrack.nl/a/volkswagen-golf-benzine-2020-60564098",
+    "observed_at": "2026-12-14",
+    "braked": 1300,
+    "unbraked": 650
+  },
+  {
+    "make": "VOLKSWAGEN",
+    "model": "GOLF",
+    "year": 2017,
+    "motor": [
+      "petrol",
+      1984,
+      169,
+      null,
+      "stationwagen"
+    ],
+    "title": "Volkswagen Golf Benzine",
+    "price_eur": 19950,
+    "odometer_km": 129270,
+    "source": "AutoTrack",
+    "url": "https://www.autotrack.nl/a/volkswagen-golf-benzine-2017-60597885",
+    "observed_at": "2026-12-14",
+    "braked": 1600,
+    "unbraked": 700
+  },
+  {
+    "make": "VOLKSWAGEN",
+    "model": "GOLF",
+    "year": 2020,
+    "motor": [
+      "hybrid",
+      999,
+      81,
+      9,
+      "stationwagen"
+    ],
+    "title": "Volkswagen Golf Benzine",
+    "price_eur": 16700,
+    "odometer_km": 106405,
+    "source": "AutoTrack",
+    "url": "https://www.autotrack.nl/a/volkswagen-golf-benzine-2020-60578342",
+    "observed_at": "2026-12-14",
+    "braked": 1300,
+    "unbraked": 680
+  },
+  {
+    "make": "NISSAN",
+    "model": "LEAF 40KWH",
+    "year": 2018,
+    "motor": [
+      "electric",
+      null,
+      null,
+      null,
+      "mpv"
+    ],
+    "title": "Nissan Leaf Elektriciteit",
+    "price_eur": 10950,
+    "odometer_km": 122144,
+    "source": "AutoTrack",
+    "url": "https://www.autotrack.nl/a/nissan-leaf-elektriciteit-2018-60598684",
+    "observed_at": "2026-12-14",
+    "braked": null,
+    "unbraked": null
+  },
+  {
+    "make": "TOYOTA",
+    "model": "AYGO",
+    "year": 2017,
+    "motor": [
+      "petrol",
+      998,
+      51,
+      null,
+      "hatchback"
+    ],
+    "title": "Toyota Aygo Benzine",
+    "price_eur": 6899,
+    "odometer_km": 126644,
+    "source": "AutoTrack",
+    "url": "https://www.autotrack.nl/a/toyota-aygo-benzine-2017-60577959",
+    "observed_at": "2026-12-14",
+    "braked": null,
+    "unbraked": null
+  },
+  {
+    "make": "TOYOTA",
+    "model": "AYGO",
+    "year": 2018,
+    "motor": [
+      "petrol",
+      998,
+      51,
+      null,
+      "hatchback"
+    ],
+    "title": "Toyota Aygo Benzine",
+    "price_eur": 6850,
+    "odometer_km": 112217,
+    "source": "AutoTrack",
+    "url": "https://www.autotrack.nl/a/toyota-aygo-benzine-2018-60588638",
+    "observed_at": "2026-12-14",
+    "braked": null,
+    "unbraked": null
+  },
+  {
+    "make": "TOYOTA",
+    "model": "AYGO",
+    "year": 2019,
+    "motor": [
+      "petrol",
+      998,
+      53,
+      null,
+      "hatchback"
+    ],
+    "title": "Toyota Aygo Benzine",
+    "price_eur": 6450,
+    "odometer_km": 109888,
+    "source": "AutoTrack",
+    "url": "https://www.autotrack.nl/a/toyota-aygo-benzine-2019-60581465",
+    "observed_at": "2026-12-14",
+    "braked": null,
+    "unbraked": null
+  },
+  {
+    "make": "FIAT",
+    "model": "PANDA",
+    "year": 2018,
+    "motor": [
+      "petrol",
+      875,
+      59,
+      null,
+      "mpv"
+    ],
+    "title": "Fiat Panda Benzine",
+    "price_eur": 7245,
+    "odometer_km": 115341,
+    "source": "AutoTrack",
+    "url": "https://www.autotrack.nl/a/fiat-panda-benzine-2018-60583933",
+    "observed_at": "2026-12-14",
+    "braked": 800,
+    "unbraked": 400
+  },
+  {
+    "make": "FIAT",
+    "model": "PANDA",
+    "year": 2016,
+    "motor": [
+      "petrol",
+      964,
+      44,
+      null,
+      "mpv"
+    ],
+    "title": "Fiat Panda Benzine",
+    "price_eur": 5450,
+    "odometer_km": 109701,
+    "source": "AutoTrack",
+    "url": "https://www.autotrack.nl/a/fiat-panda-benzine-2016-60576874",
+    "observed_at": "2026-12-14",
+    "braked": 800,
+    "unbraked": 400
+  }
+]

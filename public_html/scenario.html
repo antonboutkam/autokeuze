@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keuzes doorrekenen · Autokeuze</title><link rel="icon" href="data:,"><link rel="stylesheet" href="assets/styles.css"><link rel="stylesheet" href="assets/decision.css"><script type="module" src="assets/decision-page.mjs"></script></head>
+<body><a class="skip" href="#keuzes">Naar berekening</a><header class="topbar"><div class="shell topbar-inner"><a class="brand" href="index.html">Autokeuze</a><nav aria-label="Hoofdnavigatie"><a href="index.html">Overzicht</a><a href="begroting.html">Begroting</a></nav></div></header>
+<main id="keuzes" class="shell"><h1>Keuzes doorrekenen</h1><nav aria-label="Opgeslagen proefconfiguraties" id="presets" hidden></nav><p id="status" role="status">Auto’s laden…</p>
+<form id="choices" class="panel fields" hidden>
+<label>Beslissing<select name="mode"><option value="buy">Kopen en buffer behouden</option><option value="bridge">Eerst een tijdelijke auto</option><option value="repair">Repareren of vervangen</option><option value="end">Oprijden tot verwachte eindstand</option></select></label>
+<div class="fields dialog-grid">
+<label>Gewenste auto / vervanger<select name="car"></select></label><label>Kostenscenario<select name="scenario"><option value="optimistic">Optimistisch</option><option selected value="realistic">Realistisch</option><option value="pessimistic">Pessimistisch</option></select></label>
+<label>Startmaand<input name="start" type="month" required></label><label data-except="end">Eindmaand vergelijking<input name="end" type="month" required></label>
+<label>Km per jaar<input name="annualKm" type="number" min="1" max="1000000" required></label><label>Maximale eigen inleg (€)<input name="downPayment" type="number" min="0" step="any" required></label>
+<label>Jaarrente (%)<input name="apr" type="number" min="0" max="100" step="any"></label><label>Looptijd lening (maanden)<input name="loanMonths" type="number" min="1" max="600" required></label>
+<label>Koopprijs gewenste auto (€)<input name="price" type="number" min="0" step="any" placeholder="Volgens dataset"></label><label>Eindwaarde gewenste auto (€)<input name="residual" type="number" min="0" step="any" placeholder="Bij gekozen eindstand"></label>
+</div>
+<details class="settings-block"><summary>Mijn budgetgrenzen</summary><div class="fields dialog-grid">
+<label>Maximale aankoopkosten (€)<input type="number" name="maxPurchase" min="0" step="any"></label>
+<label>Maximaal leenbedrag (€)<input type="number" name="maxBorrow" min="0" step="any"></label>
+<label>Maximale maanduitgaven (€)<input type="number" name="maxMonthly" min="0" step="any"></label>
+<label>Maximale gemiddelde gebruikskosten per maand (€)<input type="number" name="maxEconomicMonthly" min="0" step="any"></label>
+</div></details>
+<details class="settings-block"><summary>Laden, aansluiting en bijkomende kosten</summary>
+<div class="fields dialog-grid">
+<label>Thuisladen (%)<input type="number" name="homeShare" min="0" max="100" step="any"></label>
+<label>Laden op werk (%)<input type="number" name="workShare" min="0" max="100" step="any"></label>
+<label>Snelladen (%)<input type="number" name="fastShare" min="0" max="100" step="any"></label>
+<label>Tarief thuis (€/kWh)<input type="number" name="homePrice" min="0" max="100" step="any" placeholder="Volgens scenario"></label>
+<label>Tarief op werk (€/kWh)<input type="number" name="workPrice" min="0" max="100" step="any" placeholder="Onbekend"></label>
+<label>Tarief openbare buurtpaal (€/kWh)<input type="number" name="publicPrice" min="0" max="100" step="any" placeholder="Volgens scenario"></label>
+<label>Snellaadtarief (€/kWh)<input type="number" name="fastPrice" min="0" max="100" step="any" placeholder="Volgens scenario"></label>
+<label>Eenmalige installatie incl. groep en kabelmat (€)<input type="number" name="install" min="0" step="any" placeholder="Bij thuisladen"></label>
+<label>Pas-, sessie- en parkeerkosten bij laden (€/maand)<input type="number" name="chargeFees" min="0" step="any" value="0"></label>
+</div><p>Het resterende aandeel gaat naar de buurtpaal. Bij thuisladen telt de installatie één keer mee als contante uitgave. Vul € 0 in voor een reeds betaalde installatie.</p></details>
+<fieldset data-for="end"><legend>Oprijden</legend><label>Verwachte eindstand (km)<input type="number" name="endKm" min="1" step="1"></label><p>Vul een onderbouwde aanname en bij eindwaarde de verwachte sloop- of inruilopbrengst in.</p></fieldset>
+<fieldset data-for="bridge repair"><legend>Tweede auto in de vergelijking</legend><div class="fields dialog-grid"><label>Tijdelijke of te repareren auto<select name="other"></select></label>
+<label data-for="bridge">Koopprijs tijdelijke auto (€)<input name="otherPrice" type="number" min="0" step="any" placeholder="Volgens dataset"></label>
+<label data-for="repair">Waarde in huidige staat (€)<input name="currentValue" type="number" min="0" step="any"></label>
+<label data-for="repair">Waarde direct na reparatie (€)<input name="repairedValue" type="number" min="0" step="any" placeholder="Anders gelijk aan huidige waarde"></label>
+<label>Verkoopopbrengst tijdelijke / gerepareerde auto (€)<input name="otherSale" type="number" min="0" step="any"></label></div></fieldset>
+<fieldset data-for="bridge"><legend>Overstap naar de gewenste auto</legend><div class="fields dialog-grid"><label>Wisselmaand<input name="switchMonth" type="month"></label>
+<label>Koopprijs opvolger bij overstap (€)<input name="laterPrice" type="number" min="0" step="any" placeholder="Zelfde als bij direct kopen"></label>
+<label>Eindwaarde opvolger (€)<input name="laterSale" type="number" min="0" step="any" placeholder="Bij kortere gebruiksduur"></label>
+<label>Extra gespaard voor de overstap (€)<input name="extraSavings" type="number" min="0" step="any" value="0"></label></div></fieldset>
+<fieldset data-for="repair"><legend>Reparatie en stilstand</legend><div class="fields dialog-grid"><label>Reparatieofferte (€)<input name="repairBill" type="number" min="0" step="any"></label>
+<label>Dagen zonder auto<input name="days" type="number" min="0" value="0"></label><label>Vervangend vervoer per dag (€)<input name="dailyRent" type="number" min="0" step="any" value="0"></label></div><p>Deze berekening gaat uit van een afbetaalde te repareren auto. De verkoopopbrengst nu is beschikbaar voor de vervanger.</p></fieldset>
+<fieldset data-for="buy bridge end"><legend>Caravanritten</legend>
+<div id="knaus-controls"></div>
+<p id="knaus-fit" class="small"></p>
+<label><input name="rent" type="checkbox"> Vervangende trekauto meerekenen</label>
+<div id="rent-details" class="fields dialog-grid"><label>Aantal ritten in de periode met vervangende trekauto<input name="trips" type="number" min="0"></label><label>Kosten per hele reis incl. huur en kilometers (€)<input name="tripCost" type="number" min="0" step="any"></label></div><small>Bij de tijdelijke route geldt deze post voor de periode tot de wissel.</small></fieldset>
+<fieldset data-for="buy end"><legend>Beschikbare buffer</legend><div class="fields dialog-grid"><label>Beschikbaar spaargeld vóór aankoop (€)<input name="savings" type="number" min="0" step="any"></label><label>Extra tegenvaller incl. vervoer (€)<input name="shock" type="number" min="0" step="any"></label></div></fieldset>
+<p><button type="button" class="button outline" id="share">Kopieer deze configuratie als link</button></p></form>
+<section id="results" class="panel" aria-live="polite" hidden></section>
+</main></body></html>

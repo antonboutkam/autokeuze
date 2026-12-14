@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101f31">
+  <title>Meerjarenbegroting · Autokeuze</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="module" src="assets/budget.mjs"></script>
+</head>
+<body class="budget-page">
+  <a class="skip" href="#begroting">Naar de begroting</a>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="brand" href="index.html"><span class="brand-icon" id="brand-icon"></span>Autokeuze</a>
+      <nav aria-label="Hoofdnavigatie">
+        <a href="index.html#overzicht">Overzicht</a>
+        <a href="index.html#vergelijking">Vergelijken</a>
+        <a href="begroting.html" class="nav-overview" aria-current="page">Begroting</a>
+      </nav>
+    </div>
+  </header>
+  <main class="shell" id="begroting">
+    <header class="budget-title">
+      <h1>Meerjarenbegroting</h1>
+      <p>Vergelijk de totale gebruikskosten van alle auto’s, jaar voor jaar.</p>
+    </header>
+    <p id="startup" class="status" role="status">Dataset laden…</p>
+    <noscript><p class="status">Schakel JavaScript in om de begroting te berekenen.</p></noscript>
+    <div id="ready" hidden>
+      <p id="budget-notice" class="status" role="status" hidden></p>
+      <form class="panel fields budget-controls" id="budget-form">
+        <label><span id="scenario-label">Scenario</span><select name="scenario" aria-labelledby="scenario-label"></select></label>
+        <label><span id="years-label">Gebruiksduur</span><span class="unit-input"><input type="number" name="years" min="0.08333333333333333" max="30" step="any" required aria-labelledby="years-label years-unit" aria-describedby="year-hint"><span id="years-unit">jaar</span></span></label>
+        <fieldset class="segmented budget-mode">
+          <legend>Weergave</legend>
+          <label><input type="radio" name="mode" value="cumulative" checked><span>T/m dit jaar</span></label>
+          <label><input type="radio" name="mode" value="annual"><span>Per jaar</span></label>
+        </fieldset>
+        <p id="year-hint" class="sr-only">Afgerond op hele maanden. Aanpassingen aan de gebruiksduur gelden op deze pagina.</p>
+      </form>
+      <div class="budget-assumptions"><p id="budget-assumptions"></p><a href="index.html#quick-settings">Uitgangspunten wijzigen</a></div>
+      <p id="budget-feedback" class="sr-only" role="status"></p>
+      <div id="budget-result"></div>
+      <nav class="rdw-pagination" id="budget-pages" hidden aria-label="Begrotingspagina’s"><button type="button" class="button outline" id="budget-prev">Vorige</button><span id="budget-page"></span><button type="button" class="button outline" id="budget-next">Volgende</button></nav>
+      <details class="panel methods">
+        <summary>Hoe zijn de jaarkosten berekend?</summary>
+        <div class="methods-body">
+          <p>De gebruikskosten bestaan uit brandstof of stroom, onderhoud, belasting, verzekering, afschrijving, rente en leningkosten. De afschrijving is de aankoopprijs inclusief bijkomende aankoopkosten min de geschatte restwaarde. We verdelen die afschrijving gelijkmatig over de maanden van de gekozen periode. Een tussentijds bedrag in de tabel rekent met die verdeling.</p>
+          <p>Rente en maandelijkse leningkosten tellen mee in de jaren waarin je ze betaalt. Eventuele afsluitkosten vallen in jaar 1. Bij een korter laatste jaar rekenen we alleen de resterende maanden.</p>
+          <p>Klik op een auto voor de kasbegroting. Daar zie je je eigen inleg bij aankoop, de aflossingen per jaar en de verkoopopbrengst en restschuld aan het einde van de periode. Het netto totaal komt overeen met de totale gebruikskosten.</p>
+        </div>
+      </details>
+    </div>
+  </main>
+  <dialog id="budget-detail" class="budget-detail-dialog" aria-labelledby="budget-detail-title">
+    <div class="dialog-header"><h2 id="budget-detail-title">Kasbegroting</h2><button class="button icon-button" type="button" id="close-budget-detail" aria-label="Sluiten"></button></div>
+    <div class="dialog-body" id="budget-detail-content"></div>
+  </dialog>
+  <footer class="shell footer"><span>Autokeuze</span><a href="index.html#rekenmethode">Rekenmethode</a></footer>
+</body>
+</html>

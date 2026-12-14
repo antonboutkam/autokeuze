@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101f31">
+  <title>Autodetails · Autokeuze</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="module" src="assets/vehicle.mjs"></script>
+</head>
+<body class="vehicle-page">
+  <a class="skip" href="#auto-details">Naar de autodetails</a>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="brand" href="index.html"><span class="brand-icon" id="brand-icon"></span>Autokeuze</a>
+      <nav aria-label="Hoofdnavigatie">
+        <a href="index.html#overzicht">Overzicht</a>
+        <a href="index.html#vergelijking">Vergelijken</a>
+        <a id="budget-navigation" href="begroting.html">Begroting</a>
+      </nav>
+    </div>
+  </header>
+  <main class="shell" id="auto-details">
+    <p id="startup" class="status" role="status">Autogegevens laden…</p>
+    <noscript><p class="status">Schakel JavaScript in om de autodetails te bekijken.</p></noscript>
+    <div id="ready" hidden>
+      <header class="vehicle-header">
+        <h1 id="vehicle-title"></h1>
+        <div class="vehicle-header-links"><a class="button outline" href="#vraagprijzen">Bekijk vraagprijzen</a><a class="button outline" href="#begroting">Bekijk begroting</a></div>
+      </header>
+      <p class="status" id="vehicle-notice" role="status" hidden></p>
+      <p><a id="decision-link" href="scenario.html">Reken aankoop, reparatie of tijdelijke auto door</a></p>
+      <div class="panel vehicle-summary" id="vehicle-summary"></div>
+      <section id="eigen-kosten" class="panel history-panel" aria-labelledby="own-cost-title" hidden>
+        <h2 id="own-cost-title">Werkelijke autokosten</h2>
+        <div class="history-heading">
+          <label>Importeer kostengeschiedenis <input id="own-history-file" type="file" accept=".json,application/json"></label>
+        </div>
+        <p id="own-history-status" role="status"></p>
+        <div id="own-cost-content"></div>
+      </section>
+      <section id="vraagprijzen" class="vehicle-market" aria-labelledby="market-title"></section>
+      <section id="begroting" class="vehicle-budget" aria-labelledby="vehicle-budget-title">
+        <div class="inventory-heading">
+          <h2 id="vehicle-budget-title">Meerjarenbegroting</h2>
+          <a id="compare-budget" href="begroting.html">Begroting van alle auto’s</a>
+        </div>
+        <form class="panel fields budget-controls vehicle-budget-controls" id="vehicle-budget-form">
+          <label><span id="scenario-label">Scenario</span><select name="scenario" aria-labelledby="scenario-label"></select></label>
+          <label><span id="years-label">Gebruiksduur</span><span class="unit-input"><input type="number" name="years" min="0.08333333333333333" max="30" step="any" required aria-labelledby="years-label years-unit" aria-describedby="year-hint"><span id="years-unit">jaar</span></span></label>
+          <p id="year-hint" class="small muted">Afgerond op hele maanden. De gekozen duur staat in de link naar deze begroting.</p>
+        </form>
+        <div class="budget-assumptions"><p id="budget-assumptions"></p><a href="index.html#quick-settings">Uitgangspunten wijzigen</a></div>
+        <div id="vehicle-budget-table"></div>
+        <details class="panel methods" id="cash-budget">
+          <summary>Kasbegroting per jaar bekijken</summary>
+          <div class="methods-body" id="vehicle-cash-table"></div>
+        </details>
+      </section>
+      <section id="model-specificaties" class="panel vehicle-specs" aria-labelledby="vehicle-specs-title">
+        <h2 id="vehicle-specs-title">Specificaties en kostenopbouw</h2>
+        <div id="vehicle-specs"></div>
+      </section>
+    </div>
+  </main>
+  <footer class="shell footer"><span>Autokeuze</span><a href="index.html#rekenmethode">Rekenmethode</a></footer>
+</body>
+</html>

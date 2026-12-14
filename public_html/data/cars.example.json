@@ -1,0 +1,3139 @@
+{
+  "schema_version": "1.0.0",
+  "dataset_title": "Autovergelijker Nederland — hypothetische voorbeelden",
+  "as_of_date": "2026-12-05",
+  "currency": "EUR",
+  "country": "NL",
+  "scenario_semantics": {
+    "optimistic": "Gunstiger voor de gebruiker: kosten en verbruik lager, restwaarde en bereik hoger.",
+    "realistic": "Centrale indicatieve aanname, geen statistische verwachting.",
+    "pessimistic": "Ongunstiger voor de gebruiker: kosten en verbruik hoger, restwaarde en bereik lager.",
+    "correlation": "Scenario’s zijn samenhangende stresstests, geen kansen of gegarandeerde grenzen; sommige variabelen zijn gecorreleerd."
+  },
+  "general_settings": {
+    "annual_distance_km": 25000,
+    "comparison_years": 4,
+    "own_funds_eur": 5000,
+    "maximum_borrowing_eur": null,
+    "budget_status": "example_editable",
+    "fuel_prices": {
+      "petrol": {
+        "unit": "EUR/L",
+        "status": "estimate",
+        "values": {
+          "optimistic": 1.95,
+          "realistic": 2.25,
+          "pessimistic": 2.65
+        },
+        "source_ids": [
+          "fuel"
+        ],
+        "assumptions": "Centrale pompprijs lager dan landelijke adviesprijs 2,411 op 4 december 2026; korting verschilt per locatie en prijzen veranderen."
+      },
+      "diesel": {
+        "unit": "EUR/L",
+        "status": "estimate",
+        "values": {
+          "optimistic": 1.9,
+          "realistic": 2.2,
+          "pessimistic": 2.6
+        },
+        "source_ids": [
+          "fuel2"
+        ],
+        "assumptions": "Scenario, geen gegarandeerde pompprijs."
+      },
+      "lpg": {
+        "unit": "EUR/L",
+        "status": "estimate",
+        "values": {
+          "optimistic": 0.95,
+          "realistic": 1.05,
+          "pessimistic": 1.34
+        },
+        "source_ids": [
+          "lpg_pomp",
+          "lpg_advies"
+        ],
+        "assumptions": "€ 1,05 per liter sluit aan op de pompmediaan van 11 december 2026. Het hoge scenario gebruikt ongeveer de landelijke adviesprijs. Reken met de prijs bij je eigen pomp."
+      }
+    },
+    "electricity_prices": {
+      "home": {
+        "unit": "EUR/kWh",
+        "status": "estimate",
+        "values": {
+          "optimistic": 0.22,
+          "realistic": 0.24,
+          "pessimistic": 0.45
+        },
+        "source_ids": [
+          "laadonderzoek_mc"
+        ],
+        "assumptions": "Landelijk referentietarief. Vervang dit door het eigen energiecontract als thuisladen beschikbaar komt."
+      },
+      "public_ac": {
+        "unit": "EUR/kWh",
+        "status": "estimate",
+        "values": {
+          "optimistic": 0.35,
+          "realistic": 0.35,
+          "pessimistic": 0.75
+        },
+        "source_ids": [
+          "laadonderzoek_publiek_nh"
+        ],
+        "assumptions": "Scenario met het gepubliceerde buurttarief vanaf € 0,35 per kWh. Laadpas, sessie- en parkeerkosten kunnen het eindbedrag veranderen."
+      },
+      "fast_dc": {
+        "unit": "EUR/kWh",
+        "status": "estimate",
+        "values": {
+          "optimistic": 0.49,
+          "realistic": 0.7,
+          "pessimistic": 0.95
+        },
+        "source_ids": [
+          "laadonderzoek_mc"
+        ],
+        "assumptions": "Landelijk referentietarief voor snelladen. Controleer de prijs voor de gekozen pas en route."
+      }
+    },
+    "charging_shares": {
+      "home": 0,
+      "public_ac": 0.9,
+      "fast_dc": 0.1,
+      "status": "assumption",
+      "note": "Startscenario zonder thuislaadpunt. De verdeling is een aanpasbare aanname van 90% openbare buurtpaal en 10% snelladen. Personeelsladen is onbevestigd."
+    },
+    "charging_loss_fraction": {
+      "unit": "fraction",
+      "status": "estimate",
+      "values": {
+        "optimistic": 0.06,
+        "realistic": 0.12,
+        "pessimistic": 0.2
+      },
+      "source_ids": [
+        "evenergy"
+      ],
+      "assumptions": "Elektriciteit van de meter = verbruik voertuig / (1 - laadverliesfractie); tel laadverlies precies eenmaal mee."
+    },
+    "loan": {
+      "annual_interest_percent": {
+        "unit": "percent_per_year",
+        "status": "estimate",
+        "values": {
+          "optimistic": 5,
+          "realistic": 8,
+          "pessimistic": 12
+        },
+        "source_ids": [],
+        "assumptions": "Illustratieve vaste debetrente; geen persoonlijke kredietofferte. JKP en voorwaarden controleren."
+      },
+      "term_months": 60,
+      "one_off_fee_eur": 0,
+      "monthly_fee_eur": 0,
+      "repayment": "monthly_annuity",
+      "status": "assumption"
+    },
+    "insurance_assumptions": {
+      "age_years": null,
+      "residence": null,
+      "claim_free_years": null,
+      "claim_free_years_status": "assumed_not_user_confirmed",
+      "used_coverage": "WA beperkt casco",
+      "new_coverage": "allrisk"
+    },
+    "tax_assumptions": {
+      "province": "Noord-Holland",
+      "reference_year": 2026,
+      "weight_basis": "massa rijklaar vanaf 1 juli 2026",
+      "electric_discount_fraction_by_year": {
+        "2026": 0.3,
+        "2027": 0.3,
+        "2028": 0.3,
+        "2029": 0.25,
+        "2030": 0
+      },
+      "note": "Basisschattingen gelden voor 2026; herbereken per jaar met opcenten, tariefwijzigingen en toepasselijke EV-korting. Zonder jaartarieven is een raming na 2026 voorlopig.",
+      "source_ids": [
+        "tax",
+        "evtax"
+      ]
+    },
+    "towing_filter": {
+      "required_braked_kg": 900,
+      "required_unbraked_kg": null,
+      "require_towbar_present": false,
+      "driver_license": "unknown",
+      "status": "editable_assumption",
+      "logic": "Driewaardig: unknown blijft onbekend. Technische geschiktheid vereist het relevante geremd/ongeremd trekgewicht; bevestig haak, kogeldruk, combinatie en rijbewijs afzonderlijk.",
+      "source_ids": [
+        "license"
+      ]
+    }
+  },
+  "calculation_contract": {
+    "annual_energy": "annual_distance_km / 100 * scenario consumption * fuel price; EV: multiply by weighted charging price and divide by (1 - charging loss fraction). LPG: tel apart het benzineverbruik voor koude starts op tegen de benzineprijs.",
+    "annual_maintenance": "Gebruik uitsluitend het bedrag per jaar; bij andere jaarkilometrage is proportioneel schalen slechts een ruwe aanname en kan een vaste component bestaan.",
+    "ownership_cost": "aankoopprijs - restwaarde + energie + onderhoud + MRB + verzekering + betaalde financieringsrente + kosten lening. Hoofdsomaflossing niet toevoegen aan afschrijving.",
+    "cash_flow": "eigen betaling + maandtermijnen + bijkomende kosten + gebruikskosten; corrigeer bij verkoop voor verkoopopbrengst en resterende schuld. Niet optellen bij ownership_cost.",
+    "loan_principal": "max(0, purchase_price - own_funds_eur); als hoger dan maximum_borrowing_eur: niet financierbaar binnen ingestelde grens.",
+    "annuity": "r = annual_interest_percent / 100 / 12; n = term_months; betaling = principal*r/(1-(1+r)^(-n)); bij r=0 principal/n. Reken rente tot einde vergelijkingsduur en houd rekening met restant schuld; bereken JKP apart indien kosten.",
+    "residual_value_warning": "Restwaarde geldt alleen bij referentie 4 jaar en 100.000 km extra. Bij wijziging geen schijnnauwkeurige extrapolatie: toon verouderd en vraag nieuwe schatting.",
+    "excluded": "Parkeren, tol, boetes, pechhulp, financieringsopportunitykosten, thuislaadpaal, trekhaak, aanhanger en uitzonderlijke schades tenzij apart toegevoegd."
+  },
+  "provenance_and_quality": {
+    "price_note": "De prijsbron per model vermeldt peildatum, vraagprijs, kilometerverschil en waar relevant een afwijkende uitvoering. De centrale prijs is een referentie voor de begroting. Verkoopwaarde, onderhoud, verzekering en toekomstige belasting blijven ramingen.",
+    "status_definitions": {
+      "fact": "Controleerbaar brongegeven, kan wijzigen.",
+      "estimate": "Schatting of illustratieve aanname.",
+      "derived": "Berekening op basis van andere waarden.",
+      "unknown": "Onbekend.",
+      "unverified": "Nog te controleren.",
+      "model_specific_reference_verify_registration": "Bron voor genoemde uitvoering; individuele RDW-goedkeuring controleren."
+    },
+    "risk_note": "Kilometerstand alleen voorspelt geen levensduur of reparatie; null is onbekend, nooit als nul behandelen.",
+    "diesel_note": "Bij 25.000 km/jaar en veel langere ritten is diesel een toetsbare optie, maar hogere MRB en onderhoud kunnen voordeel wegvagen; centrale brandstofprijzen maken voordeel onzeker."
+  },
+  "sources": {
+    "tax": {
+      "title": "Belastingdienst: motorrijtuigenbelasting berekenen",
+      "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/auto-en-vervoer/content/hulpmiddel-motorrijtuigenbelasting-berekenen",
+      "accessed_on": "2026-12-05"
+    },
+    "evtax": {
+      "title": "Rijksoverheid: belastingvoordelen schone auto’s",
+      "url": "https://www.rijksoverheid.nl/themas/belastingen-uitkeringen-en-toeslagen/belastingen-op-auto-en-motor/belastingvoordelen-klimaat",
+      "accessed_on": "2026-12-05"
+    },
+    "tariffs": {
+      "title": "Wegenbelasting tabel 2026 per gewichtsklasse",
+      "url": "https://www.wegenbelastingwijzer.nl/wegenbelasting-tarieven-2026",
+      "accessed_on": "2026-12-05"
+    },
+    "fuel": {
+      "title": "UnitedConsumers: Euro95 adviesprijzen 4 december 2026",
+      "url": "https://www.unitedconsumers.com/tanken/brandstofprijzen/product/euro95",
+      "accessed_on": "2026-12-05"
+    },
+    "fuel2": {
+      "title": "Den Hartog adviesprijzen benzine, diesel en laden",
+      "url": "https://www.denhartogbv.com/retail/adviesprijs/",
+      "accessed_on": "2026-12-05"
+    },
+    "license": {
+      "title": "Rijksoverheid: rijbewijs voor aanhanger of caravan",
+      "url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/rijbewijs/met-welk-rijbewijs-mag-ik-een-motorvoertuig-met-aanhangwagen-besturen",
+      "accessed_on": "2026-12-05"
+    },
+    "evenergy": {
+      "title": "EV Database: werkelijk energieverbruik",
+      "url": "https://ev-database.org/nl/informatie/stroomverbruik-hybride-elektrische-auto",
+      "accessed_on": "2026-12-05"
+    },
+    "jazz": {
+      "title": "ANWB Honda Jazz 1.4 VTEC Comfort",
+      "url": "https://www.anwb.nl/auto/informatie/honda/jazz/iii-1e-facelift/8868b702-0e99-49ac-8886-5870959b01d8",
+      "accessed_on": "2026-12-05"
+    },
+    "ceed": {
+      "title": "ANWB Kia Ceed Sportswagon 1.0 GT-Plusline",
+      "url": "https://www.anwb.nl/auto/informatie/kia/cee-d/iii/38c018d6-ae06-4ef3-80f3-e359fd54a1ff",
+      "accessed_on": "2026-12-05"
+    },
+    "ceed2": {
+      "title": "ANWB Kia Ceed Sportswagon 1.0 Dynamicline",
+      "url": "https://www.anwb.nl/auto/informatie/kia/cee-d/iii/34c57961-dc5d-48f9-8b70-88017057209c",
+      "accessed_on": "2026-12-05"
+    },
+    "auris": {
+      "title": "ANWB Toyota Auris Touring Sports Hybrid Active",
+      "url": "https://www.anwb.nl/auto/informatie/toyota/auris/ii-1e-facelift/0e324f13-6983-4d4e-afab-5c2dc2213418",
+      "accessed_on": "2026-12-05"
+    },
+    "prius": {
+      "title": "ANWB Toyota Prius Wagon Hybrid",
+      "url": "https://www.anwb.nl/auto/informatie/toyota/prius/iii/138dc8a3-6c66-4893-b2a7-f1ef626fc825",
+      "accessed_on": "2026-12-05"
+    },
+    "diesel": {
+      "title": "ANWB Skoda Octavia Combi 1.6 TDI",
+      "url": "https://www.anwb.nl/auto/informatie/skoda/octavia/iii-1e-facelift/dc8f2065-622d-466b-8729-12d4e3f21c33",
+      "accessed_on": "2026-12-05"
+    },
+    "octavia": {
+      "title": "ANWB Skoda Octavia specificaties",
+      "url": "https://www.anwb.nl/auto/informatie/skoda/octavia/iii/ce871057-a9ca-4885-a35e-bd4cc0fbf19f",
+      "accessed_on": "2026-12-05"
+    },
+    "kona": {
+      "title": "EV Database Hyundai Kona Electric 64 kWh MY20",
+      "url": "https://ev-database.org/nl/auto/1204/Hyundai-Kona-Electric-64-kWh",
+      "accessed_on": "2026-12-05"
+    },
+    "niro": {
+      "title": "EV Database Kia Niro EV 64.8 kWh",
+      "url": "https://ev-database.org/nl/auto/1666/Kia-Niro-EV",
+      "accessed_on": "2026-12-05"
+    },
+    "mgzs": {
+      "title": "EV Database MG ZS EV Standard Range",
+      "url": "https://ev-database.org/nl/auto/1540/MG-ZS-EV-Standard-Range",
+      "accessed_on": "2026-12-05"
+    },
+    "mg4": {
+      "title": "EV Database MG4 Electric 64 kWh MY22-25",
+      "url": "https://ev-database.org/nl/auto/1708/MG-MG4-Electric-64-kWh",
+      "accessed_on": "2026-12-05"
+    },
+    "mg4new": {
+      "title": "EV Database MG4 Premium Long Range MY26",
+      "url": "https://ev-database.org/nl/auto/3467/MG-MG4-Premium-Long-Range",
+      "accessed_on": "2026-12-05"
+    },
+    "tesla": {
+      "title": "EV Database Tesla Model 3 SR+ PANA 2170L",
+      "url": "https://ev-database.org/nl/auto/1485/Tesla-Model-3-Standard-Range-Plus",
+      "accessed_on": "2026-12-05"
+    },
+    "focus_18_specs": {
+      "title": "AutoWereld · Ford Focus Wagon 1.8 Limited uit 2010",
+      "url": "https://www.autowereld.nl/ford/focus-wagon/1-8-limited-44104441/details.html",
+      "accessed_on": "2026-12-11"
+    },
+    "focus_18_anwb": {
+      "title": "ANWB · Specificaties Focus Wagon 1.8 92 kW",
+      "url": "https://www.anwb.nl/auto/informatie/ford/focus/ii-1e-facelift/ba2a58c4-25e8-df11-a731-000c29d2a1e4",
+      "accessed_on": "2026-12-11"
+    },
+    "focus_18_review": {
+      "title": "ANWB · Occasionspecial Ford Focus",
+      "url": "https://www.anwb.nl/auto/tests/auto-reviews/detail/3035da80a0e8ab87b9a49c4f652b14c5",
+      "accessed_on": "2026-12-11"
+    },
+    "focus_18_markt": {
+      "title": "AutoWereld · Vraagprijzen Ford Focus Wagon Limited",
+      "url": "https://www.autowereld.nl/ford/focus-wagon/_limited",
+      "accessed_on": "2026-12-11"
+    },
+    "focus_18_mrb": {
+      "title": "Noord-Holland Mobiel · MRB-indicatie vergelijkbare Focus 1.8",
+      "url": "https://www.noord-hollandmobiel.nl/tweedehands-auto/ford/focus-wagon-18-limited-flexf/22453683",
+      "accessed_on": "2026-12-11"
+    },
+    "rvo_tco_2025": {
+      "title": "RVO · Handreiking Total cost of ownership-berekening voor personenauto’s 2025",
+      "url": "https://www.rvo.nl/sites/default/files/2025-04/Handreiking%20Total%20cost%20of%20ownership%20%28TCO%29-berekening%20voor%20personenauto%27s.pdf",
+      "accessed_on": "2026-12-11"
+    },
+    "focus_18_nh_2026": {
+      "title": "MRB 2026 voor een Ford Focus op benzine in Noord-Holland",
+      "url": "https://wegenbelasting.vertrekinfo.nl/merk/ford/focus/",
+      "accessed_on": "2026-12-11"
+    },
+    "tax_weight_2026": {
+      "title": "Belastingdienst · Motorrijtuigenbelasting berekenen en toepasselijke gewichtsklasse",
+      "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/auto-en-vervoer/content/hulpmiddel-motorrijtuigenbelasting-berekenen",
+      "accessed_on": "2026-12-11"
+    },
+    "lpg_pomp": {
+      "title": "HoeveelBenzine · Nederlandse LPG-pompprijzen en CBS-gemiddelde",
+      "url": "https://hoeveelbenzine.nl/lpg-prijs-vandaag",
+      "accessed_on": "2026-12-12"
+    },
+    "lpg_advies": {
+      "title": "UnitedConsumers · Landelijke LPG-adviesprijs",
+      "url": "https://www.unitedconsumers.com/tanken/brandstofprijzen/product/lpg",
+      "accessed_on": "2026-12-12"
+    },
+    "mrb_nh_2026": {
+      "title": "AutoPlaat · MRB-tabel Noord-Holland 2026 per gewichtsklasse",
+      "url": "https://www.autoplaat.nl/wegenbelasting/noord-holland",
+      "accessed_on": "2026-12-12"
+    },
+    "mrb_oldtimer": {
+      "title": "Belastingdienst · MRB-vrijstelling voor oldtimers",
+      "url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/auto_en_vervoer/belastingen_op_auto_en_motor/motorrijtuigenbelasting/vrijstelling_onder_andere_voor_oldtimers/oldtimers/",
+      "accessed_on": "2026-12-12"
+    },
+    "corolla_ts_techniek": {
+      "title": "Toyota · Corolla Touring Sports technische gegevens",
+      "url": "https://www.vangent.nl/uploads/models/downloads/Prijslijst/Corolla_per_1_maart_2019.pdf#page=22",
+      "accessed_on": "2026-12-12"
+    },
+    "corolla_ts_emmen": {
+      "title": "Toyota ADG Emmen · Corolla Touring Sports 1.8 Hybrid Active",
+      "url": "https://lg-ict-io-p-we-app-ocf-fe.azurewebsites.net/auto/287245347",
+      "accessed_on": "2026-12-12"
+    },
+    "mazda6_ts_deventer": {
+      "title": "JAMES Autoservice · Mazda6 Sportbreak 2.0 SkyActiv-G 145 TS",
+      "url": "https://www.jamesjansen.nl/occasions/56279/mazda-6-sportbreak-20-skyactiv-g-145-ts-navigatie-cruise",
+      "accessed_on": "2026-12-12"
+    },
+    "jogger_2022_techniek": {
+      "title": "Dacia · Technische gegevens Jogger TCe 100 Bi-Fuel",
+      "url": "https://cdn.group.renault.com/dac/nl/brochures-en-prijslijsten/prijslijst/archief/prijslijst-jogger-09-2022.pdf#page=8",
+      "accessed_on": "2026-12-12"
+    },
+    "volvo_245_leek": {
+      "title": "Hofman Leek via Marktplaats · Volvo 245 2.1 LPG uit 1983",
+      "url": "https://www.marktplaats.nl/v/auto-s/volvo/m2466289796-volvo-240-245-station-lpg-bj-1983",
+      "accessed_on": "2026-12-12"
+    },
+    "id4_2021_techniek": {
+      "title": "ADAC · Volkswagen ID.4 Pro Performance 150 kW, 77 kWh",
+      "url": "https://assets.adac.de/image/upload/Autodatenbank/GWInfo/gw0494-vw-id4-seit-2020-bericht.pdf#page=3",
+      "accessed_on": "2026-12-12"
+    },
+    "id4_2021_de": {
+      "title": "JHM Automobile via mobile.de · ID.4 Pro Performance in Halle (Westf.)",
+      "url": "https://suchen.mobile.de/fahrzeuge/details.html?id=53539656261056&vip=1",
+      "accessed_on": "2026-12-12"
+    },
+    "id4_2021_nl": {
+      "title": "Visser & Tromp via AutoTrack · ID.4 Pro Performance in Alkmaar",
+      "url": "https://www.autotrack.nl/a/volkswagen-id-4-elektriciteit-2021-60514378",
+      "accessed_on": "2026-12-12"
+    },
+    "id4_rdw_import": {
+      "title": "RDW · Invoer vanuit een Europees land en registratiekosten",
+      "url": "https://www.rdw.nl/invoeren-exporteren-doorvoeren/invoeren-binnen-europa",
+      "accessed_on": "2026-12-12"
+    },
+    "id4_bpm_historisch": {
+      "title": "Belastingdienst · Historische BPM-tarieven (nihiltarief in 2021)",
+      "url": "https://download.belastingdienst.nl/belastingdienst/docs/bpm_tarieven_bpm0651z14fd.pdf#page=72",
+      "accessed_on": "2026-12-12"
+    },
+    "jogger_comfort_markt": {
+      "title": "Zeeuw & Zeeuw Leiderdorp · Jogger 1.0 TCe Bi-Fuel Comfort 5p",
+      "url": "https://www.zeeuwenzeeuw.nl/voorraad/dacia/jogger/1-0-tce-bi-fuel-comfort-lpgbenzine-andriodapplecarplay-airco-pdccamera-l-m-velgen-1-jaar-garantie-395422173/",
+      "accessed_on": "2026-12-12"
+    },
+    "oldtimer_verzekering": {
+      "title": "ANWB · Voorwaarden recreatieve oldtimerverzekering",
+      "url": "https://www.anwb.nl/verzekeringen/oldtimerverzekering",
+      "accessed_on": "2026-12-12"
+    },
+    "aygo_spec": {
+      "title": "AutoWeek · Aygo Comfort 5-deurs handgeschakeld, 2009–2012",
+      "url": "https://www.autoweek.nl/auto/51034/toyota-aygo-1-0-12v-vvt-i-comfort/",
+      "accessed_on": "2026-12-14"
+    },
+    "aygo_verbruik": {
+      "title": "AutoWeek · Aygo Comfort, 91 tankbeurten",
+      "url": "https://www.autoweek.nl/verbruik/3857/toyota-aygo-1-0-12v-vvt-i-comfort-2010",
+      "accessed_on": "2026-12-14"
+    },
+    "prijs_honda_jazz_2014_14_1": {
+      "title": "Honda Jazz 1.4 Comfort Plus handgeschakeld · € 6.450",
+      "url": "https://tenbruin.nl/occasions/6142652-honda-jazz-1-4-comfort-plus-cruise-control-lm-velgen-mistlampen",
+      "accessed_on": "2026-10-05",
+      "note": "2014. 179.262 km. Eerder gepubliceerde vraagprijs. Beschikbaarheid niet bevestigd. Comfort Plus en circa 29.000 km meer."
+    },
+    "prijs_kia_ceed_sw_2019_10_1": {
+      "title": "Sportswagon 1.0 T-GDi DynamicLine · € 11.450",
+      "url": "https://www.autoscout24.nl/aanbod/kia-ceed-sportswagon-1-0-t-gdi-dynamicline-benzine-grijs-cat_ma39gr200738ge961va1316mt2407tr482501-e96ec162-a0c2-449c-b62b-dd3742a234cb",
+      "accessed_on": "2026-12-14",
+      "note": "2019. 103.290 km. Bouwjaar, motor en uitvoering sluiten aan."
+    },
+    "prijs_kia_ceed_sw_2019_10_2": {
+      "title": "Sportswagon 1.0 T-GDi DynamicLine · € 13.745",
+      "url": "https://www.autoscout24.nl/aanbod/kia-ceed-sportswagon-1-0-t-gdi-dynamicline-stoel-stuurver-benzine-grijs-cat_ma39gr200738ge961va1316mt2407tr482501-56a9f8b8-b7eb-4f17-80e8-7e669e291d80",
+      "accessed_on": "2026-12-14",
+      "note": "2019. 116.167 km. Circa 11.000 km meer."
+    },
+    "prijs_kia_ceed_sw_2020_10_gt_1": {
+      "title": "Sportswagon 1.0 T-GDi · € 13.500",
+      "url": "https://www.autoscout24.nl/aanbod/kia-ceed-sportswagon-1-0-t-gdi-nap-dab-navi-clima-cruise-pd-benzine-grijs-cat_ma39gr200738ge962va1316mt2407tr481310-231afa1f-c687-475f-9046-aefa5ffd914c",
+      "accessed_on": "2026-12-14",
+      "note": "2020. 83.684 km. Vergelijkbare kilometerstand. GT-PlusLine staat niet vermeld."
+    },
+    "prijs_kia_ceed_sw_2020_10_gt_2": {
+      "title": "Sportswagon 1.0 T-GDi GT-Line · € 14.895",
+      "url": "https://www.marktplaats.nl/v/auto-s/kia/m2468441110-kia-ceed-sportswagon-1-0-t-gdi-120-pk-gt-line-panoramadak",
+      "accessed_on": "2026-12-14",
+      "note": "2020. 110.205 km. GT-Line, circa 25.000 km meer."
+    },
+    "prijs_skoda_octavia_2018_16tdi_1": {
+      "title": "Combi 1.6 TDI Greentech Ambition Business · € 9.899",
+      "url": "https://www.autoscout24.nl/aanbod/skoda-octavia-combi-1-6-tdi-greentech-ambition-business-trekhaa-diesel-zwart-cat_ma65gr15222ge293va287mt650tr1133-1bfb3da7-0fed-437f-9ec8-d20f6e106cfb",
+      "accessed_on": "2026-12-14",
+      "note": "2018. 176.990 km. Vergelijkbare kilometerstand. Ambition Business in plaats van ClEVer."
+    },
+    "prijs_toyota_auris_ts_2018_hybrid_1": {
+      "title": "Touring Sports 1.8 Hybrid Style · € 15.999",
+      "url": "https://www.autoscout24.nl/aanbod/toyota-auris-touring-sports-1-8-hybrid-style-camera-led-elektro-benzine-blauw-cat_ma70gr201446ge1209va2084mt3579tr489588-3d733f6f-c1ad-49e2-9a55-6ecc3786eaf5",
+      "accessed_on": "2026-12-14",
+      "note": "2018. 119.734 km. Andere uitvoering, circa 10.000 km minder."
+    },
+    "prijs_toyota_auris_ts_2018_hybrid_2": {
+      "title": "Touring Sports 1.8 Hybrid Freestyle · € 15.995",
+      "url": "https://www.marktplaats.nl/v/auto-s/toyota/m2470993462-toyota-auris-touring-sports-1-8-hybr-freestyle-trekhaak",
+      "accessed_on": "2026-12-14",
+      "note": "2018. 107.000 km. Andere uitvoering, circa 23.000 km minder."
+    },
+    "prijs_toyota_prius_wagon_2015_1": {
+      "title": "Prius Wagon 1.8 Aspiration Limited 7p. · € 16.950",
+      "url": "https://www.belgiemobiel.be/tweedehands-auto/toyota/prius-wagon-18-aspiration-limited-7-prs/22663068",
+      "accessed_on": "2026-12-14",
+      "note": "2015. 194.579 km. Nederlands exemplaar in Heerhugowaard, circa 25.000 km meer."
+    },
+    "prijs_hyundai_kona_2020_64_1": {
+      "title": "Kona EV Comfort 64 kWh · € 19.950",
+      "url": "https://www.marktplaats.nl/v/auto-s/hyundai/m2472679389-hyundai-kona-ev-comfort-64-kwh-soh-100-nederlandse-auto-app",
+      "accessed_on": "2026-12-14",
+      "note": "2020. 100.107 km. Circa 5.000 km meer."
+    },
+    "prijs_hyundai_kona_2020_64_2": {
+      "title": "Kona EV Fashion 64 kWh · € 20.445",
+      "url": "https://www.autoscout24.nl/aanbod/hyundai-kona-ev-fashion-64-kwh-soh-100-acc-carplay-elektrisch-grijs-cat_ma33gr74663ge929va2449mt2284tr484530-c1516faa-c266-402b-8622-92419df4c31a",
+      "accessed_on": "2026-12-14",
+      "note": "2020. 98.353 km. Circa 3.000 km meer."
+    },
+    "prijs_mg_zs_2022_standard_1": {
+      "title": "ZS EV Standard Range Luxury 50 kWh · € 19.995",
+      "url": "https://www.autoscout24.nl/aanbod/mg-zs-ev-standard-range-luxury-50-kwh-leder-navi-p-elektrisch-zwart-cat_ma48gr200995ge1731va1534mt13289tr5236-f931c386-f6fc-4b39-9f1f-bb97672b1cd7",
+      "accessed_on": "2026-12-14",
+      "note": "2022. 64.656 km. Vergelijkbare kilometerstand. De advertentie noemt de accu 50 kWh."
+    },
+    "prijs_mg4_2023_64_1": {
+      "title": "MG4 Long Range Luxury 64 kWh · € 21.495",
+      "url": "https://www.autoscout24.nl/aanbod/mg-mg4-long-range-luxury-64-kwh-elektrisch-grijs-cat_ma48gr200996ge1727mt13284tr5240-f12df7ad-f00b-44ad-b8c4-5ed6d99bc102",
+      "accessed_on": "2026-12-14",
+      "note": "2023. 54.734 km. Vergelijkbare kilometerstand."
+    },
+    "prijs_mg4_2023_64_2": {
+      "title": "MG4 Long Range Comfort 64 kWh · € 21.995",
+      "url": "https://www.autoscout24.nl/aanbod/mg-mg4-long-range-comfort-64kwh-elektrisch-grijs-cat_ma48gr200996ge1727mt13284tr2109-e58fbba7-34d4-43ea-8db3-1daff70bd388",
+      "accessed_on": "2026-12-14",
+      "note": "2023. 53.695 km. Vergelijkbare kilometerstand. Comfort-uitvoering."
+    },
+    "prijs_kia_niro_ev_2023_648_1": {
+      "title": "Niro EV DynamicPlusLine 64,8 kWh · € 28.993",
+      "url": "https://www.autoscout24.nl/aanbod/kia-niro-ev-dynamicplusline-64-8-kwh-automaat-leder-nav-elektrisch-zwart-cat_ma39gr200745ge972va1330mt12501tr484087-a166e7eb-8c31-4ba5-9046-c1e3c98879c5",
+      "accessed_on": "2026-12-14",
+      "note": "2023. 43.481 km. Vergelijkbare kilometerstand."
+    },
+    "prijs_kia_niro_ev_2023_648_2": {
+      "title": "Niro EV DynamicLine 64,8 kWh · € 28.950",
+      "url": "https://www.marktplaats.nl/v/auto-s/kia/m2472291125-kia-niro-ev-dynamicline-64-8-kwh-soh-97-3-all-seasonban",
+      "accessed_on": "2026-12-14",
+      "note": "2023. 54.059 km. Circa 9.000 km meer."
+    },
+    "prijs_tesla_model3_2021_pana_1": {
+      "title": "Model 3 Standard RWD Plus · € 22.945",
+      "url": "https://www.marktplaats.nl/v/auto-s/tesla/m2468349532-tesla-model-3-standard-rwd-plus-60-kwh-soh-360-camera",
+      "accessed_on": "2026-12-14",
+      "note": "2021. 116.300 km. Circa 16.000 km meer. De advertentiekop noemt 60 kWh, de specificaties noemen 55 kWh."
+    },
+    "prijs_mg4_2026_premium_new_1": {
+      "title": "MG4 EV Premium 64 kWh LFP · € 34.600",
+      "url": "https://www.autoscout24.nl/aanbod/mg-mg4-premium-64-kwh-lfp-direct-leverbaar-7-jaar-ga-elektrisch-groen-cat_ma48gr200996ge1727mt13283tr483831-dad6c7e0-42e2-4d98-8b74-703c0019e991",
+      "accessed_on": "2026-12-14",
+      "note": "2026. 10 km. Nieuw aanbod van het vernieuwde model, met 10 km op de teller."
+    },
+    "prijs_ford_focus_wagon_2010_18_1": {
+      "title": "Focus Wagon 1.8 Limited 92 kW · € 2.499",
+      "url": "https://www.noord-hollandmobiel.nl/tweedehands-auto/ford/focus-wagon-18-limited-airco-cruise-cr-nieuwe-koppeling/23104835",
+      "accessed_on": "2026-12-14",
+      "note": "2010. 221.960 km. Nescar. Handgeschakelde stationwagen rond de referentiestand."
+    },
+    "prijs_ford_focus_wagon_2010_18_2": {
+      "title": "Ford Focus Wagon 1.8 Limited AIRCO · € 2.499",
+      "url": "https://www.autoscout24.nl/aanbod/ford-focus-wagon-1-8-limited-airco-cruise-controle-clima-benzine-zwart-cat_ma29gr15537ge272va263mt636tr480220-c7d53c4d-d154-41a0-8d80-960ab0ea2360",
+      "accessed_on": "2026-12-14",
+      "note": "2010. 242.965 km. Vergelijkbare handgeschakelde uitvoering en tellerstand."
+    },
+    "prijs_ford_focus_wagon_2010_18_3": {
+      "title": "Ford Focus Wagon 1.8 Limited Flex.F. · € 2.950",
+      "url": "https://www.autoscout24.nl/aanbod/ford-focus-wagon-1-8-limited-flex-f-benzine-zwart-cat_ma29gr15537ge272va263mt636tr480220-1878eb19-d615-4f4d-8027-6830c127de55",
+      "accessed_on": "2026-12-14",
+      "note": "2010. 221.632 km. Vergelijkbare handgeschakelde uitvoering en tellerstand."
+    },
+    "prijs_toyota_corolla_ts_2020_18_1": {
+      "title": "Corolla Touring Sports 1.8 Hybrid Active · € 17.950",
+      "url": "https://lg-ict-io-p-we-app-ocf-fe.azurewebsites.net/auto/287245347",
+      "accessed_on": "2026-12-14",
+      "note": "2020. 174.287 km. ADG Emmen. Controleer de trekhaak bij het exemplaar."
+    },
+    "prijs_mazda6_sportbreak_2018_145_1": {
+      "title": "Mazda6 Sportbreak 2.0 SkyActiv-G 145 TS · € 18.895",
+      "url": "https://www.jamesjansen.nl/occasions/56279/mazda-6-sportbreak-20-skyactiv-g-145-ts-navigatie-cruise",
+      "accessed_on": "2026-12-14",
+      "note": "2018. 80.941 km. De aanbieder vermeldt bouwjaar 2018 en eerste tenaamstelling in oktober 2019."
+    },
+    "prijs_dacia_jogger_2022_ecog_1": {
+      "title": "Jogger TCe 100 Bi-Fuel Comfort 5p. · € 15.735",
+      "url": "https://www.zeeuwenzeeuw.nl/voorraad/dacia/jogger/1-0-tce-bi-fuel-comfort-lpgbenzine-andriodapplecarplay-airco-pdccamera-l-m-velgen-1-jaar-garantie-395422173/",
+      "accessed_on": "2026-12-14",
+      "note": "2022. 63.193 km. De detailpagina vermeldt 63.193 km en de voorraadlijst 68.758 km. De uitrustingslijst vermeldt een LPG-installatie. Controleer het MRB-bedrag voor LPG G3."
+    },
+    "prijs_volvo_245_1983_lpg_1": {
+      "title": "Volvo 245 2.1 station LPG · € 23.900",
+      "url": "https://www.belgiemobiel.be/tweedehands-auto/volvo/240-245-station-lpg/22680643",
+      "accessed_on": "2026-12-14",
+      "note": "1983. 160.258 km. Nederlandse dealer in Leek. LPG staat in de beschrijving; de advertentierubriek vermeldt benzine."
+    },
+    "prijs_vw_id4_2021_pro_performance_import_1": {
+      "title": "ID.4 Pro Performance · Duitse vraagprijs · € 23.380",
+      "url": "https://suchen.mobile.de/fahrzeuge/details.html?id=53539656261056&vip=1",
+      "accessed_on": "2026-12-12",
+      "note": "2021. 99.998 km. Bruto prijs met Duitse btw. De dealer vermeldt een trekhaak en 91,9% accugezondheid. Vóór invoer."
+    },
+    "prijs_toyota_aygo_2010_10_comfort_1": {
+      "title": "Aygo 1.0-12V Comfort 5-deurs · € 3.450",
+      "url": "https://www.noord-brabantmobiel.nl/tweedehands-auto/toyota/aygo-10-12v-comfort/22899525",
+      "accessed_on": "2026-12-14",
+      "note": "2010. 156.846 km. Rivan, Breda. Zelfde uitvoering en bouwjaar."
+    },
+    "prijs_toyota_aygo_2010_10_comfort_2": {
+      "title": "Aygo 1.0-12V Comfort 5-deurs · € 3.599",
+      "url": "https://occasions.garagetcentrum.nl/stock/sort/datum_toegevoegd/DESC/vehicles/96/details/58450064/toyota-aygo-1-0-12v-comfort/",
+      "accessed_on": "2026-12-14",
+      "note": "2010. 145.375 km. Garage ’t Centrum. Zelfde uitvoering, circa 15.000 km minder."
+    },
+    "prijs_toyota_aygo_2010_10_comfort_3": {
+      "title": "Toyota Aygo 1.0-12V Comfort Nwe APK airco (bj 2010) · € 2.450",
+      "url": "https://www.marktplaats.nl/v/auto-s/toyota/m2473345441-toyota-aygo-1-0-12v-comfort-nwe-apk-airco-bj-2010",
+      "accessed_on": "2026-12-14",
+      "note": "2010. 155.668 km. Vergelijkbare handgeschakelde uitvoering en tellerstand."
+    },
+    "prijs_toyota_aygo_2010_10_comfort_4": {
+      "title": "Toyota Aygo 1.0-12V Comfort Airco carplay Nieuwe apk · € 2.750",
+      "url": "https://www.autoscout24.nl/aanbod/toyota-aygo-1-0-12v-comfort-airco-carplay-nieuwe-apk-benzine-grijs-cat_ma70gr201443ge1214va3888mt12928tr483270-591a2b6a-7f9a-4089-ae29-7aaaddf38bd3",
+      "accessed_on": "2026-12-14",
+      "note": "2010. 175.609 km. Vergelijkbare handgeschakelde uitvoering en tellerstand."
+    },
+    "laadonderzoek_mc": {
+      "title": "Milieu Centraal · kosten laden en installatie",
+      "url": "https://www.milieucentraal.nl/duurzaam-vervoer/elektrische-auto/opladen-elektrische-auto/",
+      "accessed_on": "2026-12-14"
+    },
+    "laadonderzoek_publiek_nh": {
+      "title": "Openbare laadpunten en indicatieve tarieven",
+      "url": "https://www.laadpaalzoeker.com/laadpalen",
+      "accessed_on": "2026-12-14",
+      "note": "Richtprijs bij het voordelige buurtlaadpunt. Tarief kan per betaalwijze afwijken."
+    }
+  },
+  "vehicle_examples": [
+    {
+      "id": "honda_jazz_2014_14",
+      "record_type": "hypothetical_example",
+      "identification": {
+        "make": "Honda",
+        "model": "Jazz",
+        "variant": "1.4 i-VTEC Comfort 73 kW handgeschakeld",
+        "model_year": 2014,
+        "powertrain": "petrol",
+        "condition": "used",
+        "purchase_odometer_km": 150000,
+        "status": "hypothetical",
+        "source_ids": [
+          "jazz"
+        ]
+      },
+      "practical_fit": "Compact maar verrassend flexibel interieur; beperkte bagageruimte voor lange gezinsvakanties.",
+      "costs": {
+        "purchase_price": {
+          "unit": "EUR",
+          "status": "estimate",
+          "values": {
+            "optimistic": 5450,
+            "realistic": 6450,
+            "pessimistic": 7450
+          },
+          "source_ids": [
+            "prijs_honda_jazz_2014_14_1"
+          ],
+          "assumptions": "Aanschaf op basis van 1 vergelijkbare vraagprijs, peildatum 2026-10-05. Weinig passende voorbeelden. Een eerder geadverteerde handgeschakelde 1.4 Comfort Plus uit 2014 met 179.262 km stond voor € 6.450. De SI en de 1.2 geven alleen context. Voor de scenario’s is minimaal 15% onder en boven het midden gerekend en naar buiten afgerond op € 50. Dit is een rekenspreiding."
+        },
+        "consumption": {
+          "unit": "L/100_km",
+          "status": "estimate",
+          "values": {
+            "optimistic": 5.8,
+            "realistic": 6.6,
+            "pessimistic": 8.2
+          },
+          "source_ids": [
+            "jazz"
+          ],
+          "assumptions": "Praktijkinschatting; voor EV verbruik aan voertuig, laadverlies staat afzonderlijk. Afhankelijk van snelheid, weer en aanhanger."
+        },
+        "maintenance_repair_tires": {
+          "unit": "EUR/year",
+          "status": "estimate",
+          "values": {
+            "optimistic": 1000,
+            "realistic": 1600,
+            "pessimistic": 2700
+          },
+          "source_ids": [],
+          "assumptions": "Bij 25.000 km per jaar gemiddeld inclusief beurten, APK, banden, slijtage en voorziening voor gangbare reparaties. Geen energie, MRB, verzekering, rente of uitzonderlijke complete motor- of accuvervanging. Niet optellen bij een onderhoudstarief per km."
+        },
+        "motor_vehicle_tax": {
+          "unit": "EUR/year",
+          "status": "estimate",
+          "values": {
+            "optimistic": 500,
+            "realistic": 540,
+            "pessimistic": 600
+          },
+          "source_ids": [
+            "tax",
+            "tariffs"
+          ],
+          "assumptions": "Grove indicatie voor 2026, Noord-Holland, aangenomen massa rijklaar 1190 kg; werkelijke fiscale massa, gewichtsklasse en tarief per kenteken verifiëren. Toekomstjaren en tarieven kunnen wijzigen."
+        },
+        "insurance": {
+          "unit": "EUR/year",
+          "status": "estimate",
+          "values": {
+            "optimistic": 500,
+            "realistic": 650,
+            "pessimistic": 1000
+          },
+          "source_ids": [],
+          "assumptions": "Grove indicatie zonder offerte; 25.000 km/jaar; WA+ beperkt casco bij gebruikt, allrisk bij nieuw. Verschillen per dekking en verzekeraar."
+        },
+        "residual_value": {
+          "unit": "EUR",
+          "status": "estimate",
+          "values": {
+            "optimistic": 3500,
+            "realistic": 2500,
+            "pessimistic": 1400
+          },
+          "source_ids": [],
+          "assumptions": "Eigen zeer onzekere schatting na 4 jaar en 100.000 extra km; niet geijkt op een gecontroleerde koerslijst. Niet gelijkstellen aan gegarandeerde verkoopprijs."
+        },
+        "residual_reference": {
+          "years": 4,
+          "annual_km": 25000,
+          "odometer_at_sale_km": 250000,
+          "status": "derived"
+        }
+      },
+      "towing": {
+        "braked_kg": null,
+        "unbraked_kg": null,
+        "unit": "kg",
+        "status": "unverified",
+        "source_ids": [],
+        "towbar_presence": "unknown",
+        "license_suitability": "unknown",
+        "unknown_explanation": "Kenteken en individuele configuratie ontbreken; ontbrekend gewicht is onbekend, niet automatisch nul. Ook een gemonteerde haak kan uitsluitend voor een fietsendrager zijn. Controleer RDW en kentekenbewijs.",
+        "notes": "De opgegeven waarden betreffen de genoemde modelbron; individuele typegoedkeuring, trekhaak en beladen gewicht zijn doorslaggevend.",
+        "braked_unknown_reason": "Geen betrouwbare waarde voor deze exacte uitvoering vastgesteld; controleer RDW.",
+        "unbraked_unknown_reason": "Geen betrouwbare waarde voor deze exacte uitvoering vastgesteld; controleer RDW."
+      },
+      "aging_risk": {
+        "attention_points": "Controleer roest, koppeling, airco, onderhoud en remmen; leeftijd telt mee.",
+        "higher_cost_odometer_band_km": null,
+        "remaining_km_to_band": null,
+        "status": "unknown",
+        "source_ids": [],
+        "explanation": "Geen voldoende betrouwbare modelspecifieke kilometerband gevonden. Leeftijd, gebruik, historie en toeval beïnvloeden risico; dit is geen levensduurvoorspelling."
+      },
+      "listing": null
+    },
+    {
+      "id": "kia_ceed_sw_2019_10",
+      "record_type": "hypothetical_example",
+      "identification": {
+        "make": "Kia",
+        "model": "Ceed Sportswagon",
+        "variant": "1.0 T-GDi Dynamicline 88 kW handgeschakeld",
+        "model_year": 2019,
+        "powertrain": "petrol",
+        "condition": "used",
+        "purchase_odometer_km": 105000,
+        "status": "hypothetical",
+        "source_ids": [
+          "ceed2"
+        ]
+      },
+      "practical_fit": "Ruime stationwagen voor gezin en bagage.",
+      "costs": {
+        "purchase_price": {
+          "unit": "EUR",
+          "status": "estimate",
+          "values": {
+            "optimistic": 10700,
+            "realistic": 12598,
+            "pessimistic": 14500
+          },
+          "source_ids": [
+            "prijs_kia_ceed_sw_2019_10_1",
+            "prijs_kia_ceed_sw_2019_10_2"
+          ],
+          "assumptions": "Aanschaf op basis van 2 vergelijkbare vraagprijzen, peildatum 2026-12-14. Het midden is de afgeronde mediaan. Twee DynamicLine-exemplaren met vergelijkbare kilometerstanden. Voor de scenario’s is minimaal 15% onder en boven het midden gerekend en naar buiten afgerond op € 50. Dit is een rekenspreiding."
+        },
+        "consumption": {
+          "unit": "L/100_km",
+          "status": "estimate",
+          "values": {
+            "optimistic": 6.1,
+            "realistic": 6.9,
+            "pessimistic": 8.6
+          },
+          "source_ids": [
+            "ceed2"
+          ],
+          "assumptions": "Praktijkinschatting; voor EV verbruik aan voertuig, laadverlies staat afzonderlijk. Afhankelijk van snelheid, weer en aanhanger."
+        },
+        "maintenance_repair_tires": {
+          "unit": "EUR/year",
+          "status": "estimate",
+          "values": {
+            "optimistic": 800,
+            "realistic": 1400,
+            "pessimistic": 2400
+          },
+          "source_ids": [],
+          "assumptions": "Bij 25.000 km per jaar gemiddeld inclusief beurten, APK, banden, slijtage en voorziening voor gangbare reparaties. Geen energie, MRB, verzekering, rente of uitzonderlijke complete motor- of accuvervanging. Niet optellen bij een onderhoudstarief per km."
+        },
+        "motor_vehicle_tax": {
+          "unit": "EUR/year",
+          "status": "estimate",
+          "values": {
+            "optimistic": 700,
+            "realistic": 740,
+            "pessimistic": 900
+          },
+          "source_ids": [
+            "tax",
+            "tariffs"
+          ],
+          "assumptions": "Grove indicatie voor 2026, Noord-Holland, aangenomen massa rijklaar 1335 kg; werkelijke fiscale massa, gewichtsklasse en tarief per kenteken verifiëren. Toekomstjaren en tarieven kunnen wijzigen."
+        },
+        "insurance": {
+          "unit": "EUR/year",
+          "status": "estimate",
+          "values": {
+            "optimistic": 500,
+            "realistic": 780,
+            "pessimistic": 1200
+          },
+          "source_ids": [],
+          "assumptions": "Grove indicatie zonder offerte; 25.000 km/jaar; WA+ beperkt casco bij gebruikt, allrisk bij nieuw. Verschillen per dekking en verzekeraar."
+        },
+        "residual_value": {
+          "unit": "EUR",
+          "status": "estimate",
+          "values": {
+            "optimistic": 9100,
+            "realistic": 6500,
+            "pessimistic": 3600
+          },
+          "source_ids": [],
+          "assumptions": "Eigen zeer onzekere schatting na 4 jaar en 100.000 extra km; niet geijkt op een gecontroleerde koerslijst. Niet gelijkstellen aan gegarandeerde verkoopprijs."
+        },
+        "residual_reference": {
+          "years": 4,
+          "annual_km": 25000,
+          "odometer_at_sale_km": 205000,
+          "status": "derived"
+        }
+      },
+      "towing": {
+        "braked_kg": null,
+        "unbraked_kg": null,
+        "unit": "kg",
+        "status": "unverified",
+        "source_ids": [],
+        "towbar_presence": "unknown",
+        "license_suitability": "unknown",
+        "unknown_explanation": "Kenteken en individuele configuratie ontbreken; ontbrekend gewicht is onbekend, niet automatisch nul. Ook een gemonteerde haak kan uitsluitend voor een fietsendrager zijn. Controleer RDW en kentekenbewijs.",
+        "notes": "De opgegeven waarden betreffen de genoemde modelbron; individuele typegoedkeuring, trekhaak en beladen gewicht zijn doorslaggevend.",
+        "braked_unknown_reason": "Geen betrouwbare waarde voor deze exacte uitvoering vastgesteld; controleer RDW.",
+        "unbraked_unknown_reason": "Geen betrouwbare waarde voor deze exacte uitvoering vastgesteld; controleer RDW."
+      },
+      "aging_risk": {
+        "attention_points": "Controleer onderhoudshistorie, turbo, koppeling en werking elektronica.",
+        "higher_cost_odometer_band_km": null,
+        "remaining_km_to_band": null,
+        "status": "unknown",
+        "source_ids": [],
+        "explanation": "Geen voldoende betrouwbare modelspecifieke kilometerband gevonden. Leeftijd, gebruik, historie en toeval beïnvloeden risico; dit is geen levensduurvoorspelling."
+      },
+      "listing": null
+    },
+    {
+      "id": "kia_ceed_sw_2020_10_gt",
+      "record_type": "hypothetical_example",
+      "identification": {
+        "make": "Kia",
+        "model": "Ceed Sportswagon",
+        "variant": "1.0 T-GDi GT-Plusline 88 kW handgeschakeld",
+        "model_year": 2020,
+        "powertrain": "petrol",
+        "condition": "used",
+        "purchase_odometer_km": 85000,
+        "status": "hypothetical",
+        "source_ids": [
+          "ceed"
+        ]
+      },
+      "practical_fit": "Ruime station met gedocumenteerd geremd trekgewicht als uitgangspunt.",
+      "costs": {
+        "purchase_price": {
+          "unit": "EUR",
+          "status": "estimate",
+          "values": {
+            "optimistic": 12050,
+            "realistic": 14198,
+            "pessimistic": 16350
+          },
+          "source_ids": [
+            "prijs_kia_ceed_sw_2020_10_gt_1",
+            "prijs_kia_ceed_sw_2020_10_gt_2"
+          ],
+          "assumptions": "Aanschaf op basis van 2 vergelijkbare vraagprijzen, peildatum 2026-12-14. Het midden is de afgeronde mediaan. Voor de exacte GT-PlusLine is alleen een veel hogere tellerstand gevonden. De twee vergelijkingen met lagere kilometerstand wijken in uitrusting af. Voor de scenario’s is minimaal 15% onder en boven het midden gerekend en naar buiten afgerond op € 50. Dit is een rekenspreiding."
+        },
+        "consumption": {
+          "unit": "L/100_km",
+          "status": "estimate",
+          "values": {
+            "optimistic": 6.1,
+            "realistic": 6.9,
+            "pessimistic": 8.6
+          },
+          "source_ids": [
+            "ceed"
+          ],
+          "assumptions": "Praktijkinschatting; voor EV verbruik aan voertuig, laadverlies staat afzonderlijk. Afhankelijk van snelheid, weer en aanhanger."
+        },
+        "maintenance_repair_tires": {
+          "unit": "EUR/year",
+          "status": "estimate",
+          "values": {
+            "optimistic": 800,
+            "realistic": 1300,
+            "pessimistic": 2200
+          },
+          "source_ids": [],
+          "assumptions": "Bij 25.000 km per jaar gemiddeld inclusief beurten, APK, banden, slijtage en voorziening voor gangbare reparaties. Geen energie, MRB, verzekering, rente of uitzonderlijke complete motor- of accuvervanging. Niet optellen bij een onderhoudstarief per km."
+        },
+        "motor_vehicle_tax": {
+          "unit": "EUR/year",
+          "status": "estimate",
+          "values": {
+            "optimistic": 700,
+            "realistic": 740,
+            "pessimistic": 900
+          },
+          "source_ids": [
+            "tax",
+            "tariffs"
+          ],
+          "assumptions": "Grove indicatie voor 2026, Noord-Holland, aangenomen massa rijklaar 1335 kg; werkelijke fiscale massa, gewichtsklasse en tarief per kenteken verifiëren. Toekomstjaren en tarieven kunnen wijzigen."
+        },
+        "insurance": {
+          "unit": "EUR/year",
+          "status": "estimate",
+          "values": {
+            "optimistic": 600,
+            "realistic": 850,
+            "pessimistic": 1300
+          },
+          "source_ids": [],
+          "assumptions": "Grove indicatie zonder offerte; 25.000 km/jaar; WA+ beperkt casco bij gebruikt, allrisk bij nieuw. Verschillen per dekking en verzekeraar."
+        },
+        "residual_value": {
+          "unit": "EUR",
+          "status": "estimate",
+          "values": {
+            "optimistic": 11200,
+            "realistic": 8000,
+            "pessimistic": 4400
+          },
+          "source_ids": [],
+          "assumptions": "Eigen zeer onzekere schatting na 4 jaar en 100.000 extra km; niet geijkt op een gecontroleerde koerslijst. Niet gelijkstellen aan gegarandeerde verkoopprijs."
+        },
+        "residual_reference": {
+          "years": 4,
+          "annual_km": 25000,
+          "odometer_at_sale_km": 185000,
+          "status": "derived"
+        }
+      },
+      "towing": {
+        "braked_kg": 1000,
+        "unbraked_kg": null,
+        "unit": "kg",
+        "status": "model_specific_reference_verify_registration",
+        "source_ids": [
+          "ceed"
+        ],
+        "towbar_presence": "unknown",
+        "license_suitability": "unknown",
+        "unknown_explanation": "Kenteken en individuele configuratie ontbreken; ontbrekend gewicht is onbekend, niet automatisch nul. Ook een gemonteerde haak kan uitsluitend voor een fietsendrager zijn. Controleer RDW en kentekenbewijs.",
+        "notes": "De opgegeven waarden betreffen de genoemde modelbron; individuele typegoedkeuring, trekhaak en beladen gewicht zijn doorslaggevend.",
+        "unbraked_unknown_reason": "Geen betrouwbare waarde voor deze exacte uitvoering vastgesteld; controleer RDW."
+      },
+      "aging_risk": {
+        "attention_points": "Controleer onderhoud, turbo, koppeling en banden; kentekengegevens gaan voor.",
+        "higher_cost_odometer_band_km": null,
+        "remaining_km_to_band": null,
+        "status": "unknown",
+        "source_ids": [],
+        "explanation": "Geen voldoende betrouwbare modelspecifieke kilometerband gevonden. Leeftijd, gebruik, historie en toeval beïnvloeden risico; dit is geen levensduurvoorspelling."
+      },
+      "listing": null
+    },
+    {
+      "id": "skoda_octavia_2018_16tdi",
+      "record_type": "hypothetical_example",
+      "identification": {
+        "make": "Skoda",
+        "model": "Octavia Combi",
+        "variant": "1.6 TDI Greentech ClEVer Edition 85 kW handgeschakeld",
+        "model_year": 2018,
+        "powertrain": "diesel",
+        "condition": "used",
+        "purchase_odometer_km": 175000,
+        "status": "hypothetical",
+        "source_ids": [
+          "diesel"
+        ]
+      },
+      "practical_fit": "Veel ruimte en zuinig op lange ritten; diesel is hier een serieuze maar niet vanzelfsprekend voordelige vergelijking.",
+      "costs": {
+        "purchase_price": {
+          "unit": "EUR",
+          "status": "estimate",
+          "values": {
+            "optimistic": 8400,
+            "realistic": 9899,
+            "pessimistic": 11400
+          },
+          "source_ids": [
+            "prijs_skoda_octavia_2018_16tdi_1"
+          ],
+          "assumptions": "Aanschaf op basis van 1 vergelijkbare vraagprijs, peildatum 2026-12-14. Eén handgeschakelde 1.6 TDI stationwagen bij vergelijkbare kilometerstand. Ambition Business wijkt in uitrusting af. Voor de scenario’s is minimaal 15% onder en boven het midden gerekend en naar buiten afgerond op € 50. Dit is een rekenspreiding."
+        },
+        "consumption": {
+          "unit": "L/100_km",
+          "status": "estimate",
+          "values": {
+            "optimistic": 4.7,
+            "realistic": 5.3,
+            "pessimistic": 6.6
+          },
+          "source_ids": [
+            "diesel"
+          ],
+          "assumptions": "Praktijkinschatting; voor EV verbruik aan voertuig, laadverlies staat afzonderlijk. Afhankelijk van snelheid, weer en aanhanger."
+        },
+        "maintenance_repair_tires": {
+          "unit": "EUR/year",
+          "status": "estimate",
+          "values": {
+            "optimistic": 1300,
+            "realistic": 2100,
+            "pessimistic": 3600
+          },
+          "source_ids": [],
+          "assumptions": "Bij 25.000 km per jaar gemiddeld inclusief beurten, APK, banden, slijtage en voorziening voor gangbare reparaties. Geen energie, MRB, verzekering, rente of uitzonderlijke complete motor- of accuvervanging. Niet optellen bij een onderhoudstarief per km."
+        },
+        "motor_vehicle_tax": {
+          "unit": "EUR/year",
+          "status": "estimate",
+          "values": {
+            "optimistic": 1400,
+            "realistic": 1550,
+            "pessimistic": 1800
+          },
+          "source_ids": [
+            "tax",
+            "tariffs"
+          ],
+          "assumptions": "Grove indicatie voor 2026, Noord-Holland, aangenomen massa rijklaar 1400 kg; werkelijke fiscale massa, gewichtsklasse en tarief per kenteken verifiëren. Toekomstjaren en tarieven kunnen wijzigen."
+        },
+        "insurance": {
+          "unit": "EUR/year",
+          "status": "estimate",
+          "values": {
+            "optimistic": 500,
+            "realistic": 780,
+            "pessimistic": 1200
+          },
+          "source_ids": [],
+          "assumptions": "Grove indicatie zonder offerte; 25.000 km/jaar; WA+ beperkt casco bij gebruikt, allrisk bij nieuw. Verschillen per dekking en verzekeraar."
+        },
+        "residual_value": {
+          "unit": "EUR",
+          "status": "estimate",
+          "values": {
+            "optimistic": 4900,
+            "realistic": 3500,
+            "pessimistic": 1900
+          },
+          "source_ids": [],
+          "assumptions": "Eigen zeer onzekere schatting na 4 jaar en 100.000 extra km; niet geijkt op een gecontroleerde koerslijst. Niet gelijkstellen aan gegarandeerde verkoopprijs."
+        },
+        "residual_reference": {
+          "years": 4,
+          "annual_km": 25000,
+          "odometer_at_sale_km": 275000,
+          "status": "derived"
+        }
+      },
+      "towing": {
+        "braked_kg": null,
+        "unbraked_kg": null,
+        "unit": "kg",
+        "status": "unverified",
+        "source_ids": [],
+        "towbar_presence": "unknown",
+        "license_suitability": "unknown",
+        "unknown_explanation": "Kenteken en individuele configuratie ontbreken; ontbrekend gewicht is onbekend, niet automatisch nul. Ook een gemonteerde haak kan uitsluitend voor een fietsendrager zijn. Controleer RDW en kentekenbewijs.",
+        "notes": "De opgegeven waarden betreffen de genoemde modelbron; individuele typegoedkeuring, trekhaak en beladen gewicht zijn doorslaggevend.",
+        "braked_unknown_reason": "Geen betrouwbare waarde voor deze exacte uitvoering vastgesteld; controleer RDW.",
+        "unbraked_unknown_reason": "Geen betrouwbare waarde voor deze exacte uitvoering vastgesteld; controleer RDW."
+      },
+      "aging_risk": {
+        "attention_points": "Controleer distributieonderhoud volgens fabrikant, roetfilter, EGR, turbo en milieu-zone-eisen; dieselbelasting is hoog.",
+        "higher_cost_odometer_band_km": null,
+        "remaining_km_to_band": null,
+        "status": "unknown",
+        "source_ids": [],
+        "explanation": "Geen voldoende betrouwbare modelspecifieke kilometerband gevonden. Leeftijd, gebruik, historie en toeval beïnvloeden risico; dit is geen levensduurvoorspelling."
+      },
+      "listing": null
+    },
+    {
+      "id": "toyota_auris_ts_2018_hybrid",
+      "record_type": "hypothetical_example",
+      "identification": {
+        "make": "Toyota",
+        "model": "Auris Touring Sports",
+        "variant": "1.8 Hybrid Active 100 kW e-CVT",
+        "model_year": 2018,
+        "powertrain": "hybrid_petrol",
+        "condition": "used",
+        "purchase_odometer_km": 130000,
+        "status": "hypothetical",
+        "source_ids": [
+          "auris"
+        ]
+      },
+      "practical_fit": "Zuinig en ruim, met automaat; 345 kg geremd is voor de meeste caravans te weinig.",
+      "costs": {
+        "purchase_price": {
+          "unit": "EUR",
+          "status": "estimate",
+          "values": {
+            "optimistic": 13550,
+            "realistic": 15997,
+            "pessimistic": 18400
+          },
+          "source_ids": [
+            "prijs_toyota_auris_ts_2018_hybrid_1",
+            "prijs_toyota_auris_ts_2018_hybrid_2"
+          ],
+          "assumptions": "Aanschaf op basis van 2 vergelijkbare vraagprijzen, peildatum 2026-12-14. Het midden is de afgeronde mediaan. De twee vergelijkingen zijn hybride stationwagens met rijkere uitrusting. Bij de witte Active spreken advertentietitel en carrosserieveld elkaar tegen. Voor de scenario’s is minimaal 15% onder en boven het midden gerekend en naar buiten afgerond op € 50. Dit is een rekenspreiding."
+        },
+        "consumption": {
+          "unit": "L/100_km",
+          "status": "estimate",
+          "values": {
+            "optimistic": 4.8,
+            "realistic": 5.4,
+            "pessimistic": 6.8
+          },
+          "source_ids": [
+            "auris"
+          ],
+          "assumptions": "Praktijkinschatting; voor EV verbruik aan voertuig, laadverlies staat afzonderlijk. Afhankelijk van snelheid, weer en aanhanger."
+        },
+        "maintenance_repair_tires": {
+          "unit": "EUR/year",
+          "status": "estimate",
+          "values": {
+            "optimistic": 800,
+            "realistic": 1250,
+            "pessimistic": 2100
+          },
+          "source_ids": [],
+          "assumptions": "Bij 25.000 km per jaar gemiddeld inclusief beurten, APK, banden, slijtage en voorziening voor gangbare reparaties. Geen energie, MRB, verzekering, rente of uitzonderlijke complete motor- of accuvervanging. Niet optellen bij een onderhoudstarief per km."
+        },
+        "motor_vehicle_tax": {
+          "unit": "EUR/year",
+          "status": "estimate",
+          "values": {
+            "optimistic": 700,
+            "realistic": 800,
+            "pessimistic": 900
+          },
+          "source_ids": [
+            "tax",
+            "tariffs"
+          ],
+          "assumptions": "Grove indicatie voor 2026, Noord-Holland, aangenomen massa rijklaar 1410 kg; werkelijke fiscale massa, gewichtsklasse en tarief per kenteken verifiëren. Toekomstjaren en tarieven kunnen wijzigen."
+        },
+        "insurance": {
+          "unit": "EUR/year",
+          "status": "estimate",
+          "values": {
+            "optimistic": 600,
+            "realistic": 800,
+            "pessimistic": 1200
+          },
+          "source_ids": [],
+          "assumptions": "Grove indicatie zonder offerte; 25.000 km/jaar; WA+ beperkt casco bij gebruikt, allrisk bij nieuw. Verschillen per dekking en verzekeraar."
+        },
+        "residual_value": {
+          "unit": "EUR",
+          "status": "estimate",
+          "values": {
+            "optimistic": 10500,
+            "realistic": 7500,
+            "pessimistic": 4100
+          },
+          "source_ids": [],
+          "assumptions": "Eigen zeer onzekere schatting na 4 jaar en 100.000 extra km; niet geijkt op een gecontroleerde koerslijst. Niet gelijkstellen aan gegarandeerde verkoopprijs."
+        },
+        "residual_reference": {
+          "years": 4,
+          "annual_km": 25000,
+          "odometer_at_sale_km": 230000,
+          "status": "derived"
+        }
+      },
+      "towing": {
+        "braked_kg": 345,
+        "unbraked_kg": null,
+        "unit": "kg",
+        "status": "model_specific_reference_verify_registration",
+        "source_ids": [
+          "auris"
+        ],
+        "towbar_presence": "unknown",
+        "license_suitability": "unknown",
+        "unknown_explanation": "Kenteken en individuele configuratie ontbreken; ontbrekend gewicht is onbekend, niet automatisch nul. Ook een gemonteerde haak kan uitsluitend voor een fietsendrager zijn. Controleer RDW en kentekenbewijs.",
+        "notes": "De opgegeven waarden betreffen de genoemde modelbron; individuele typegoedkeuring, trekhaak en beladen gewicht zijn doorslaggevend.",
+        "unbraked_unknown_reason": "Geen betrouwbare waarde voor deze exacte uitvoering vastgesteld; controleer RDW."
+      },
+      "aging_risk": {
+        "attention_points": "Controleer hybride-accu met specialistische test, onderhoudshistorie en remmen.",
+        "higher_cost_odometer_band_km": null,
+        "remaining_km_to_band": null,
+        "status": "unknown",
+        "source_ids": [],
+        "explanation": "Geen voldoende betrouwbare modelspecifieke kilometerband gevonden. Leeftijd, gebruik, historie en toeval beïnvloeden risico; dit is geen levensduurvoorspelling."
+      },
+      "listing": null
+    },
+    {
+      "id": "toyota_prius_wagon_2015",
+      "record_type": "hypothetical_example",
+      "identification": {
+        "make": "Toyota",
+        "model": "Prius Wagon",
+        "variant": "1.8 Hybrid Aspiration Limited 100 kW e-CVT",
+        "model_year": 2015,
+        "powertrain": "hybrid_petrol",
+        "condition": "used",
+        "purchase_odometer_km": 170000,
+        "status": "hypothetical",
+        "source_ids": [
+          "prius"
+        ]
+      },
+      "practical_fit": "Gezinsvriendelijke ruime hybride; controleer zitconfiguratie en laadruimte met alle zitplaatsen in gebruik.",
+      "costs": {
+        "purchase_price": {
+          "unit": "EUR",
+          "status": "estimate",
+          "values": {
+            "optimistic": 14400,
+            "realistic": 16950,
+            "pessimistic": 19500
+          },
+          "source_ids": [
+            "prijs_toyota_prius_wagon_2015_1"
+          ],
+          "assumptions": "Aanschaf op basis van 1 vergelijkbare vraagprijs, peildatum 2026-12-14. Eén Nederlandse zevenzits Aspiration Limited uit 2015. De kilometerstand ligt boven de referentie. Voor de scenario’s is minimaal 15% onder en boven het midden gerekend en naar buiten afgerond op € 50. Dit is een rekenspreiding."
+        },
+        "consumption": {
+          "unit": "L/100_km",
+          "status": "estimate",
+          "values": {
+            "optimistic": 5.1,
+            "realistic": 5.8,
+            "pessimistic": 7.2
+          },
+          "source_ids": [
+            "prius"
+          ],
+          "assumptions": "Praktijkinschatting; voor EV verbruik aan voertuig, laadverlies staat afzonderlijk. Afhankelijk van snelheid, weer en aanhanger."
+        },
+        "maintenance_repair_tires": {
+          "unit": "EUR/year",
+          "status": "estimate",
+          "values": {
+            "optimistic": 1000,
+            "realistic": 1700,
+            "pessimistic": 2900
+          },
+          "source_ids": [],
+          "assumptions": "Bij 25.000 km per jaar gemiddeld inclusief beurten, APK, banden, slijtage en voorziening voor gangbare reparaties. Geen energie, MRB, verzekering, rente of uitzonderlijke complete motor- of accuvervanging. Niet optellen bij een onderhoudstarief per km."
+        },
+        "motor_vehicle_tax": {
+          "unit": "EUR/year",
+          "status": "estimate",
+          "values": {
+            "optimistic": 800,
+            "realistic": 920,
+            "pessimistic": 1100
+          },
+          "source_ids": [
+            "tax",
+            "tariffs"
+          ],
+          "assumptions": "Grove indicatie voor 2026, Noord-Holland, aangenomen massa rijklaar 1500 kg; werkelijke fiscale massa, gewichtsklasse en tarief per kenteken verifiëren. Toekomstjaren en tarieven kunnen wijzigen."
+        },
+        "insurance": {
+          "unit": "EUR/year",
+          "status": "estimate",
+          "values": {
+            "optimistic": 600,
+            "realistic": 800,
+            "pessimistic": 1200
+          },
+          "source_ids": [],
+          "assumptions": "Grove indicatie zonder offerte; 25.000 km/jaar; WA+ beperkt casco bij gebruikt, allrisk bij nieuw. Verschillen per dekking en verzekeraar."
+        },
+        "residual_value": {
+          "unit": "EUR",
+          "status": "estimate",
+          "values": {
+            "optimistic": 6300,
+            "realistic": 4500,
+            "pessimistic": 2500
+          },
+          "source_ids": [],
+          "assumptions": "Eigen zeer onzekere schatting na 4 jaar en 100.000 extra km; niet geijkt op een gecontroleerde koerslijst. Niet gelijkstellen aan gegarandeerde verkoopprijs."
+        },
+        "residual_reference": {
+          "years": 4,
+          "annual_km": 25000,
+          "odometer_at_sale_km": 270000,
+          "status": "derived"
+        }
+      },
+      "towing": {
+        "braked_kg": null,
+        "unbraked_kg": null,
+        "unit": "kg",
+        "status": "unverified",
+        "source_ids": [],
+        "towbar_presence": "unknown",
+        "license_suitability": "unknown",
+        "unknown_explanation": "Kenteken en individuele configuratie ontbreken; ontbrekend gewicht is onbekend, niet automatisch nul. Ook een gemonteerde haak kan uitsluitend voor een fietsendrager zijn. Controleer RDW en kentekenbewijs.",
+        "notes": "De opgegeven waarden betreffen de genoemde modelbron; individuele typegoedkeuring, trekhaak en beladen gewicht zijn doorslaggevend.",
+        "braked_unknown_reason": "Geen betrouwbare waarde voor deze exacte uitvoering vastgesteld; controleer RDW.",
+        "unbraked_unknown_reason": "Geen betrouwbare waarde voor deze exacte uitvoering vastgesteld; controleer RDW."
+      },
+      "aging_risk": {
+        "attention_points": "Controleer hybride-accu, koelsysteem en onderhoud; trekgewicht is niet vastgesteld.",
+        "higher_cost_odometer_band_km": null,
+        "remaining_km_to_band": null,
+        "status": "unknown",
+        "source_ids": [],
+        "explanation": "Geen voldoende betrouwbare modelspecifieke kilometerband gevonden. Leeftijd, gebruik, historie en toeval beïnvloeden risico; dit is geen levensduurvoorspelling."
+      },
+      "listing": null
+    },
+    {
+      "id": "hyundai_kona_2020_64",
+      "record_type": "hypothetical_example",
+      "identification": {
+        "make": "Hyundai",
+        "model": "Kona Electric",
+        "variant": "64 kWh MY20-21 150 kW automaat",
+        "model_year": 2020,
+        "powertrain": "electric",
+        "condition": "used",
+        "purchase_odometer_km": 95000,
+        "status": "hypothetical",
+        "source_ids": [
+          "kona"
+        ]
+      },
+      "practical_fit": "Efficiënte EV met behoorlijke actieradius; achterbank en kofferbak zijn compacter dan bij een station.",
+      "costs": {
+        "purchase_price": {
+          "unit": "EUR",
+          "status": "estimate",
+          "values": {
+            "optimistic": 17150,
+            "realistic": 20198,
+            "pessimistic": 23250
+          },
+          "source_ids": [
+            "prijs_hyundai_kona_2020_64_1",
+            "prijs_hyundai_kona_2020_64_2"
+          ],
+          "assumptions": "Aanschaf op basis van 2 vergelijkbare vraagprijzen, peildatum 2026-12-14. Het midden is de afgeronde mediaan. Twee 64 kWh-exemplaren uit 2020, beide rond 100.000 km. Voor de scenario’s is minimaal 15% onder en boven het midden gerekend en naar buiten afgerond op € 50. Dit is een rekenspreiding."
+        },
+        "consumption": {
+          "unit": "kWh/100_km_vehicle",
+          "status": "estimate",
+          "values": {
+            "optimistic": 14.0,
+            "realistic": 15.9,
+            "pessimistic": 19.9
+          },
+          "source_ids": [
+            "kona"
+          ],
+          "assumptions": "Praktijkinschatting; voor EV verbruik aan voertuig, laadverlies staat afzonderlijk. Afhankelijk van snelheid, weer en aanhanger."
+        },
+        "maintenance_repair_tires": {
+          "unit": "EUR/year",
+          "status": "estimate",
+          "values": {
+            "optimistic": 600,
+            "realistic": 950,
+            "pessimistic": 1600
+          },
+          "source_ids": [],
+          "assumptions": "Bij 25.000 km per jaar gemiddeld inclusief beurten, APK, banden, slijtage en voorziening voor gangbare reparaties. Geen energie, MRB, verzekering, rente of uitzonderlijke complete motor- of accuvervanging. Niet optellen bij een onderhoudstarief per km."
+        },
+        "motor_vehicle_tax": {
+          "unit": "EUR/year",
+          "status": "estimate",
+          "values": {
+            "optimistic": 800,
+            "realistic": 850,
+            "pessimistic": 1000
+          },
+          "source_ids": [
+            "tax",
+            "tariffs",
+            "evtax"
+          ],
+          "assumptions": "Grove indicatie voor 2026, Noord-Holland, aangenomen massa rijklaar 1760 kg; werkelijke fiscale massa, gewichtsklasse en tarief per kenteken verifiëren. Toekomstjaren en tarieven kunnen wijzigen."
+        },
+        "insurance": {
+          "unit": "EUR/year",
+          "status": "estimate",
+          "values": {
+            "optimistic": 700,
+            "realistic": 950,
+            "pessimistic": 1400
+          },
+          "source_ids": [],
+          "assumptions": "Grove indicatie zonder offerte; 25.000 km/jaar; WA+ beperkt casco bij gebruikt, allrisk bij nieuw. Verschillen per dekking en verzekeraar."
+        },
+        "residual_value": {
+          "unit": "EUR",
+          "status": "estimate",
+          "values": {
+            "optimistic": 11900,
+            "realistic": 8500,
+            "pessimistic": 4700
+          },
+          "source_ids": [],
+          "assumptions": "Eigen zeer onzekere schatting na 4 jaar en 100.000 extra km; niet geijkt op een gecontroleerde koerslijst. Niet gelijkstellen aan gegarandeerde verkoopprijs."
+        },
+        "residual_reference": {
+          "years": 4,
+          "annual_km": 25000,
+          "odometer_at_sale_km": 195000,
+          "status": "derived"
+        }
+      },
+      "towing": {
+        "braked_kg": 300,
+        "unbraked_kg": 300,
+        "unit": "kg",
+        "status": "model_specific_reference_verify_registration",
+        "source_ids": [
+          "kona"
+        ],
+        "towbar_presence": "unknown",
+        "license_suitability": "unknown",
+        "unknown_explanation": "Kenteken en individuele configuratie ontbreken; ontbrekend gewicht is onbekend, niet automatisch nul. Ook een gemonteerde haak kan uitsluitend voor een fietsendrager zijn. Controleer RDW en kentekenbewijs.",
+        "notes": "De opgegeven waarden betreffen de genoemde modelbron; individuele typegoedkeuring, trekhaak en beladen gewicht zijn doorslaggevend."
+      },
+      "aging_risk": {
+        "attention_points": "Controleer accugezondheid, terugroepacties, laadfunctie, banden en onderhoud van reductieaandrijving.",
+        "higher_cost_odometer_band_km": null,
+        "remaining_km_to_band": null,
+        "status": "unknown",
+        "source_ids": [],
+        "explanation": "Geen voldoende betrouwbare modelspecifieke kilometerband gevonden. Leeftijd, gebruik, historie en toeval beïnvloeden risico; dit is geen levensduurvoorspelling."
+      },
+      "listing": null,
+      "electric_details": {
+        "battery_gross_kwh": 64,
+        "battery_usable_kwh": 64,
+        "battery_gross_unknown_reason": null,
+        "real_world_range": {
+          "unit": "km",
+          "status": "estimate",
+          "values": {
+            "optimistic": 460,
+            "realistic": 400,
+            "pessimistic": 280
+          },
+          "source_ids": [
+            "kona"
+          ],
+          "assumptions": "Onbeladen, volledig naar leeg als vergelijkingsmaat; lager bij kou, snelweg, slijtage of trekken. Scenario’s zijn globale schattingen."
+        },
+        "source_ids": [
+          "kona"
+        ]
+      }
+    },
+    {
+      "id": "mg_zs_2022_standard",
+      "record_type": "hypothetical_example",
+      "identification": {
+        "make": "MG",
+        "model": "ZS EV",
+        "variant": "Standard Range 51.1 kWh 130 kW automaat",
+        "model_year": 2022,
+        "powertrain": "electric",
+        "condition": "used",
+        "purchase_odometer_km": 65000,
+        "status": "hypothetical",
+        "source_ids": [
+          "mgzs"
+        ]
+      },
+      "practical_fit": "Praktische gezins-SUV, maar beperkte snellaadsnelheid en actieradius.",
+      "costs": {
+        "purchase_price": {
+          "unit": "EUR",
+          "status": "estimate",
+          "values": {
+            "optimistic": 16950,
+            "realistic": 19995,
+            "pessimistic": 23000
+          },
+          "source_ids": [
+            "prijs_mg_zs_2022_standard_1"
+          ],
+          "assumptions": "Aanschaf op basis van 1 vergelijkbare vraagprijs, peildatum 2026-12-14. Eén Standard Range Luxury bij vergelijkbare kilometerstand, met 50 kWh in de beschrijving. Voor de scenario’s is minimaal 15% onder en boven het midden gerekend en naar buiten afgerond op € 50. Dit is een rekenspreiding."
+        },
+        "consumption": {
+          "unit": "kWh/100_km_vehicle",
+          "status": "estimate",
+          "values": {
+            "optimistic": 16.3,
+            "realistic": 18.5,
+            "pessimistic": 23.1
+          },
+          "source_ids": [
+            "mgzs"
+          ],
+          "assumptions": "Praktijkinschatting; voor EV verbruik aan voertuig, laadverlies staat afzonderlijk. Afhankelijk van snelheid, weer en aanhanger."
+        },
+        "maintenance_repair_tires": {
+          "unit": "EUR/year",
+          "status": "estimate",
+          "values": {
+            "optimistic": 600,
+            "realistic": 1050,
+            "pessimistic": 1800
+          },
+          "source_ids": [],
+          "assumptions": "Bij 25.000 km per jaar gemiddeld inclusief beurten, APK, banden, slijtage en voorziening voor gangbare reparaties. Geen energie, MRB, verzekering, rente of uitzonderlijke complete motor- of accuvervanging. Niet optellen bij een onderhoudstarief per km."
+        },
+        "motor_vehicle_tax": {
+          "unit": "EUR/year",
+          "status": "estimate",
+          "values": {
+            "optimistic": 800,
+            "realistic": 850,
+            "pessimistic": 1000
+          },
+          "source_ids": [
+            "tax",
+            "tariffs",
+            "evtax"
+          ],
+          "assumptions": "Grove indicatie voor 2026, Noord-Holland, aangenomen massa rijklaar 1760 kg; werkelijke fiscale massa, gewichtsklasse en tarief per kenteken verifiëren. Toekomstjaren en tarieven kunnen wijzigen."
+        },
+        "insurance": {
+          "unit": "EUR/year",
+          "status": "estimate",
+          "values": {
+            "optimistic": 700,
+            "realistic": 950,
+            "pessimistic": 1400
+          },
+          "source_ids": [],
+          "assumptions": "Grove indicatie zonder offerte; 25.000 km/jaar; WA+ beperkt casco bij gebruikt, allrisk bij nieuw. Verschillen per dekking en verzekeraar."
+        },
+        "residual_value": {
+          "unit": "EUR",
+          "status": "estimate",
+          "values": {
+            "optimistic": 11200,
+            "realistic": 8000,
+            "pessimistic": 4400
+          },
+          "source_ids": [],
+          "assumptions": "Eigen zeer onzekere schatting na 4 jaar en 100.000 extra km; niet geijkt op een gecontroleerde koerslijst. Niet gelijkstellen aan gegarandeerde verkoopprijs."
+        },
+        "residual_reference": {
+          "years": 4,
+          "annual_km": 25000,
+          "odometer_at_sale_km": 165000,
+          "status": "derived"
+        }
+      },
+      "towing": {
+        "braked_kg": 500,
+        "unbraked_kg": 500,
+        "unit": "kg",
+        "status": "model_specific_reference_verify_registration",
+        "source_ids": [
+          "mgzs"
+        ],
+        "towbar_presence": "unknown",
+        "license_suitability": "unknown",
+        "unknown_explanation": "Kenteken en individuele configuratie ontbreken; ontbrekend gewicht is onbekend, niet automatisch nul. Ook een gemonteerde haak kan uitsluitend voor een fietsendrager zijn. Controleer RDW en kentekenbewijs.",
+        "notes": "De opgegeven waarden betreffen de genoemde modelbron; individuele typegoedkeuring, trekhaak en beladen gewicht zijn doorslaggevend."
+      },
+      "aging_risk": {
+        "attention_points": "Controleer accugezondheid, laadsnelheid, software en garantievoorwaarden; niet alle caravans passen binnen 500 kg.",
+        "higher_cost_odometer_band_km": null,
+        "remaining_km_to_band": null,
+        "status": "unknown",
+        "source_ids": [],
+        "explanation": "Geen voldoende betrouwbare modelspecifieke kilometerband gevonden. Leeftijd, gebruik, historie en toeval beïnvloeden risico; dit is geen levensduurvoorspelling."
+      },
+      "listing": null,
+      "electric_details": {
+        "battery_gross_kwh": 51.1,
+        "battery_usable_kwh": 49,
+        "battery_gross_unknown_reason": null,
+        "real_world_range": {
+          "unit": "km",
+          "status": "estimate",
+          "values": {
+            "optimistic": 300,
+            "realistic": 265,
+            "pessimistic": 190
+          },
+          "source_ids": [
+            "mgzs"
+          ],
+          "assumptions": "Onbeladen, volledig naar leeg als vergelijkingsmaat; lager bij kou, snelweg, slijtage of trekken. Scenario’s zijn globale schattingen."
+        },
+        "source_ids": [
+          "mgzs"
+        ]
+      }
+    },
+    {
+      "id": "mg4_2023_64",
+      "record_type": "hypothetical_example",
+      "identification": {
+        "make": "MG",
+        "model": "MG4 Electric",
+        "variant": "64 kWh MY22-25 150 kW automaat",
+        "model_year": 2023,
+        "powertrain": "electric",
+        "condition": "used",
+        "purchase_odometer_km": 55000,
+        "status": "hypothetical",
+        "source_ids": [
+          "mg4"
+        ]
+      },
+      "practical_fit": "Relatief betaalbare EV met moderne laadmogelijkheden; controleer bagageruimte voor je gezin.",
+      "costs": {
+        "purchase_price": {
+          "unit": "EUR",
+          "status": "estimate",
+          "values": {
+            "optimistic": 18450,
+            "realistic": 21745,
+            "pessimistic": 25050
+          },
+          "source_ids": [
+            "prijs_mg4_2023_64_1",
+            "prijs_mg4_2023_64_2"
+          ],
+          "assumptions": "Aanschaf op basis van 2 vergelijkbare vraagprijzen, peildatum 2026-12-14. Het midden is de afgeronde mediaan. Twee 64 kWh-exemplaren bij circa 55.000 km. De Luxury met bijna 79.000 km geeft aanvullende context. Voor de scenario’s is minimaal 15% onder en boven het midden gerekend en naar buiten afgerond op € 50. Dit is een rekenspreiding."
+        },
+        "consumption": {
+          "unit": "kWh/100_km_vehicle",
+          "status": "estimate",
+          "values": {
+            "optimistic": 15.0,
+            "realistic": 17.1,
+            "pessimistic": 21.4
+          },
+          "source_ids": [
+            "mg4"
+          ],
+          "assumptions": "Praktijkinschatting; voor EV verbruik aan voertuig, laadverlies staat afzonderlijk. Afhankelijk van snelheid, weer en aanhanger."
+        },
+        "maintenance_repair_tires": {
+          "unit": "EUR/year",
+          "status": "estimate",
+          "values": {
+            "optimistic": 600,
+            "realistic": 950,
+            "pessimistic": 1600
+          },
+          "source_ids": [],
+          "assumptions": "Bij 25.000 km per jaar gemiddeld inclusief beurten, APK, banden, slijtage en voorziening voor gangbare reparaties. Geen energie, MRB, verzekering, rente of uitzonderlijke complete motor- of accuvervanging. Niet optellen bij een onderhoudstarief per km."
+        },
+        "motor_vehicle_tax": {
+          "unit": "EUR/year",
+          "status": "estimate",
+          "values": {
+            "optimistic": 700,
+            "realistic": 820,
+            "pessimistic": 900
+          },
+          "source_ids": [
+            "tax",
+            "tariffs",
+            "evtax"
+          ],
+          "assumptions": "Grove indicatie voor 2026, Noord-Holland, aangenomen massa rijklaar 1700 kg; werkelijke fiscale massa, gewichtsklasse en tarief per kenteken verifiëren. Toekomstjaren en tarieven kunnen wijzigen."
+        },
+        "insurance": {
+          "unit": "EUR/year",
+          "status": "estimate",
+          "values": {
+            "optimistic": 700,
+            "realistic": 1000,
+            "pessimistic": 1500
+          },
+          "source_ids": [],
+          "assumptions": "Grove indicatie zonder offerte; 25.000 km/jaar; WA+ beperkt casco bij gebruikt, allrisk bij nieuw. Verschillen per dekking en verzekeraar."
+        },
+        "residual_value": {
+          "unit": "EUR",
+          "status": "estimate",
+          "values": {
+            "optimistic": 13300,
+            "realistic": 9500,
+            "pessimistic": 5200
+          },
+          "source_ids": [],
+          "assumptions": "Eigen zeer onzekere schatting na 4 jaar en 100.000 extra km; niet geijkt op een gecontroleerde koerslijst. Niet gelijkstellen aan gegarandeerde verkoopprijs."
+        },
+        "residual_reference": {
+          "years": 4,
+          "annual_km": 25000,
+          "odometer_at_sale_km": 155000,
+          "status": "derived"
+        }
+      },
+      "towing": {
+        "braked_kg": 500,
+        "unbraked_kg": 500,
+        "unit": "kg",
+        "status": "model_specific_reference_verify_registration",
+        "source_ids": [
+          "mg4"
+        ],
+        "towbar_presence": "unknown",
+        "license_suitability": "unknown",
+        "unknown_explanation": "Kenteken en individuele configuratie ontbreken; ontbrekend gewicht is onbekend, niet automatisch nul. Ook een gemonteerde haak kan uitsluitend voor een fietsendrager zijn. Controleer RDW en kentekenbewijs.",
+        "notes": "De opgegeven waarden betreffen de genoemde modelbron; individuele typegoedkeuring, trekhaak en beladen gewicht zijn doorslaggevend."
+      },
+      "aging_risk": {
+        "attention_points": "Controleer accustatus, software, banden en resterende garantie; caravan beperkt door trekgewicht.",
+        "higher_cost_odometer_band_km": null,
+        "remaining_km_to_band": null,
+        "status": "unknown",
+        "source_ids": [],
+        "explanation": "Geen voldoende betrouwbare modelspecifieke kilometerband gevonden. Leeftijd, gebruik, historie en toeval beïnvloeden risico; dit is geen levensduurvoorspelling."
+      },
+      "listing": null,
+      "electric_details": {
+        "battery_gross_kwh": 64,
+        "battery_usable_kwh": 61.7,
+        "battery_gross_unknown_reason": null,
+        "real_world_range": {
+          "unit": "km",
+          "status": "estimate",
+          "values": {
+            "optimistic": 410,
+            "realistic": 360,
+            "pessimistic": 250
+          },
+          "source_ids": [
+            "mg4"
+          ],
+          "assumptions": "Onbeladen, volledig naar leeg als vergelijkingsmaat; lager bij kou, snelweg, slijtage of trekken. Scenario’s zijn globale schattingen."
+        },
+        "source_ids": [
+          "mg4"
+        ]
+      }
+    },
+    {
+      "id": "kia_niro_ev_2023_648",
+      "record_type": "hypothetical_example",
+      "identification": {
+        "make": "Kia",
+        "model": "Niro EV",
+        "variant": "64.8 kWh bruikbaar 150 kW automaat",
+        "model_year": 2023,
+        "powertrain": "electric",
+        "condition": "used",
+        "purchase_odometer_km": 45000,
+        "status": "hypothetical",
+        "source_ids": [
+          "niro"
+        ]
+      },
+      "practical_fit": "Ruime elektrische gezinsauto; 750 kg geremd kan een zeer lichte caravan toelaten.",
+      "costs": {
+        "purchase_price": {
+          "unit": "EUR",
+          "status": "estimate",
+          "values": {
+            "optimistic": 24600,
+            "realistic": 28972,
+            "pessimistic": 33350
+          },
+          "source_ids": [
+            "prijs_kia_niro_ev_2023_648_1",
+            "prijs_kia_niro_ev_2023_648_2"
+          ],
+          "assumptions": "Aanschaf op basis van 2 vergelijkbare vraagprijzen, peildatum 2026-12-14. Het midden is de afgeronde mediaan. De advertenties voor de 64,8 kWh DynamicLine en DynamicPlusLine liggen dicht bij de referentiestand. Voor de scenario’s is minimaal 15% onder en boven het midden gerekend en naar buiten afgerond op € 50. Dit is een rekenspreiding."
+        },
+        "consumption": {
+          "unit": "kWh/100_km_vehicle",
+          "status": "estimate",
+          "values": {
+            "optimistic": 14.8,
+            "realistic": 16.8,
+            "pessimistic": 21.0
+          },
+          "source_ids": [
+            "niro"
+          ],
+          "assumptions": "Praktijkinschatting; voor EV verbruik aan voertuig, laadverlies staat afzonderlijk. Afhankelijk van snelheid, weer en aanhanger."
+        },
+        "maintenance_repair_tires": {
+          "unit": "EUR/year",
+          "status": "estimate",
+          "values": {
+            "optimistic": 600,
+            "realistic": 950,
+            "pessimistic": 1600
+          },
+          "source_ids": [],
+          "assumptions": "Bij 25.000 km per jaar gemiddeld inclusief beurten, APK, banden, slijtage en voorziening voor gangbare reparaties. Geen energie, MRB, verzekering, rente of uitzonderlijke complete motor- of accuvervanging. Niet optellen bij een onderhoudstarief per km."
+        },
+        "motor_vehicle_tax": {
+          "unit": "EUR/year",
+          "status": "estimate",
+          "values": {
+            "optimistic": 800,
+            "realistic": 850,
+            "pessimistic": 1000
+          },
+          "source_ids": [
+            "tax",
+            "tariffs",
+            "evtax"
+          ],
+          "assumptions": "Grove indicatie voor 2026, Noord-Holland, aangenomen massa rijklaar 1757 kg; werkelijke fiscale massa, gewichtsklasse en tarief per kenteken verifiëren. Toekomstjaren en tarieven kunnen wijzigen."
+        },
+        "insurance": {
+          "unit": "EUR/year",
+          "status": "estimate",
+          "values": {
+            "optimistic": 800,
+            "realistic": 1100,
+            "pessimistic": 1600
+          },
+          "source_ids": [],
+          "assumptions": "Grove indicatie zonder offerte; 25.000 km/jaar; WA+ beperkt casco bij gebruikt, allrisk bij nieuw. Verschillen per dekking en verzekeraar."
+        },
+        "residual_value": {
+          "unit": "EUR",
+          "status": "estimate",
+          "values": {
+            "optimistic": 18200,
+            "realistic": 13000,
+            "pessimistic": 7200
+          },
+          "source_ids": [],
+          "assumptions": "Eigen zeer onzekere schatting na 4 jaar en 100.000 extra km; niet geijkt op een gecontroleerde koerslijst. Niet gelijkstellen aan gegarandeerde verkoopprijs."
+        },
+        "residual_reference": {
+          "years": 4,
+          "annual_km": 25000,
+          "odometer_at_sale_km": 145000,
+          "status": "derived"
+        }
+      },
+      "towing": {
+        "braked_kg": 750,
+        "unbraked_kg": 300,
+        "unit": "kg",
+        "status": "model_specific_reference_verify_registration",
+        "source_ids": [
+          "niro"
+        ],
+        "towbar_presence": "unknown",
+        "license_suitability": "unknown",
+        "unknown_explanation": "Kenteken en individuele configuratie ontbreken; ontbrekend gewicht is onbekend, niet automatisch nul. Ook een gemonteerde haak kan uitsluitend voor een fietsendrager zijn. Controleer RDW en kentekenbewijs.",
+        "notes": "De opgegeven waarden betreffen de genoemde modelbron; individuele typegoedkeuring, trekhaak en beladen gewicht zijn doorslaggevend."
+      },
+      "aging_risk": {
+        "attention_points": "Controleer accustatus, laadsnelheid en garantie; caravan en belading wegen snel meer dan 750 kg.",
+        "higher_cost_odometer_band_km": null,
+        "remaining_km_to_band": null,
+        "status": "unknown",
+        "source_ids": [],
+        "explanation": "Geen voldoende betrouwbare modelspecifieke kilometerband gevonden. Leeftijd, gebruik, historie en toeval beïnvloeden risico; dit is geen levensduurvoorspelling."
+      },
+      "listing": null,
+      "electric_details": {
+        "battery_gross_kwh": null,
+        "battery_usable_kwh": 64.8,
+        "battery_gross_unknown_reason": "Brutocapaciteit niet betrouwbaar vastgesteld in deze selectie.",
+        "real_world_range": {
+          "unit": "km",
+          "status": "estimate",
+          "values": {
+            "optimistic": 440,
+            "realistic": 385,
+            "pessimistic": 270
+          },
+          "source_ids": [
+            "niro"
+          ],
+          "assumptions": "Onbeladen, volledig naar leeg als vergelijkingsmaat; lager bij kou, snelweg, slijtage of trekken. Scenario’s zijn globale schattingen."
+        },
+        "source_ids": [
+          "niro"
+        ]
+      }
+    },
+    {
+      "id": "tesla_model3_2021_pana",
+      "record_type": "hypothetical_example",
+      "identification": {
+        "make": "Tesla",
+        "model": "Model 3",
+        "variant": "Standard Range Plus PANA 2170L NCA 55 kWh automaat",
+        "model_year": 2021,
+        "powertrain": "electric",
+        "condition": "used",
+        "purchase_odometer_km": 100000,
+        "status": "hypothetical",
+        "source_ids": [
+          "tesla"
+        ]
+      },
+      "practical_fit": "Efficiënt met goed snellaadnetwerk; sedanopening minder handig voor grote spullen.",
+      "costs": {
+        "purchase_price": {
+          "unit": "EUR",
+          "status": "estimate",
+          "values": {
+            "optimistic": 19500,
+            "realistic": 22945,
+            "pessimistic": 26400
+          },
+          "source_ids": [
+            "prijs_tesla_model3_2021_pana_1"
+          ],
+          "assumptions": "Aanschaf op basis van 1 vergelijkbare vraagprijs, peildatum 2026-12-14. Slechts één Standard Range Plus bij vergelijkbare tellerstand. De exacte PANA-accucode is onbevestigd en de advertentie bevat tegenstrijdige batterijgegevens. Voor de scenario’s is minimaal 15% onder en boven het midden gerekend en naar buiten afgerond op € 50. Dit is een rekenspreiding."
+        },
+        "consumption": {
+          "unit": "kWh/100_km_vehicle",
+          "status": "estimate",
+          "values": {
+            "optimistic": 12.8,
+            "realistic": 14.6,
+            "pessimistic": 18.2
+          },
+          "source_ids": [
+            "tesla"
+          ],
+          "assumptions": "Praktijkinschatting; voor EV verbruik aan voertuig, laadverlies staat afzonderlijk. Afhankelijk van snelheid, weer en aanhanger."
+        },
+        "maintenance_repair_tires": {
+          "unit": "EUR/year",
+          "status": "estimate",
+          "values": {
+            "optimistic": 800,
+            "realistic": 1300,
+            "pessimistic": 2200
+          },
+          "source_ids": [],
+          "assumptions": "Bij 25.000 km per jaar gemiddeld inclusief beurten, APK, banden, slijtage en voorziening voor gangbare reparaties. Geen energie, MRB, verzekering, rente of uitzonderlijke complete motor- of accuvervanging. Niet optellen bij een onderhoudstarief per km."
+        },
+        "motor_vehicle_tax": {
+          "unit": "EUR/year",
+          "status": "estimate",
+          "values": {
+            "optimistic": 700,
+            "realistic": 800,
+            "pessimistic": 900
+          },
+          "source_ids": [
+            "tax",
+            "tariffs",
+            "evtax"
+          ],
+          "assumptions": "Grove indicatie voor 2026, Noord-Holland, aangenomen massa rijklaar 1700 kg; werkelijke fiscale massa, gewichtsklasse en tarief per kenteken verifiëren. Toekomstjaren en tarieven kunnen wijzigen."
+        },
+        "insurance": {
+          "unit": "EUR/year",
+          "status": "estimate",
+          "values": {
+            "optimistic": 900,
+            "realistic": 1350,
+            "pessimistic": 2000
+          },
+          "source_ids": [],
+          "assumptions": "Grove indicatie zonder offerte; 25.000 km/jaar; WA+ beperkt casco bij gebruikt, allrisk bij nieuw. Verschillen per dekking en verzekeraar."
+        },
+        "residual_value": {
+          "unit": "EUR",
+          "status": "estimate",
+          "values": {
+            "optimistic": 13300,
+            "realistic": 9500,
+            "pessimistic": 5200
+          },
+          "source_ids": [],
+          "assumptions": "Eigen zeer onzekere schatting na 4 jaar en 100.000 extra km; niet geijkt op een gecontroleerde koerslijst. Niet gelijkstellen aan gegarandeerde verkoopprijs."
+        },
+        "residual_reference": {
+          "years": 4,
+          "annual_km": 25000,
+          "odometer_at_sale_km": 200000,
+          "status": "derived"
+        }
+      },
+      "towing": {
+        "braked_kg": null,
+        "unbraked_kg": 750,
+        "unit": "kg",
+        "status": "model_specific_reference_verify_registration",
+        "source_ids": [
+          "tesla"
+        ],
+        "towbar_presence": "unknown",
+        "license_suitability": "unknown",
+        "unknown_explanation": "Kenteken en individuele configuratie ontbreken; ontbrekend gewicht is onbekend, niet automatisch nul. Ook een gemonteerde haak kan uitsluitend voor een fietsendrager zijn. Controleer RDW en kentekenbewijs.",
+        "notes": "De opgegeven waarden betreffen de genoemde modelbron; individuele typegoedkeuring, trekhaak en beladen gewicht zijn doorslaggevend.",
+        "braked_unknown_reason": "Geen betrouwbare waarde voor deze exacte uitvoering vastgesteld; controleer RDW."
+      },
+      "aging_risk": {
+        "attention_points": "Controleer batterijtype, accustatus, wielophanging, banden en of specifieke auto een trekhaak en trektoelating heeft.",
+        "higher_cost_odometer_band_km": null,
+        "remaining_km_to_band": null,
+        "status": "unknown",
+        "source_ids": [],
+        "explanation": "Geen voldoende betrouwbare modelspecifieke kilometerband gevonden. Leeftijd, gebruik, historie en toeval beïnvloeden risico; dit is geen levensduurvoorspelling."
+      },
+      "listing": null,
+      "electric_details": {
+        "battery_gross_kwh": 55,
+        "battery_usable_kwh": 51,
+        "battery_gross_unknown_reason": null,
+        "real_world_range": {
+          "unit": "km",
+          "status": "estimate",
+          "values": {
+            "optimistic": 400,
+            "realistic": 350,
+            "pessimistic": 240
+          },
+          "source_ids": [
+            "tesla"
+          ],
+          "assumptions": "Onbeladen, volledig naar leeg als vergelijkingsmaat; lager bij kou, snelweg, slijtage of trekken. Scenario’s zijn globale schattingen."
+        },
+        "source_ids": [
+          "tesla"
+        ]
+      }
+    },
+    {
+      "id": "mg4_2026_premium_new",
+      "record_type": "hypothetical_example",
+      "identification": {
+        "make": "MG",
+        "model": "MG4",
+        "variant": "Premium Long Range MY26 64 kWh 140 kW automaat",
+        "model_year": 2026,
+        "powertrain": "electric",
+        "condition": "new",
+        "purchase_odometer_km": 0,
+        "status": "hypothetical",
+        "source_ids": [
+          "mg4new"
+        ]
+      },
+      "practical_fit": "Nieuwe elektrische optie met garantie; hogere aanschaf en sterk onzekere afschrijving.",
+      "costs": {
+        "purchase_price": {
+          "unit": "EUR",
+          "status": "estimate",
+          "values": {
+            "optimistic": 29400,
+            "realistic": 34600,
+            "pessimistic": 39800
+          },
+          "source_ids": [
+            "prijs_mg4_2026_premium_new_1"
+          ],
+          "assumptions": "Aanschaf op basis van 1 vergelijkbare vraagprijs, peildatum 2026-12-14. Eén nieuwe Premium 64 kWh met 10 km. De configurator geeft aanvullend prijscontext. Voor de scenario’s is minimaal 15% onder en boven het midden gerekend en naar buiten afgerond op € 50. Dit is een rekenspreiding."
+        },
+        "consumption": {
+          "unit": "kWh/100_km_vehicle",
+          "status": "estimate",
+          "values": {
+            "optimistic": 15.0,
+            "realistic": 17.1,
+            "pessimistic": 21.4
+          },
+          "source_ids": [
+            "mg4new"
+          ],
+          "assumptions": "Praktijkinschatting; voor EV verbruik aan voertuig, laadverlies staat afzonderlijk. Afhankelijk van snelheid, weer en aanhanger."
+        },
+        "maintenance_repair_tires": {
+          "unit": "EUR/year",
+          "status": "estimate",
+          "values": {
+            "optimistic": 500,
+            "realistic": 800,
+            "pessimistic": 1400
+          },
+          "source_ids": [],
+          "assumptions": "Bij 25.000 km per jaar gemiddeld inclusief beurten, APK, banden, slijtage en voorziening voor gangbare reparaties. Geen energie, MRB, verzekering, rente of uitzonderlijke complete motor- of accuvervanging. Niet optellen bij een onderhoudstarief per km."
+        },
+        "motor_vehicle_tax": {
+          "unit": "EUR/year",
+          "status": "estimate",
+          "values": {
+            "optimistic": 800,
+            "realistic": 850,
+            "pessimistic": 1000
+          },
+          "source_ids": [
+            "tax",
+            "tariffs",
+            "evtax"
+          ],
+          "assumptions": "Grove indicatie voor 2026, Noord-Holland, aangenomen massa rijklaar 1750 kg; werkelijke fiscale massa, gewichtsklasse en tarief per kenteken verifiëren. Toekomstjaren en tarieven kunnen wijzigen."
+        },
+        "insurance": {
+          "unit": "EUR/year",
+          "status": "estimate",
+          "values": {
+            "optimistic": 900,
+            "realistic": 1350,
+            "pessimistic": 2000
+          },
+          "source_ids": [],
+          "assumptions": "Grove indicatie zonder offerte; 25.000 km/jaar; WA+ beperkt casco bij gebruikt, allrisk bij nieuw. Verschillen per dekking en verzekeraar."
+        },
+        "residual_value": {
+          "unit": "EUR",
+          "status": "estimate",
+          "values": {
+            "optimistic": 23100,
+            "realistic": 16500,
+            "pessimistic": 9100
+          },
+          "source_ids": [],
+          "assumptions": "Eigen zeer onzekere schatting na 4 jaar en 100.000 extra km; niet geijkt op een gecontroleerde koerslijst. Niet gelijkstellen aan gegarandeerde verkoopprijs."
+        },
+        "residual_reference": {
+          "years": 4,
+          "annual_km": 25000,
+          "odometer_at_sale_km": 100000,
+          "status": "derived"
+        }
+      },
+      "towing": {
+        "braked_kg": null,
+        "unbraked_kg": 500,
+        "unit": "kg",
+        "status": "model_specific_reference_verify_registration",
+        "source_ids": [
+          "mg4new"
+        ],
+        "towbar_presence": "unknown",
+        "license_suitability": "unknown",
+        "unknown_explanation": "Kenteken en individuele configuratie ontbreken; ontbrekend gewicht is onbekend, niet automatisch nul. Ook een gemonteerde haak kan uitsluitend voor een fietsendrager zijn. Controleer RDW en kentekenbewijs.",
+        "notes": "De opgegeven waarden betreffen de genoemde modelbron; individuele typegoedkeuring, trekhaak en beladen gewicht zijn doorslaggevend.",
+        "braked_unknown_reason": "Geen betrouwbare waarde voor deze exacte uitvoering vastgesteld; controleer RDW."
+      },
+      "aging_risk": {
+        "attention_points": "Controleer actuele offerte, exacte trekgegevens en voorwaarden; aanbod en prijs zijn geen gecontroleerde advertentie.",
+        "higher_cost_odometer_band_km": null,
+        "remaining_km_to_band": null,
+        "status": "unknown",
+        "source_ids": [],
+        "explanation": "Geen voldoende betrouwbare modelspecifieke kilometerband gevonden. Leeftijd, gebruik, historie en toeval beïnvloeden risico; dit is geen levensduurvoorspelling."
+      },
+      "listing": null,
+      "electric_details": {
+        "battery_gross_kwh": 64,
+        "battery_usable_kwh": 61.7,
+        "battery_gross_unknown_reason": null,
+        "real_world_range": {
+          "unit": "km",
+          "status": "estimate",
+          "values": {
+            "optimistic": 410,
+            "realistic": 360,
+            "pessimistic": 250
+          },
+          "source_ids": [
+            "mg4new"
+          ],
+          "assumptions": "Onbeladen, volledig naar leeg als vergelijkingsmaat; lager bij kou, snelweg, slijtage of trekken. Scenario’s zijn globale schattingen."
+        },
+        "source_ids": [
+          "mg4new"
+        ]
+      }
+    },
+    {
+      "id": "ford_focus_wagon_2010_18",
+      "record_type": "hypothetical_example",
+      "checked_on": "2026-12-11",
+      "identification": {
+        "make": "Ford",
+        "model": "Focus Wagon",
+        "variant": "1.8 Limited 92 kW handgeschakeld",
+        "model_year": 2010,
+        "powertrain": "petrol",
+        "condition": "used",
+        "purchase_odometer_km": 225000,
+        "status": "hypothetical",
+        "source_ids": [
+          "focus_18_specs",
+          "focus_18_anwb"
+        ]
+      },
+      "practical_fit": "Benzine-stationwagen met vijf zitplaatsen. Het trekgewicht maakt een lichte caravan mogelijk, afhankelijk van belading en uitvoering.",
+      "costs": {
+        "purchase_price": {
+          "unit": "EUR",
+          "status": "estimate",
+          "values": {
+            "optimistic": 2100,
+            "realistic": 2499,
+            "pessimistic": 2950
+          },
+          "source_ids": [
+            "prijs_ford_focus_wagon_2010_18_1",
+            "prijs_ford_focus_wagon_2010_18_2",
+            "prijs_ford_focus_wagon_2010_18_3"
+          ],
+          "assumptions": "Aanschaf op basis van 3 vergelijkbare vraagprijzen, peildatum 2026-12-14. Het midden is de afgeronde mediaan. De marktprijs van dit vervangende exemplaar staat los van de historische aanschafprijs van een eigen Focus. Voor de scenario’s is minimaal 15% onder en boven het midden gerekend en naar buiten afgerond op € 50. Dit is een rekenspreiding."
+        },
+        "consumption": {
+          "unit": "L/100_km",
+          "status": "estimate",
+          "values": {
+            "optimistic": 8.2,
+            "realistic": 9.1,
+            "pessimistic": 10.2
+          },
+          "source_ids": [
+            "focus_18_anwb",
+            "focus_18_review"
+          ],
+          "assumptions": "Scenario’s voor gemengd gebruik. De ANWB noemt 8,2 l/100 km als schatting voor de 1.8 Wagon en 1 op 10 tot 11 in zijn occasionreview."
+        },
+        "maintenance_repair_tires": {
+          "unit": "EUR/year",
+          "status": "estimate",
+          "values": {
+            "optimistic": 950,
+            "realistic": 1400,
+            "pessimistic": 2500
+          },
+          "source_ids": [
+            "rvo_tco_2025",
+            "focus_18_review"
+          ],
+          "assumptions": "Jaarbudget bij circa 22.000–25.000 km, inclusief beurten, APK, banden, slijtage en reparaties. Het hoge scenario houdt rekening met een duur reparatiejaar."
+        },
+        "motor_vehicle_tax": {
+          "unit": "EUR/year",
+          "status": "estimate",
+          "values": {
+            "optimistic": 688,
+            "realistic": 720,
+            "pessimistic": 752
+          },
+          "source_ids": [
+            "focus_18_mrb",
+            "tax"
+          ],
+          "assumptions": "Indicatie op basis van € 172–€ 188 per kwartaal voor een vergelijkbare uitvoering. Controleer tarief en fiscale gewichtsklasse voor jouw provincie en kenteken."
+        },
+        "insurance": {
+          "unit": "EUR/year",
+          "status": "estimate",
+          "values": {
+            "optimistic": 650,
+            "realistic": 900,
+            "pessimistic": 1250
+          },
+          "source_ids": [
+            "rvo_tco_2025"
+          ],
+          "assumptions": "Indicatieve WA+ premie. De uiteindelijke premie hangt af van dekking, adres en schadevrije jaren."
+        },
+        "residual_value": {
+          "unit": "EUR",
+          "status": "estimate",
+          "values": {
+            "optimistic": 1600,
+            "realistic": 800,
+            "pessimistic": 250
+          },
+          "source_ids": [],
+          "assumptions": "Eigen schatting na vier jaar en 100.000 extra kilometer. Verkoopwaarde hangt sterk af van APK en technische staat."
+        },
+        "residual_reference": {
+          "years": 4,
+          "annual_km": 25000,
+          "odometer_at_sale_km": 325000,
+          "status": "derived"
+        }
+      },
+      "towing": {
+        "braked_kg": 1200,
+        "unbraked_kg": 670,
+        "unit": "kg",
+        "status": "model_reference",
+        "source_ids": [
+          "focus_18_specs"
+        ],
+        "towbar_presence": "unknown",
+        "notes": "De opgegeven waarden horen bij de modeluitvoering. Controleer het kentekenbewijs van de betreffende auto."
+      },
+      "aging_risk": {
+        "attention_points": "Laat bij deze leeftijd en kilometerstand de onderhoudshistorie, koppeling, remmen, onderstel, roest en airco controleren.",
+        "status": "unknown",
+        "explanation": "Er is geen onderbouwde kilometergrens voor grote reparaties.",
+        "source_ids": [
+          "focus_18_review"
+        ]
+      },
+      "listing": null
+    },
+    {
+      "id": "toyota_corolla_ts_2020_18",
+      "record_type": "hypothetical_example",
+      "checked_on": "2026-12-12",
+      "identification": {
+        "make": "Toyota",
+        "model": "Corolla Touring Sports",
+        "variant": "1.8 Hybrid Active e-CVT",
+        "model_year": 2020,
+        "powertrain": "hybrid",
+        "condition": "used",
+        "purchase_odometer_km": 174287,
+        "status": "hypothetical",
+        "source_ids": [
+          "corolla_ts_techniek",
+          "corolla_ts_emmen"
+        ]
+      },
+      "practical_fit": "Ruime hybride stationwagen. Het geremde trekgewicht van 750 kg zit precies op de standaardgrens.",
+      "costs": {
+        "purchase_price": {
+          "unit": "EUR",
+          "status": "estimate",
+          "values": {
+            "optimistic": 15500,
+            "realistic": 17950,
+            "pessimistic": 19500
+          },
+          "source_ids": [
+            "prijs_toyota_corolla_ts_2020_18_1"
+          ],
+          "assumptions": "Aanschaf op basis van 1 vergelijkbare vraagprijs, peildatum 2026-12-14. De dealer noemt eerste toelating in 2020. De gestructureerde gegevens vermelden modeljaar 2019. De buitenwaarden zijn afzonderlijke scenario-inschattingen."
+        },
+        "consumption": {
+          "unit": "L/100_km",
+          "status": "estimate",
+          "values": {
+            "optimistic": 4.6,
+            "realistic": 5.3,
+            "pessimistic": 6.6
+          },
+          "source_ids": [
+            "corolla_ts_techniek"
+          ],
+          "assumptions": "Praktijkraming bij gemengd gebruik. Snelweg en aanhanger kunnen het verbruik verhogen."
+        },
+        "maintenance_repair_tires": {
+          "unit": "EUR/year",
+          "status": "estimate",
+          "values": {
+            "optimistic": 1000,
+            "realistic": 1500,
+            "pessimistic": 2500
+          },
+          "source_ids": [],
+          "assumptions": "Eigen voorziening bij 25.000 km per jaar voor beurten, APK, slijtage, banden en reparaties. Uitzonderlijke schade of een complete motor- of accuvervanging valt buiten de raming."
+        },
+        "motor_vehicle_tax": {
+          "unit": "EUR/year",
+          "status": "estimate",
+          "values": {
+            "optimistic": 760,
+            "realistic": 796,
+            "pessimistic": 904
+          },
+          "source_ids": [
+            "tax",
+            "mrb_nh_2026"
+          ],
+          "assumptions": "Noord-Holland 2026, centraal circa € 199 per kwartaal bij ongeveer 1.365 kg rijklaar."
+        },
+        "insurance": {
+          "unit": "EUR/year",
+          "status": "estimate",
+          "values": {
+            "optimistic": 600,
+            "realistic": 780,
+            "pessimistic": 1050
+          },
+          "source_ids": [],
+          "assumptions": "Eigen inschatting voor dagelijks gebruik met 25.000 km per jaar. Vraag een premie op voor je eigen dekking en schadevrije jaren."
+        },
+        "residual_value": {
+          "unit": "EUR",
+          "status": "estimate",
+          "values": {
+            "optimistic": 9500,
+            "realistic": 8000,
+            "pessimistic": 5500
+          },
+          "source_ids": [],
+          "assumptions": "Eigen schatting na vier jaar en 100.000 extra km. Staat en onderhoud wegen zwaar."
+        },
+        "residual_reference": {
+          "years": 4,
+          "annual_km": 25000,
+          "odometer_at_sale_km": 274287,
+          "status": "derived"
+        }
+      },
+      "towing": {
+        "braked_kg": 750,
+        "unbraked_kg": 450,
+        "unit": "kg",
+        "status": "model_reference",
+        "source_ids": [
+          "corolla_ts_techniek",
+          "corolla_ts_emmen"
+        ],
+        "towbar_presence": "unknown",
+        "license_suitability": "unknown",
+        "notes": "Indicatie voor deze uitvoering. Controleer het kenteken en de aanwezigheid van een geschikte trekhaak."
+      },
+      "aging_risk": {
+        "attention_points": "Vraag naar de hybridecheck en controleer de staat van de 12V-accu, remmen en onderhoud bij deze kilometerstand.",
+        "higher_cost_odometer_band_km": null,
+        "status": "unknown",
+        "source_ids": [],
+        "explanation": "Leeftijd, kilometerstand en gebruik zijn aandachtspunten. De onderhoudshistorie en staat van het exemplaar bepalen het risico."
+      },
+      "listing": null
+    },
+    {
+      "id": "mazda6_sportbreak_2018_145",
+      "record_type": "hypothetical_example",
+      "checked_on": "2026-12-12",
+      "identification": {
+        "make": "Mazda",
+        "model": "Mazda6 Sportbreak",
+        "variant": "2.0 SkyActiv-G 145 TS handgeschakeld",
+        "model_year": 2018,
+        "powertrain": "petrol",
+        "condition": "used",
+        "purchase_odometer_km": 80941,
+        "status": "hypothetical",
+        "source_ids": [
+          "mazda6_ts_deventer"
+        ]
+      },
+      "practical_fit": "Ruime benzine-stationwagen met extra marge voor een geremde aanhanger.",
+      "costs": {
+        "purchase_price": {
+          "unit": "EUR",
+          "status": "estimate",
+          "values": {
+            "optimistic": 17000,
+            "realistic": 18895,
+            "pessimistic": 21500
+          },
+          "source_ids": [
+            "prijs_mazda6_sportbreak_2018_145_1"
+          ],
+          "assumptions": "Aanschaf op basis van 1 vergelijkbare vraagprijs, peildatum 2026-12-14. De advertentie vermeldt bouwjaar 2018, eerste tenaamstelling oktober 2019 en 80.941 km. De buitenwaarden zijn afzonderlijke scenario-inschattingen."
+        },
+        "consumption": {
+          "unit": "L/100_km",
+          "status": "estimate",
+          "values": {
+            "optimistic": 6.6,
+            "realistic": 7.5,
+            "pessimistic": 9.3
+          },
+          "source_ids": [],
+          "assumptions": "Eigen praktijkraming voor de handgeschakelde 2.0 benzine bij gemengd gebruik."
+        },
+        "maintenance_repair_tires": {
+          "unit": "EUR/year",
+          "status": "estimate",
+          "values": {
+            "optimistic": 1100,
+            "realistic": 1750,
+            "pessimistic": 2800
+          },
+          "source_ids": [],
+          "assumptions": "Eigen voorziening bij 25.000 km per jaar voor beurten, APK, slijtage, banden en reparaties. Uitzonderlijke schade of een complete motor- of accuvervanging valt buiten de raming."
+        },
+        "motor_vehicle_tax": {
+          "unit": "EUR/year",
+          "status": "estimate",
+          "values": {
+            "optimistic": 796,
+            "realistic": 796,
+            "pessimistic": 904
+          },
+          "source_ids": [
+            "tax",
+            "mrb_nh_2026"
+          ],
+          "assumptions": "Noord-Holland 2026, circa € 199 per kwartaal bij 1.417 kg rijklaar. Hoog scenario voor een andere gewichtsklasse of tariefstijging."
+        },
+        "insurance": {
+          "unit": "EUR/year",
+          "status": "estimate",
+          "values": {
+            "optimistic": 600,
+            "realistic": 820,
+            "pessimistic": 1100
+          },
+          "source_ids": [],
+          "assumptions": "Eigen inschatting voor dagelijks gebruik met 25.000 km per jaar. Vraag een premie op voor je eigen dekking en schadevrije jaren."
+        },
+        "residual_value": {
+          "unit": "EUR",
+          "status": "estimate",
+          "values": {
+            "optimistic": 10500,
+            "realistic": 8500,
+            "pessimistic": 6000
+          },
+          "source_ids": [],
+          "assumptions": "Eigen schatting na vier jaar en 100.000 extra km. Staat en onderhoud wegen zwaar."
+        },
+        "residual_reference": {
+          "years": 4,
+          "annual_km": 25000,
+          "odometer_at_sale_km": 180941,
+          "status": "derived"
+        }
+      },
+      "towing": {
+        "braked_kg": 1300,
+        "unbraked_kg": 680,
+        "unit": "kg",
+        "status": "model_reference",
+        "source_ids": [
+          "mazda6_ts_deventer"
+        ],
+        "towbar_presence": "unknown",
+        "license_suitability": "unknown",
+        "notes": "De aanbieder geeft 1.300 kg geremd en 680 kg ongeremd op voor zijn handgeschakelde TS. Bevestig dit op het kenteken."
+      },
+      "aging_risk": {
+        "attention_points": "Controleer onderzijde, remmen, koppeling en onderhoudshistorie. De aanbieder vermeldt voor dit exemplaar geen Nationale Auto Pas.",
+        "higher_cost_odometer_band_km": null,
+        "status": "unknown",
+        "source_ids": [],
+        "explanation": "Leeftijd, kilometerstand en gebruik zijn aandachtspunten. De onderhoudshistorie en staat van het exemplaar bepalen het risico."
+      },
+      "listing": null
+    },
+    {
+      "id": "dacia_jogger_2022_ecog",
+      "record_type": "hypothetical_example",
+      "checked_on": "2026-12-12",
+      "identification": {
+        "make": "Dacia",
+        "model": "Jogger",
+        "variant": "1.0 TCe 100 Bi-Fuel Comfort 5p. LPG G3 handgeschakeld",
+        "model_year": 2022,
+        "powertrain": "lpg",
+        "condition": "used",
+        "purchase_odometer_km": 63193,
+        "status": "hypothetical",
+        "source_ids": [
+          "jogger_2022_techniek",
+          "jogger_comfort_markt"
+        ]
+      },
+      "practical_fit": "Veel bagageruimte, LPG af fabriek en 1.200 kg geremd trekgewicht volgens Dacia.",
+      "costs": {
+        "purchase_price": {
+          "unit": "EUR",
+          "status": "estimate",
+          "values": {
+            "optimistic": 14000,
+            "realistic": 15735,
+            "pessimistic": 18000
+          },
+          "source_ids": [
+            "prijs_dacia_jogger_2022_ecog_1"
+          ],
+          "assumptions": "Aanschaf op basis van 1 vergelijkbare vraagprijs, peildatum 2026-12-14. De dealer publiceert € 15.735. Verifieer de actuele tellerstand en LPG-registratie van het exemplaar. De buitenwaarden zijn afzonderlijke scenario-inschattingen."
+        },
+        "consumption": {
+          "unit": "L/100_km",
+          "status": "estimate",
+          "values": {
+            "optimistic": 7.7,
+            "realistic": 8.5,
+            "pessimistic": 10.2
+          },
+          "source_ids": [
+            "jogger_2022_techniek"
+          ],
+          "assumptions": "Dacia geeft circa 7,7–7,8 l/100 km LPG als WLTP-referentie voor de Comfort. De raming houdt rekening met praktijkgebruik."
+        },
+        "maintenance_repair_tires": {
+          "unit": "EUR/year",
+          "status": "estimate",
+          "values": {
+            "optimistic": 950,
+            "realistic": 1500,
+            "pessimistic": 2450
+          },
+          "source_ids": [],
+          "assumptions": "Eigen voorziening bij 25.000 km per jaar voor beurten, APK, slijtage, banden en reparaties. Uitzonderlijke schade of een complete motor- of accuvervanging valt buiten de raming."
+        },
+        "motor_vehicle_tax": {
+          "unit": "EUR/year",
+          "status": "estimate",
+          "values": {
+            "optimistic": 996,
+            "realistic": 996,
+            "pessimistic": 1176
+          },
+          "source_ids": [
+            "tax",
+            "mrb_nh_2026"
+          ],
+          "assumptions": "Noord-Holland 2026, circa € 249 per kwartaal bij ongeveer 1.300 kg rijklaar en geregistreerde G3-installatie."
+        },
+        "insurance": {
+          "unit": "EUR/year",
+          "status": "estimate",
+          "values": {
+            "optimistic": 600,
+            "realistic": 780,
+            "pessimistic": 1050
+          },
+          "source_ids": [],
+          "assumptions": "Eigen inschatting voor dagelijks gebruik met 25.000 km per jaar. Vraag een premie op voor je eigen dekking en schadevrije jaren."
+        },
+        "residual_value": {
+          "unit": "EUR",
+          "status": "estimate",
+          "values": {
+            "optimistic": 9000,
+            "realistic": 7200,
+            "pessimistic": 5200
+          },
+          "source_ids": [],
+          "assumptions": "Eigen schatting na vier jaar en 100.000 extra km. Staat en onderhoud wegen zwaar."
+        },
+        "residual_reference": {
+          "years": 4,
+          "annual_km": 25000,
+          "odometer_at_sale_km": 163193,
+          "status": "derived"
+        },
+        "petrol_consumption": {
+          "unit": "L/100_km",
+          "status": "estimate",
+          "values": {
+            "optimistic": 0.1,
+            "realistic": 0.2,
+            "pessimistic": 0.4
+          },
+          "source_ids": [],
+          "assumptions": "Eigen aanname voor benzine tijdens koude starts naast het opgegeven LPG-verbruik. Ritlengte en afstelling bepalen het werkelijke aandeel."
+        }
+      },
+      "towing": {
+        "braked_kg": 1200,
+        "unbraked_kg": 645,
+        "unit": "kg",
+        "status": "model_reference",
+        "source_ids": [
+          "jogger_2022_techniek",
+          "jogger_comfort_markt"
+        ],
+        "towbar_presence": "unknown",
+        "license_suitability": "unknown",
+        "notes": "Dacia vermeldt voor de vijfzitter 645 kg ongeremd en 1.200 kg geremd. Controleer ook het toegestane treingewicht."
+      },
+      "aging_risk": {
+        "attention_points": "Maak een proefrit op beide brandstoffen. Controleer de omschakeling, onderhoud van de gasinstallatie en trekhaak.",
+        "higher_cost_odometer_band_km": null,
+        "status": "unknown",
+        "source_ids": [],
+        "explanation": "Leeftijd, kilometerstand en gebruik zijn aandachtspunten. De onderhoudshistorie en staat van het exemplaar bepalen het risico."
+      },
+      "listing": null
+    },
+    {
+      "id": "volvo_245_1983_lpg",
+      "record_type": "hypothetical_example",
+      "checked_on": "2026-12-12",
+      "identification": {
+        "make": "Volvo",
+        "model": "245",
+        "variant": "2.1 stationwagon LPG handgeschakeld",
+        "model_year": 1983,
+        "powertrain": "lpg",
+        "condition": "used",
+        "purchase_odometer_km": 160258,
+        "status": "hypothetical",
+        "source_ids": [
+          "volvo_245_leek"
+        ]
+      },
+      "practical_fit": "Oldtimer voor de vergelijking tussen LPG, € 0 wegenbelasting en hoger onderhoud bij dagelijks gebruik.",
+      "costs": {
+        "purchase_price": {
+          "unit": "EUR",
+          "status": "estimate",
+          "values": {
+            "optimistic": 17000,
+            "realistic": 23900,
+            "pessimistic": 27000
+          },
+          "source_ids": [
+            "prijs_volvo_245_1983_lpg_1"
+          ],
+          "assumptions": "Aanschaf op basis van 1 vergelijkbare vraagprijs, peildatum 2026-12-14. Eén zeldzaam Nederlands exemplaar bij een specialist. Een andere staat of historie kan veel prijsverschil geven. De buitenwaarden zijn afzonderlijke scenario-inschattingen."
+        },
+        "consumption": {
+          "unit": "L/100_km",
+          "status": "estimate",
+          "values": {
+            "optimistic": 10.5,
+            "realistic": 12.5,
+            "pessimistic": 15.0
+          },
+          "source_ids": [],
+          "assumptions": "Eigen inschatting voor een oudere 2.1 op LPG. Werkelijk verbruik hangt sterk af van afstelling, snelheid en aanhanger."
+        },
+        "maintenance_repair_tires": {
+          "unit": "EUR/year",
+          "status": "estimate",
+          "values": {
+            "optimistic": 1600,
+            "realistic": 3200,
+            "pessimistic": 6200
+          },
+          "source_ids": [],
+          "assumptions": "Eigen voorziening bij 25.000 km per jaar voor beurten, APK, slijtage, banden en reparaties. Uitzonderlijke schade of een complete motor- of accuvervanging valt buiten de raming."
+        },
+        "motor_vehicle_tax": {
+          "unit": "EUR/year",
+          "status": "exempt",
+          "values": {
+            "optimistic": 0,
+            "realistic": 0,
+            "pessimistic": 0
+          },
+          "source_ids": [
+            "mrb_oldtimer"
+          ],
+          "assumptions": "Landelijke oldtimervrijstelling bij een eerste toelating in 1983. Bevestig eerste toelating en de LPG-registratie bij RDW."
+        },
+        "insurance": {
+          "unit": "EUR/year",
+          "status": "estimate",
+          "values": {
+            "optimistic": 650,
+            "realistic": 900,
+            "pessimistic": 1350
+          },
+          "source_ids": [
+            "oldtimer_verzekering"
+          ],
+          "assumptions": "Eigen inschatting voor dagelijks gebruik. De ANWB-oldtimerpolis vereist een tweede auto en beperkt het jaarkilometrage tot minder dan 7.500 km. Vraag een passende reguliere of dagelijks-gebruikpolis aan."
+        },
+        "residual_value": {
+          "unit": "EUR",
+          "status": "estimate",
+          "values": {
+            "optimistic": 18000,
+            "realistic": 15000,
+            "pessimistic": 10000
+          },
+          "source_ids": [],
+          "assumptions": "Eigen schatting na vier jaar en 100.000 extra km. Staat en onderhoud wegen zwaar."
+        },
+        "residual_reference": {
+          "years": 4,
+          "annual_km": 25000,
+          "odometer_at_sale_km": 260258,
+          "status": "derived"
+        },
+        "petrol_consumption": {
+          "unit": "L/100_km",
+          "status": "estimate",
+          "values": {
+            "optimistic": 0.1,
+            "realistic": 0.2,
+            "pessimistic": 0.45
+          },
+          "source_ids": [],
+          "assumptions": "Eigen aanname voor benzine tijdens koude starts naast het opgegeven LPG-verbruik. Ritlengte en afstelling bepalen het werkelijke aandeel."
+        }
+      },
+      "towing": {
+        "braked_kg": 1500,
+        "unbraked_kg": 693,
+        "unit": "kg",
+        "status": "model_reference",
+        "source_ids": [
+          "volvo_245_leek"
+        ],
+        "towbar_presence": "unknown",
+        "license_suitability": "unknown",
+        "notes": "De advertentie vermeldt de opgegeven trekgewichten voor dit exemplaar. Bevestig beide op het kenteken."
+      },
+      "aging_risk": {
+        "attention_points": "Laat dorpels, krikpunten, bodem en LPG-inbouw beoordelen. Vraag vooraf een verzekeringspremie die dagelijks gebruik en 25.000 km per jaar dekt.",
+        "higher_cost_odometer_band_km": null,
+        "status": "unknown",
+        "source_ids": [],
+        "explanation": "Leeftijd, kilometerstand en gebruik zijn aandachtspunten. De onderhoudshistorie en staat van het exemplaar bepalen het risico."
+      },
+      "listing": null
+    },
+    {
+      "id": "vw_id4_2021_pro_performance_import",
+      "record_type": "hypothetical_example",
+      "checked_on": "2026-12-12",
+      "identification": {
+        "make": "Volkswagen",
+        "model": "ID.4",
+        "variant": "Pro Performance 77 kWh 150 kW · import Duitsland",
+        "model_year": 2021,
+        "powertrain": "electric",
+        "condition": "used",
+        "purchase_odometer_km": 99998,
+        "status": "hypothetical",
+        "source_ids": [
+          "id4_2021_techniek",
+          "id4_2021_de",
+          "id4_2021_nl",
+          "id4_rdw_import",
+          "id4_bpm_historisch"
+        ]
+      },
+      "practical_fit": "Elektrische gezinsauto met bruikbaar trekgewicht. Vergelijk de Duitse totaalprijs met de Nederlandse vraagprijs.",
+      "costs": {
+        "purchase_price": {
+          "unit": "EUR",
+          "status": "estimate",
+          "values": {
+            "optimistic": 20500,
+            "realistic": 23380,
+            "pessimistic": 25500
+          },
+          "source_ids": [
+            "prijs_vw_id4_2021_pro_performance_import_1"
+          ],
+          "assumptions": "Aanschaf op basis van 1 vergelijkbare vraagprijs, peildatum 2026-12-12. Duitse bruto prijs vóór invoer. Opnieuw openen van de advertentie lukte op 14 december niet. De raming gebruikt de laatste lokale waarneming van 12 december. De Nederlandse referentie heeft meer kilometers. De buitenwaarden zijn afzonderlijke scenario-inschattingen."
+        },
+        "consumption": {
+          "unit": "kWh/100_km_vehicle",
+          "status": "estimate",
+          "values": {
+            "optimistic": 17.5,
+            "realistic": 20.0,
+            "pessimistic": 24.5
+          },
+          "source_ids": [
+            "id4_2021_techniek",
+            "id4_2021_nl"
+          ],
+          "assumptions": "Eigen praktijkraming aan de auto, exclusief laadverlies. Bij winterritten of slepen kan het verbruik hoger uitvallen."
+        },
+        "maintenance_repair_tires": {
+          "unit": "EUR/year",
+          "status": "estimate",
+          "values": {
+            "optimistic": 850,
+            "realistic": 1400,
+            "pessimistic": 2450
+          },
+          "source_ids": [],
+          "assumptions": "Eigen voorziening bij 25.000 km per jaar voor beurten, APK, slijtage, banden en reparaties. Uitzonderlijke schade of een complete motor- of accuvervanging valt buiten de raming."
+        },
+        "motor_vehicle_tax": {
+          "unit": "EUR/year",
+          "status": "estimate",
+          "values": {
+            "optimistic": 1050,
+            "realistic": 1084,
+            "pessimistic": 1350
+          },
+          "source_ids": [
+            "mrb_nh_2026",
+            "evtax"
+          ],
+          "assumptions": "Noord-Holland, circa € 271 per kwartaal bij 2.124 kg rijklaar in 2026. De app rekent met een vast bedrag. EV-korting neemt af na 2028."
+        },
+        "insurance": {
+          "unit": "EUR/year",
+          "status": "estimate",
+          "values": {
+            "optimistic": 750,
+            "realistic": 1000,
+            "pessimistic": 1450
+          },
+          "source_ids": [],
+          "assumptions": "Eigen inschatting voor dagelijks gebruik met 25.000 km per jaar. Vraag een premie op voor je eigen dekking en schadevrije jaren."
+        },
+        "residual_value": {
+          "unit": "EUR",
+          "status": "estimate",
+          "values": {
+            "optimistic": 12500,
+            "realistic": 10000,
+            "pessimistic": 7200
+          },
+          "source_ids": [],
+          "assumptions": "Eigen schatting na vier jaar en 100.000 extra km. Staat en onderhoud wegen zwaar."
+        },
+        "residual_reference": {
+          "years": 4,
+          "annual_km": 25000,
+          "odometer_at_sale_km": 199998,
+          "status": "derived"
+        }
+      },
+      "towing": {
+        "braked_kg": 1000,
+        "unbraked_kg": 750,
+        "unit": "kg",
+        "status": "model_reference",
+        "source_ids": [
+          "id4_2021_techniek",
+          "id4_2021_de",
+          "id4_2021_nl",
+          "id4_rdw_import",
+          "id4_bpm_historisch"
+        ],
+        "towbar_presence": "unknown",
+        "license_suitability": "unknown",
+        "notes": "Indicatie voor deze uitvoering. Controleer het kenteken en de aanwezigheid van een geschikte trekhaak."
+      },
+      "aging_risk": {
+        "attention_points": "Vraag naar het accutestrapport, de accugarantie, uitgevoerde software-updates en de terugroepacties. Controleer buitenlandse papieren en trekhaak.",
+        "higher_cost_odometer_band_km": null,
+        "status": "unknown",
+        "source_ids": [],
+        "explanation": "Leeftijd, kilometerstand en gebruik zijn aandachtspunten. De onderhoudshistorie en staat van het exemplaar bepalen het risico."
+      },
+      "listing": null,
+      "purchase_costs": [
+        {
+          "label": "RDW-identificatie, kentekenbewijs, tenaamstelling en recyclingbijdrage",
+          "amount_eur": 144.1
+        },
+        {
+          "label": "Raming voor reis of transport, exportdocumenten en Nederlandse kentekenplaten",
+          "amount_eur": 755.9
+        },
+        {
+          "label": "BPM-raming bij historisch nihiltarief 2021",
+          "amount_eur": 0
+        }
+      ]
+    },
+    {
+      "id": "toyota_aygo_2010_10_comfort",
+      "record_type": "hypothetical_example",
+      "identification": {
+        "make": "Toyota",
+        "model": "Aygo",
+        "variant": "1.0-12V VVT-i Comfort 50 kW handgeschakeld · 5-deurs",
+        "model_year": 2010,
+        "powertrain": "petrol",
+        "condition": "used",
+        "purchase_odometer_km": 160000,
+        "status": "hypothetical",
+        "source_ids": [
+          "aygo_spec"
+        ],
+        "body": "hatchback"
+      },
+      "practical_fit": "Kleine vijfdeurs voor dagelijks gebruik of een periode tot de volgende aankoop. Beperkte bagageruimte. Voor de Knaus is ander vervoer nodig zolang trekgewicht ontbreekt.",
+      "costs": {
+        "purchase_price": {
+          "unit": "EUR",
+          "status": "estimate",
+          "values": {
+            "optimistic": 2450,
+            "realistic": 3100,
+            "pessimistic": 3600
+          },
+          "source_ids": [
+            "prijs_toyota_aygo_2010_10_comfort_1",
+            "prijs_toyota_aygo_2010_10_comfort_2",
+            "prijs_toyota_aygo_2010_10_comfort_3",
+            "prijs_toyota_aygo_2010_10_comfort_4"
+          ],
+          "assumptions": "Aanschaf op basis van 4 vergelijkbare vraagprijzen, peildatum 2026-12-14. Het midden is de afgeronde mediaan. Vier handgeschakelde vijfdeurs Comforts van 2010 met 145.375 tot 175.609 km. Voor de scenario’s is minimaal 15% onder en boven het midden gerekend en naar buiten afgerond op € 50. Dit is een rekenspreiding."
+        },
+        "consumption": {
+          "unit": "L/100_km",
+          "status": "estimate",
+          "values": {
+            "optimistic": 5,
+            "realistic": 5.95,
+            "pessimistic": 7
+          },
+          "source_ids": [
+            "aygo_verbruik"
+          ],
+          "assumptions": "De centrale waarde is door één eigenaar gemeten over 45.126 km. De buitenwaarden zijn gevoeligheidsscenario’s."
+        },
+        "maintenance_repair_tires": {
+          "unit": "EUR/year",
+          "status": "estimate",
+          "values": {
+            "optimistic": 750,
+            "realistic": 1400,
+            "pessimistic": 2400
+          },
+          "source_ids": [],
+          "assumptions": "Raming voor 25.000 km per jaar met banden, APK en reparaties. Laat onderhoudsachterstand van de koopkandidaat beoordelen."
+        },
+        "motor_vehicle_tax": {
+          "unit": "EUR/year",
+          "status": "estimate",
+          "values": {
+            "optimistic": 280,
+            "realistic": 292,
+            "pessimistic": 304
+          },
+          "source_ids": [
+            "aygo_spec"
+          ],
+          "assumptions": "Jaarindicatie uit gepubliceerde band van € 70–76 per kwartaal. Controleer exacte MRB bij aankoop."
+        },
+        "insurance": {
+          "unit": "EUR/year",
+          "status": "estimate",
+          "values": {
+            "optimistic": 400,
+            "realistic": 600,
+            "pessimistic": 900
+          },
+          "source_ids": [],
+          "assumptions": "Voorbeeldpremies voor 25.000 km per jaar. Vraag een persoonlijke offerte met dezelfde dekking als voor de andere kandidaten."
+        },
+        "residual_value": {
+          "unit": "EUR",
+          "status": "estimate",
+          "values": {
+            "optimistic": 2000,
+            "realistic": 1100,
+            "pessimistic": 300
+          },
+          "source_ids": [],
+          "assumptions": "Onzekere verkoopraming bij 260.000 km en vier extra jaren. Bij verkoop in augustus is een aparte opbrengst nodig."
+        },
+        "residual_reference": {
+          "years": 4,
+          "annual_km": 25000,
+          "odometer_at_sale_km": 260000,
+          "status": "derived"
+        }
+      },
+      "towing": {
+        "braked_kg": null,
+        "unbraked_kg": null,
+        "unit": "kg",
+        "status": "unverified",
+        "source_ids": [
+          "aygo_spec"
+        ],
+        "towbar_presence": "unknown",
+        "license_suitability": "unknown",
+        "unknown_explanation": "Kenteken en individuele configuratie ontbreken; ontbrekend gewicht is onbekend, niet automatisch nul. Ook een gemonteerde haak kan uitsluitend voor een fietsendrager zijn. Controleer RDW en kentekenbewijs.",
+        "notes": "Beide gecontroleerde RDW-exemplaren hebben geen geregistreerde geremde of ongeremde trekwaarde. Knaus-geschiktheid is onbevestigd.",
+        "braked_unknown_reason": "Geen betrouwbare waarde voor deze exacte uitvoering vastgesteld; controleer RDW.",
+        "unbraked_unknown_reason": "Geen betrouwbare waarde voor deze exacte uitvoering vastgesteld; controleer RDW."
+      },
+      "aging_risk": {
+        "attention_points": "Controleer koppeling, onderhoudshistorie, remmen, banden en eventuele lekkage bij de bezichtiging.",
+        "higher_cost_odometer_band_km": null,
+        "remaining_km_to_band": null,
+        "status": "unknown",
+        "source_ids": [],
+        "explanation": "Geen voldoende betrouwbare modelspecifieke kilometerband gevonden. Leeftijd, gebruik, historie en toeval beïnvloeden risico; dit is geen levensduurvoorspelling."
+      },
+      "listing": null,
+      "checked_on": "2026-12-14"
+    }
+  ],
+  "listings": [],
+  "listing_template": {
+    "id": null,
+    "record_type": "verified_listing",
+    "base_vehicle_id": null,
+    "url": null,
+    "asking_price_eur": null,
+    "location": null,
+    "odometer_km": null,
+    "first_registration_date": null,
+    "advertised_variant": null,
+    "checked_on": null,
+    "availability": "unknown",
+    "overrides": {},
+    "verification_notes": "Overschrijf basisgegevens nooit; bewaar afwijkingen en hun bronnen in overrides. Onbekend blijft null."
+  },
+  "owned_vehicles": [],
+  "catalogue_revision": "2026-12-14"
+}
