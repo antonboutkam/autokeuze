@@ -1,7 +1,8 @@
+import { settingInput } from './setting-input.mjs'
 import { databaseCars, databaseId } from './comparison-db.mjs'
 import { mountTowingControls } from './towing-controls.mjs'
 import { loadOffers, resolveOffers } from './offers.mjs'
-import { activeSettings, calculateCost, maximumAskingPrice, dateState, defaultSettings, matches, normalizeSettings, provinces, resolveCars, scenarios, scenarioSettings, settingsFields, towing } from './core.mjs'
+import { activeSettings, calculateCost, maximumAskingPrice, dateState, defaultSettings, matches, normalizeSettings, provinces, resolveCars, scenarios, settingsFields, towing } from './core.mjs'
 import { readDataset } from './dataset.mjs'
 import { keys, loadAdjustments, loadDataset, updateOwnedVehicles } from './saved-data.mjs'
 import { budgetLink, card, comparison, escape, icon, money, name, number, shortDate, sourcesList, vehicleLink } from './view.mjs'
@@ -71,10 +72,7 @@ function restoreComparison() {
 }
 
 function control(key, values, showDefaults = false) {
-  const [label, unit, fallback, min, max, step] = settingsFields[key]
-  const placeholder = key === 'workPrice' ? 'Onbekend' : Object.hasOwn(scenarioSettings, key) ? 'Volgens scenario' : fallback == null ? 'Geen ingesteld' : ''
-  const defaults = showDefaults ? dataset.scenarioDefaults?.[scenario]?.[key] : null
-  return `<label>${label}<span class="unit-input"><input type="number" name="${key}" min="${min}" max="${max}" step="${step}" ${fallback != null ? 'required' : ''} value="${values[key] ?? ''}" placeholder="${placeholder}"><span>${unit}</span></span>${defaults != null ? `<small>Dataset, ${scenarios[scenario].toLowerCase()} ${number(defaults)} ${unit}</small>` : ''}</label>`
+  return settingInput(key, values, showDefaults ? dataset.scenarioDefaults?.[scenario]?.[key] : null, scenario)
 }
 
 function renderQuick() {

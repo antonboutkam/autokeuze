@@ -1,8 +1,9 @@
+import { budgetSummary, setupBudgetEditor, towingPreference } from './budget-settings.mjs'
 import { databaseCars } from './comparison-db.mjs'
-import { activeSettings, annualEconomicCosts, calculateBudget, calculateCost, defaultSettings, normalizeSettings, resolveCars, scenarios } from './core.mjs'
+import { activeSettings, annualEconomicCosts, calculateBudget, calculateCost, defaultSettings, matches, normalizeSettings, resolveCars, scenarios, towing } from './core.mjs'
 import { keys, loadAdjustments, loadDataset } from './saved-data.mjs'
-import { budgetLink, escape, icon, km, money, name, number, photoTableLabel, vehicleLink } from './view.mjs'
-import { amount, budgetCarDescription, monthLabel, renderCashBudget } from './budget-view.mjs'
+import { budgetLink, escape, icon, money, name, number, photoTableLabel, vehicleLink } from './view.mjs'
+import { budgetCarDescription, monthLabel, renderCashBudget } from './budget-view.mjs'
 import { setupPhotoTooltips } from './photo-tooltip.mjs'
 import { loadHistory, ownFocusId, resolveOwnFocus } from './history.mjs'
 
@@ -54,7 +55,7 @@ $('#close-budget-detail').addEventListener('click', () => $('#budget-detail').cl
 try {
   const { dataset, invalidStored } = await loadDataset(readStorage)
   if (invalidStored) showNotice('De opgeslagen dataset is ongeldig. De meegeleverde dataset is geladen.')
-  const settings = normalizeSettings(readStorage(keys.settings), defaultSettings(dataset))
+  let settings = normalizeSettings(readStorage(keys.settings), defaultSettings(dataset))
   let adjustments = loadAdjustments(readStorage)
   let cars = resolveCars(dataset)
   try {
@@ -63,7 +64,10 @@ try {
   } catch { showNotice('Het geïmporteerde kostenbestand kon niet worden gelezen. De kosten uit de dataset zijn geladen.') }
   const query = new URLSearchParams(location.search)
   const form = $('#budget-form')
-  const { scenario, years, mode } = form.elements
+  let scenario = Object.hasOwn(scenarios, query.get('scenario')) ? query.get('scenario') : 'realistic'
+  let years = normalizeSettings({ years: Number(query.get('years')) }, settings).years
+  let mode = query.get('mode') === 'annual' ? 'annual' : 'cumulative'
+  let tow = towingPreference(readStorage(keys.towing), dataset.minTow)
   const linkedId = query.get('auto')
   const [offers, additional] = await Promise.all([loadOffers(), databaseCars().catch(() => {
     showNotice('De RDW-vergelijkingsdatabase is niet beschikbaar. De overige begrotingen staan hieronder.')
@@ -72,14 +76,11 @@ try {
   cars = [...cars, ...resolveOffers(offers, cars), ...additional]
   if (linkedId && !cars.some(car => car.id === linkedId)) showNotice('De gekozen auto ontbreekt. De overige begrotingen staan hieronder.')
   const view = $('#budget-result')
-  scenario.innerHTML = Object.entries(scenarios).map(([key, title]) => `<option value="${key}">${title}</option>`).join('')
-  scenario.value = Object.hasOwn(scenarios, query.get('scenario')) ? query.get('scenario') : 'realistic'
-  years.value = normalizeSettings({ years: Number(query.get('years')) }, settings).years
   $('#startup').hidden = true
   $('#ready').hidden = false
 
   if (!cars.length) {
-    form.hidden = true
+    $('.budget-assumptions').hidden = true
     view.innerHTML = '<p class="empty">De actieve dataset bevat geen auto’s.</p>'
   } else {
     let rowsById
@@ -90,18 +91,15 @@ try {
     const pageSize = reference ? 31 : 32
 
     function render() {
-      if (!years.validity.valid) {
-        showNotice('Vul een gebruiksduur in tussen één maand en 30 jaar.')
-        return
-      }
-      if ($('#budget-notice').textContent.startsWith('Vul een gebruiksduur')) $('#budget-notice').hidden = true
       dismissPhotoTooltip()
-      const active = activeSettings({ ...settings, years: years.valueAsNumber }, dataset, scenario.value)
+      const active = activeSettings({ ...settings, years }, dataset, scenario)
       function costRow(car) {
-        const cost = calculateCost(car, scenario.value, active, adjustments.get(car.id)?.[scenario.value])
+        const cost = calculateCost(car, scenario, active, adjustments.get(car.id)?.[scenario])
         return { car, cost }
       }
-      const rows = candidates.map(costRow)
+      const rows = candidates.map(costRow).filter(row => matches({
+        ...row, tow: tow.onlyTow ? towing(row.car, tow.minTow, tow.brakeType) : null,
+      }, tow, active))
       rows.sort((a, b) => (a.cost.total ?? Infinity) - (b.cost.total ?? Infinity) || name(a.car).localeCompare(name(b.car), 'nl') || budgetCarDescription(a.car).localeCompare(budgetCarDescription(b.car), 'nl'))
       if (locate) {
         page = Math.max(0, Math.floor(rows.findIndex(row => row.car.id === linkedId) / pageSize))
@@ -119,19 +117,40 @@ try {
       $('#budget-prev').disabled = page === 0
       $('#budget-next').disabled = page + 1 >= pages
       $('#budget-page').textContent = (page + 1) + ' / ' + pages
-      $('#budget-assumptions').textContent = `${km(active.annualKm)} per jaar · max. ${amount(active.downPayment)} eigen inleg · ${active.apr == null ? 'rente onbekend' : `${number(active.apr)}% rente`} · ${active.loanMonths} maanden looptijd lening`
-      view.innerHTML = renderOverview(visible, mode.value, linkedId, scenario.value, cars.length)
-      $('#budget-feedback').textContent = `Begroting bijgewerkt voor ${number(cars.length)} auto’s.`
-      history.replaceState(null, '', budgetLink(scenario.value, linkedId, years.valueAsNumber === settings.years ? null : years.valueAsNumber))
+      $('#budget-assumptions').textContent = budgetSummary(active, tow, scenario, mode, settings)
+      const totalCount = rows.length + (reference ? 1 : 0)
+      const empty = rows.length ? '' : '<p class="empty">Geen koopopties passen binnen deze uitgangspunten.</p>'
+      view.innerHTML = empty + (visible.length ? renderOverview(visible, mode, linkedId, scenario, totalCount) : '')
+      $('#budget-feedback').textContent = 'Begroting bijgewerkt voor ' + number(rows.length) + ' koopopties.'
+      const link = new URL(budgetLink(scenario, linkedId, years === settings.years ? null : years), location.href)
+      if (mode === 'annual') link.searchParams.set('mode', mode)
+      history.replaceState(null, '', link)
     }
 
-    form.addEventListener('submit', event => event.preventDefault())
-    form.addEventListener('input', () => { page = 0; locate = Boolean(linkedId); render() })
+    setupBudgetEditor(form, () => ({ settings: { ...settings, years }, tow, scenario, mode }),
+      (next, preference, nextScenario, nextMode) => {
+        years = next.years
+        settings = { ...next, years: settings.years }
+        tow = preference
+        scenario = nextScenario
+        mode = nextMode
+        try {
+          localStorage.setItem(keys.settings, JSON.stringify(settings))
+          localStorage.setItem(keys.towing, JSON.stringify(tow))
+        } catch { showNotice('Browseropslag is niet beschikbaar. De wijzigingen gelden voor deze pagina.') }
+        page = 0
+        locate = Boolean(linkedId)
+        render()
+      })
     for (const [id, delta] of [['budget-prev', -1], ['budget-next', 1]]) {
       $('#' + id).addEventListener('click', () => { page += delta; render(); view.scrollIntoView() })
     }
     window.addEventListener('pageshow', event => {
-      if (!event.persisted || !years.validity.valid) return
+      if (!event.persisted) return
+      settings = normalizeSettings(readStorage(keys.settings), defaultSettings(dataset))
+      years = normalizeSettings({ years: Number(new URLSearchParams(location.search).get('years')) }, settings).years
+      tow = towingPreference(readStorage(keys.towing), dataset.minTow)
+      page = 0
       adjustments = loadAdjustments(readStorage)
       render()
     })
@@ -140,7 +159,7 @@ try {
       if (!button) return
       const { car, cost, budget } = rowsById.get(button.dataset.carId)
       dismissPhotoTooltip()
-      $('#budget-detail-content').innerHTML = `<p><a class="button outline" href="${escape(vehicleLink(car.id, scenario.value, cost.months / 12))}">Volledige autodetails ${icon('arrow-right')}</a></p>${renderCashBudget(car, cost, budget, scenario.value)}`
+      $('#budget-detail-content').innerHTML = `<p><a class="button outline" href="${escape(vehicleLink(car.id, scenario, cost.months / 12))}">Volledige autodetails ${icon('arrow-right')}</a></p>${renderCashBudget(car, cost, budget, scenario)}`
       $('#budget-detail').showModal()
     })
     render()

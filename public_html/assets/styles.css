@@ -302,13 +302,23 @@ thead .table-photo-button:focus-visible { outline-color: #ffce90; }
 .budget-title { padding: 1.65rem 0 1.05rem; }
 .budget-title h1 { font-size: clamp(1.9rem, 3.8vw, 3.05rem); line-height: 1.12; letter-spacing: -.05em; }
 .budget-title p { margin-top: .32rem; color: var(--muted); }
-.budget-controls { grid-template-columns: minmax(10rem, 14rem) minmax(7rem, 9rem) minmax(min-content, 1fr); align-items: end; padding: 1rem; }
-.budget-controls label { min-width: 0; }
-.budget-controls select { text-overflow: ellipsis; }
-.budget-controls .unit-input input { padding-right: 2.35rem; }
-.budget-mode { justify-self: start; }
-.budget-mode legend { font-size: .82rem; font-weight: 650; padding-inline: .25rem; }
-.budget-assumptions { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem .75rem; margin-block: .7rem 1rem; color: var(--muted); font-size: .83rem; }
+.budget-assumptions { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: .75rem 1rem; margin-bottom: 1rem; padding: 1rem; }
+.budget-assumptions > div { flex: 1 1 34rem; }
+.budget-assumptions h2 { font-size: 1.12rem; margin-bottom: .35rem; }
+#budget-assumptions { font-size: .87rem; color: var(--muted); line-height: 1.6; }
+.budget-form-body { padding: 1rem 1rem 0; }
+.budget-form-actions { position: sticky; bottom: 0; padding: .65rem 1rem; background: var(--paper); border-top: 1px solid var(--line); text-align: right; }
+.budget-options { display: flex; flex-wrap: wrap; gap: .45rem 1rem; }
+.budget-options label, .budget-tow-fields label { font-size: .84rem; }
+.budget-options label, .budget-tow-fields .brake-options label { display: inline-flex; gap: .4rem; align-items: center; }
+#budget-loan-fields, .budget-tow-fields { margin-top: .75rem; }
+.budget-tow-fields { border: 0; padding: 0; margin-inline: 0; min-width: 0; }
+.budget-tow-fields .brake-options { margin-block: .75rem; }
+.budget-custom-weight { display: block; margin-top: .5rem; }
+#assumptions-dialog { width: min(760px, calc(100% - 24px)); }
+@media (max-width: 560px) {
+  #budget-form .dialog-grid { grid-template-columns: minmax(0, 1fr); }
+}
 .budget-overview { margin-bottom: 1rem; }
 .budget-overview-header { display: flex; justify-content: space-between; align-items: baseline; gap: .25rem .75rem; flex-wrap: wrap; padding: .8rem 1rem; }
 .budget-overview-header h2 { font-size: 1.14rem; }
@@ -347,8 +357,6 @@ thead .table-photo-button:focus-visible { outline-color: #ffce90; }
 .budget-car-description, .budget-car-warning { display: block; font-size: .73rem; font-weight: 500; color: var(--muted); }
 .budget-car-warning { color: var(--orange-dark); }
 @media (max-width: 760px) {
-  .budget-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .budget-mode { grid-column: 1/-1; }
   .vehicle-summary:has(.detail-photo) { grid-template-columns: 1fr; }
   .vehicle-budget-controls p { grid-column: 1/-1; }
 }

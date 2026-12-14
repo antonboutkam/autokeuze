@@ -30,17 +30,57 @@
     <noscript><p class="status">Schakel JavaScript in om de begroting te berekenen.</p></noscript>
     <div id="ready" hidden>
       <p id="budget-notice" class="status" role="status" hidden></p>
-      <form class="panel fields budget-controls" id="budget-form">
-        <label><span id="scenario-label">Scenario</span><select name="scenario" aria-labelledby="scenario-label"></select></label>
-        <label><span id="years-label">Gebruiksduur</span><span class="unit-input"><input type="number" name="years" min="0.08333333333333333" max="30" step="any" required aria-labelledby="years-label years-unit" aria-describedby="year-hint"><span id="years-unit">jaar</span></span></label>
-        <fieldset class="segmented budget-mode">
-          <legend>Weergave</legend>
-          <label><input type="radio" name="mode" value="cumulative" checked><span>T/m dit jaar</span></label>
-          <label><input type="radio" name="mode" value="annual"><span>Per jaar</span></label>
-        </fieldset>
-        <p id="year-hint" class="sr-only">Afgerond op hele maanden. Aanpassingen aan de gebruiksduur gelden op deze pagina.</p>
-      </form>
-      <div class="budget-assumptions"><p id="budget-assumptions"></p><a href="index.html#quick-settings">Uitgangspunten wijzigen</a></div>
+      <section class="panel budget-assumptions" aria-labelledby="assumptions-title">
+        <div><h2 id="assumptions-title">Uitgangspunten</h2><p id="budget-assumptions"></p></div>
+        <button type="button" class="button outline" id="open-assumptions" aria-haspopup="dialog" aria-controls="assumptions-dialog">Uitgangspunten wijzigen</button>
+      </section>
+      <dialog id="assumptions-dialog" aria-labelledby="assumptions-dialog-title">
+        <div class="dialog-header"><h2 id="assumptions-dialog-title">Uitgangspunten wijzigen</h2><button class="button outline" id="cancel-assumptions" type="button">Annuleren</button></div>
+        <form id="budget-form">
+          <div class="budget-form-body">
+            <fieldset class="settings-block"><legend>Aankoop en gebruik</legend>
+              <div class="fields dialog-grid" id="budget-purchase-fields"></div>
+            </fieldset>
+            <fieldset class="settings-block"><legend>Financiering</legend>
+              <div class="budget-options">
+                <label><input type="radio" name="finance" value="yes"> Ja, lenen mag</label>
+                <label><input type="radio" name="finance" value="no"> Nee, alleen eigen geld</label>
+              </div>
+              <div class="fields dialog-grid" id="budget-loan-fields"></div>
+            </fieldset>
+            <fieldset class="settings-block"><legend>Caravan</legend>
+              <label class="check"><input type="checkbox" name="onlyTow"> De auto moet mijn Knaus kunnen trekken</label>
+              <fieldset class="budget-tow-fields" id="budget-tow-fields"><legend>Gewicht van de Knaus</legend>
+                <div class="budget-options">
+                  <label><input type="radio" name="weight" value="641"> 641 kg · leeg</label>
+                  <label><input type="radio" name="weight" value="750"> 750 kg · schatting</label>
+                  <label><input type="radio" name="weight" value="900"> 900 kg · maximaal beladen</label>
+                  <label><input type="radio" name="weight" value="custom"> Eigen gewicht</label>
+                </div>
+                <label class="budget-custom-weight">Eigen gewicht (kg) <input name="customKg" type="number" min="0" max="100000" step="1" required></label>
+                <fieldset class="brake-options"><legend>Rem van de caravan</legend>
+                  <label><input type="radio" name="brakeType" value="unknown"> Onbekend</label>
+                  <label><input type="radio" name="brakeType" value="braked"> Geremd</label>
+                  <label><input type="radio" name="brakeType" value="unbraked"> Ongeremd</label>
+                </fieldset>
+                <label class="check"><input type="checkbox" name="includeUnknown"> Toon ook auto’s waarvan de geschiktheid nog onbekend is</label>
+              </fieldset>
+            </fieldset>
+            <fieldset class="settings-block"><legend>Brandstof en laden</legend>
+              <div class="fields dialog-grid" id="budget-energy-fields"></div><p id="budget-public-share"></p>
+            </fieldset>
+            <fieldset class="settings-block"><legend>Belasting en verzekering</legend>
+              <div class="fields dialog-grid" id="budget-tax-fields"></div>
+            </fieldset>
+            <fieldset class="settings-block"><legend>Begrotingstabel</legend>
+              <div class="fields dialog-grid"><label>Scenario<select name="scenario"></select></label>
+                <label>Weergave<select name="mode"><option value="cumulative">Tot en met het jaar</option><option value="annual">Per jaar</option></select></label>
+              </div>
+            </fieldset>
+          </div>
+          <div class="budget-form-actions"><button type="submit" class="button accent">Toepassen en tabel bekijken</button></div>
+        </form>
+      </dialog>
       <p id="budget-feedback" class="sr-only" role="status"></p>
       <div id="budget-result"></div>
       <nav class="rdw-pagination" id="budget-pages" hidden aria-label="Begrotingspagina’s"><button type="button" class="button outline" id="budget-prev">Vorige</button><span id="budget-page"></span><button type="button" class="button outline" id="budget-next">Volgende</button></nav>
