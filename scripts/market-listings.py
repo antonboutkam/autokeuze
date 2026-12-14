@@ -368,29 +368,48 @@ def refresh_locked(args, cars):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--list-vehicles', action='store_true', help='Toon beschikbare zoekprofielen')
     parser.add_argument('--vehicle', help='id uit vehicle_examples')
     parser.add_argument('--provider', choices=NAMES, help='mp = Marktplaats, as24 = AutoScout24')
     mode = parser.add_mutually_exclusive_group()
-    mode.add_argument('--public-search', action='store_true', help='één kleine persoonlijke zoekactie zonder sleutel')
+    mode.add_argument('--public-search', action='store_true', help='Zoek zonder sleutel, standaard bij beide bronnen')
     mode.add_argument('--search', action='store_true', help='één zoekpagina via de gekozen API, controleer de resultaten')
     parser.add_argument('--refresh', action='store_true', help='bestaande voorbeelden op hun detailpagina hercontroleren')
     parser.add_argument('--legacy', action='store_true', help='bestaande redactionele voorbeelden opnieuw controleren')
     parser.add_argument('--url', action='append', default=[], help='controleer een individuele advertentielink, herhaalbaar')
     parser.add_argument('--output', type=Path, default=DATA/'market-listings.json')
     args = parser.parse_args()
+    if args.list_vehicles:
+        with open(DATA / 'cars.json') as f:
+            examples = json.load(f)['vehicle_examples']
+        for car in examples:
+            if car['id'] in PROFILES:
+                ident = car['identification']
+                print(f"{car['id']}  {ident['make']} {ident['model']} {ident['model_year']}")
+        return 0
     if args.public_search and (args.refresh or args.legacy or args.url):
         parser.error('--public-search is één losse zoekactie per voertuig en bron')
     if not any((args.search, args.public_search, args.refresh, args.legacy, args.url)):
         parser.error('kies --public-search, --search, --refresh, --legacy of --url')
-    try:
-        status = update(args)
-        if args.output.resolve() == DATA/'market-listings.json':
-            subprocess.run([sys.executable, ROOT/'scripts/build-comparison-db.py'], check=True)
-            subprocess.run([sys.executable, ROOT/'scripts/listing-photos.py', '--missing'], check=False)
-        return status
-    except (OSError, ValueError, KeyError, requests.RequestException) as e:
-        print(e, file=sys.stderr)
-        return 2
+    providers = tuple(NAMES) if args.public_search and not args.provider else (args.provider,)
+    status = 0
+    published = False
+    for provider in providers:
+        args.provider = provider
+        try:
+            status = max(status, update(args))
+            published = True
+        except (OSError, ValueError, KeyError, requests.RequestException) as error:
+            print(f"{NAMES.get(provider, 'Aanbod')}: {error}", file=sys.stderr)
+            status = 2
+    if published and args.output.resolve() == DATA/'market-listings.json':
+        tasks = [[sys.executable, ROOT/'scripts/listing-photos.py', '--missing']]
+        if (ROOT/'.env').is_file() and (DATA/'rdw/index.json').is_file():
+            tasks.insert(0, [sys.executable, ROOT/'scripts/build-comparison-db.py'])
+        for command in tasks:
+            if subprocess.run(command).returncode:
+                status = 2
+    return status
 
 
 if __name__ == '__main__':

@@ -1,24 +1,22 @@
 #!/usr/bin/env python3
-"""Build a licensed, locally cached model-family photo catalogue from Wikimedia."""
+"""Koppel modelfoto’s aan Wikimedia. Bewaar bron-URL, afmetingen, auteur en licentie."""
 
 import fcntl
 import hashlib
-import io
+import argparse
 import json
 import re
 import time
 import unicodedata
-from concurrent.futures import ThreadPoolExecutor
+from urllib.parse import urlsplit, urlunsplit
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 
 import requests
 from bs4 import BeautifulSoup
-from PIL import Image, ImageOps
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "public_html/data"
-ASSETS = ROOT / "public_html/assets/cars/models"
 CACHE = ROOT / "tmp/model-photo-cache"
 HEADERS = {"User-Agent": "Autokeuze/1.0 (personal car comparison)"}
 BRANDS = {
@@ -289,8 +287,6 @@ FAMILY_FILES = {
 
 def thumbnail(meta):
     file, info = meta
-    tag = hashlib.sha256(file.encode()).hexdigest()[:20]
-    path = ASSETS / (tag + ".webp")
     ext = {
         k: BeautifulSoup(v["value"], "html.parser").get_text(" ", strip=True)
         for k, v in info.get("extmetadata", {}).items()
@@ -304,7 +300,8 @@ def thumbnail(meta):
         return None
     if not ext.get("Artist") and license not in ("Public domain", "CC0"):
         return None
-    if "/wikipedia/commons/" not in info.get("thumburl", ""):
+    url = urlsplit(info.get("thumburl", ""))
+    if url.scheme != "https" or url.netloc not in {"thumb.wikimedia.org", "upload.wikimedia.org"} or not url.path.startswith("/wikipedia/commons/"):
         return None
     license_url = ext.get("LicenseUrl") or (
         "https://creativecommons.org/publicdomain/mark/1.0/" if license == "Public domain" else ""
@@ -313,27 +310,11 @@ def thumbnail(meta):
         ("http://creativecommons.org/", "https://creativecommons.org/", "//creativecommons.org/")
     ):
         return None
-    try:
-        if not path.exists():
-            r = requests.get(info["thumburl"], headers=HEADERS, timeout=18)
-            if r.status_code in (429, 503):
-                time.sleep(max(5, int(r.headers.get("Retry-After", "12"))) + 1)
-                r = requests.get(info["thumburl"], headers=HEADERS, timeout=18)
-            r.raise_for_status()
-            with Image.open(io.BytesIO(r.content)) as original:
-                image = ImageOps.exif_transpose(original).convert("RGB")
-                image.thumbnail((600, 500))
-                if min(image.size) < 90:
-                    return None
-                out = io.BytesIO()
-                image.save(out, format="WEBP", quality=78)
-                write(path, out.getvalue())
-        with Image.open(path) as image:
-            width, height = image.size
-    except (requests.RequestException, OSError):
+    width, height = info.get("thumbwidth"), info.get("thumbheight")
+    if not all(isinstance(n, int) and n >= 90 for n in (width, height)):
         return None
     return file, dict(
-        asset="models/" + tag,
+        imageUrl=urlunsplit((url.scheme, url.netloc, url.path, "", "")),
         description=file.rsplit(".", 1)[0].replace("_", " "),
         author=ext.get("Artist", ""),
         title=file,
@@ -367,9 +348,8 @@ def load_files(groups, photos):
             for p in result["query"]["pages"].values()
             if p.get("imageinfo")
         ]
-        with ThreadPoolExecutor(3) as pool:
-            photos.update(row for row in pool.map(thumbnail, args) if row)
-        print(f"{len(photos)} lokale foto’s beschikbaar", flush=True)
+        photos.update(row for row in map(thumbnail, args) if row)
+        print(f"{len(photos)} bronfoto’s beschikbaar", flush=True)
 
 
 def collect():
@@ -567,6 +547,7 @@ def collect():
 
 
 if __name__ == "__main__":
+    argparse.ArgumentParser(description=__doc__).parse_args()
     with open(__file__, "rb") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
         collect()

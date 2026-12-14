@@ -22,3 +22,13 @@ test('overlappende productiejaren vallen terug op de modelreeks', () => {
   assert.equal(lookup(2016).family,true)
   assert.equal(lookup(2018).asset,'nieuw')
 })
+
+test('een Wikimedia-bronfoto houdt het bijschrift van een modelfoto', async () => {
+  const { modelPhoto } = await import('../public_html/assets/view.mjs')
+  const car = { id:'honda_jazz_2014_14', kind:'example', year:2014, model:{make:'Honda', name:'Jazz'} }
+  const html = modelPhoto(car)
+  assert.match(html, /<img src="https:\/\/(thumb|upload)\.wikimedia\.org\//)
+  assert.match(html, /Modelfoto/)
+  assert.match(html, /creativecommons\.org/)
+  assert.doesNotMatch(html, /Advertentiefoto/)
+})

@@ -381,6 +381,21 @@
     },
     {
       "vehicle_id": "toyota_aygo_2010_10_comfort",
+      "source": "AutoScout24",
+      "title": "Toyota Aygo 1.0-12V Comfort",
+      "url": "https://www.autoscout24.nl/aanbod/toyota-aygo-1-0-12v-comfort-apk-geldig-t-m-13-05-2027-mult-benzine-zwart-cat_ma70gr201443ge1214va3888mt12928tr483278-c614dd9d-a037-4bfe-9684-c8ebd37bb7f3",
+      "price_eur": 1595,
+      "year": 2010,
+      "condition": "used",
+      "odometer_km": 206120,
+      "observed_at": "2026-12-14",
+      "status": "active",
+      "verification_method": "public_detail_page",
+      "match_quality": "comparable",
+      "comparison_note": "Uitrusting en tellerstand kunnen verschillen van het rekenvoorbeeld."
+    },
+    {
+      "vehicle_id": "toyota_aygo_2010_10_comfort",
       "source": "Marktplaats",
       "title": "Toyota Aygo 1.0-12V Comfort Nwe APK airco (bj 2010)",
       "url": "https://www.marktplaats.nl/v/auto-s/toyota/m2473345441-toyota-aygo-1-0-12v-comfort-nwe-apk-airco-bj-2010",

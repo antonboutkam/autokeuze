@@ -1,0 +1,17 @@
+#!/bin/sh
+# Zonder argumenten verschijnen de beschikbare zoekprofielen.
+set -eu
+script_dir=$(dirname "$0")
+if [ "$#" -eq 0 ]; then
+    exec python3 "$script_dir/market-listings.py" --list-vehicles
+fi
+case "$1" in
+    -h|--help)
+        echo "Gebruik: $0 [voertuig-id [--provider mp|as24] [--output bestand.json]]"
+        echo "Zonder argumenten toont het script alle beschikbare zoekprofielen."
+        exit 0
+        ;;
+esac
+vehicle=$1
+shift
+exec python3 "$script_dir/market-listings.py" --public-search --vehicle "$vehicle" "$@"

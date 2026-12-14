@@ -98,6 +98,6 @@ De twee prijscollectors zoeken na een reguliere import ook de ontbrekende foto�
 
 ### Foto’s voor de landelijke modelvergelijking
 
-Met `python3 scripts/collect-model-photos.py` werk je de fotocatalogus bij vanuit de projectmap. Het script gebruikt requests, BeautifulSoup en Pillow. Het leest de modellen uit de actuele vergelijkingsdatabase-export en vraagt de afbeeldingen en licentiegegevens op bij Wikipedia en Wikimedia Commons. Gedownloade WebP-bestanden staan in `public_html/assets/cars/models`. De koppelingen en naamsvermelding staan in `public_html/data/model-photos.json`. Bronantwoorden worden tijdelijk bewaard in `tmp`.
+Werk de fotocatalogus bij met `python3 scripts/collect-model-photos.py`. Het script leest de modellen uit de vergelijking en controleert de auteur, licentie, afmetingen en bron van elke Wikimedia-thumbnail. In `public_html/data/model-photos.json` staan de modelkoppelingen en bron-URL’s. De browser laadt de afbeelding bij Wikimedia. API-antwoorden worden tijdelijk bewaard in `tmp`.
 
 De vergelijker geeft voorrang aan een gecontroleerde voorbeeldfoto voor de uitvoering of carrosserie. Bij een eenduidige productieperiode kan hij een foto van de generatie tonen. In overige gevallen draagt de foto het bijschrift ‘Voorbeeld van de modelreeks’. Daarbij kunnen bouwjaar, carrosserie en uitvoering afwijken. De echte foto bij een individuele advertentie behoudt voorrang.

@@ -69,14 +69,15 @@ function photoFor(car) {
 
 function photoImage(id, photo, lazy = true) {
   if (photo.src) return `<img src="${escape(photo.src)}" referrerpolicy="no-referrer" alt="${escape(photo.description)}" ${lazy ? 'loading="lazy" ' : ''}decoding="async">`
-  return `<img src="assets/cars/${escape(photo.asset ?? id)}.webp" alt="${escape(photo.description)}" width="${photo.width}" height="${photo.height}" ${lazy ? 'loading="lazy" ' : ''}decoding="async">`
+  const url = photo.imageUrl ?? `assets/cars/${photo.asset ?? id}.webp`
+  return `<img src="${escape(url)}" referrerpolicy="no-referrer" alt="${escape(photo.description)}" width="${photo.width}" height="${photo.height}" ${lazy ? 'loading="lazy" ' : ''}decoding="async">`
 }
 
 function photoCredit(photo) {
   if (photo.src) return `Advertentiefoto via <a href="${escape(photo.source)}" target="_blank" rel="noopener">${escape(photo.provider)}</a>`
   const source = `<a href="${escape(photo.source)}" title="${escape(photo.title)}" target="_blank" rel="noopener">Wikimedia Commons</a>`
   const license = `<a href="${escape(photo.licenseUrl)}" target="_blank" rel="noopener">${escape(photo.license)}</a>`
-  return `Foto van ${escape(photo.author)} · ${source} · ${license}. Verkleind en opgeslagen als WebP.`
+  return `Foto van ${escape(photo.author)} · ${source} · ${license}.`
 }
 
 export function offerThumbnail(offer) {

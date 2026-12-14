@@ -9,6 +9,23 @@ python3 -m http.server 8080 --bind 127.0.0.1 --directory public_html
 
 Open http://127.0.0.1:8080/. De demo bevat modelvoorbeelden en een landelijke vergelijkingsselectie. Eigen voertuigen, kostenhistorie en persoonlijke keuzes worden lokaal beheerd. De volledige technische RDW-catalogus kun je apart opbouwen met de instructies hieronder.
 
+## Voertuigen zoeken en foto’s toevoegen
+
+Voer deze commando’s uit in de projectmap met Python 3, requests, beautifulsoup4 en Pillow. Installeer ontbrekende pakketten indien nodig via `python3 -m pip install requests beautifulsoup4 Pillow` in een virtuele omgeving.
+
+```bash
+./scripts/zoek-voertuigen
+./scripts/zoek-voertuigen toyota_aygo_2010_10_comfort
+./scripts/zoek-voertuigen toyota_aygo_2010_10_comfort --provider mp
+python3 scripts/collect-motor-prices.py --model skoda/fabia --per-model 3
+python3 scripts/listing-photos.py --missing
+python3 scripts/collect-model-photos.py
+```
+
+Zonder argumenten toont het zoekscript de ondersteunde profielen. Met een profiel doorzoekt het de openbare zoek-API van Marktplaats en de openbare zoekpagina van AutoScout24. Met `--provider mp` of `--provider as24` kies je één bron. Het controleert de detailpagina’s en koppelt de passende advertenties aan het model. Een volledige run ververst ook de fotokoppelingen. Met een lokale databaseconfiguratie en RDW-import wordt ook de landelijke vergelijking herbouwd. Voor een afzonderlijke zoekproef gebruik je `--output /tmp/zoekproef.json`.
+
+De AutoTrack-collector zoekt ook op merk/model buiten de vaste zoekprofielen. De reguliere import hiervan vereist de lokale RDW- en database-inrichting. Bij `listing-photos.py` hercontroleer je alle advertentiefoto’s door `--missing` weg te laten. De detailpagina gebruikt de afbeelding bij de aanbieder, of een herkenbaar gelabelde modelfoto wanneer die beschikbaar is. Bij verdwenen bronbeelden kan een volgende controle een nieuwe URL vinden.
+
 ## Gebruik
 
 - Stel de kilometers, gebruiksperiode en eigen inleg in en open **Alle instellingen** voor budgetten, rente, looptijd, laadprijzen en vaste lasten. Een leeg prijs- of renteveld gebruikt de waarde uit het gekozen scenario.
@@ -62,7 +79,7 @@ De detailpagina koppelt gevonden occasions in `public_html/data/market-listings.
 
 `public_html/data/cars.json` is een ongewijzigde kopie van `tmp/autovergelijker_nederland.json`. De app ondersteunt `schema_version` 1.x.x. Extra velden blijven bij import en export behouden. De omzetting van brongegevens voor de berekening staat in `public_html/assets/dataset.mjs`.
 
-De kaarten, autodetails, begroting en RDW-modelzoeker tonen beschikbare foto’s. Bij een advertentie krijgt de foto van de aanbieder voorrang. Voorbeeldauto’s en RDW-profielen gebruiken lokaal opgeslagen modelfoto’s. Het bijschrift vermeldt wanneer alleen de modelreeks als geheel is afgebeeld. De bron, fotograaf en licentie staan bij de foto. Zie [foto’s voor de landelijke modelvergelijking](docs/ADD-CARS.md#fotos-voor-de-landelijke-modelvergelijking) voor de import.
+De kaarten, autodetails, begroting en RDW-modelzoeker tonen beschikbare foto’s. Bij een advertentie krijgt de foto van de aanbieder voorrang. Voorbeeldauto’s en RDW-profielen laden de modelfoto bij Wikimedia. Het bijschrift vermeldt wanneer alleen de modelreeks als geheel is afgebeeld. De bron, fotograaf en licentie staan bij de foto. Zie [foto’s voor de landelijke modelvergelijking](docs/ADD-CARS.md#fotos-voor-de-landelijke-modelvergelijking) voor de import.
 
 Gebruik voor een advertentie `listing_template` als voorbeeld en plaats de nieuwe record in `listings`. Verwijs met `base_vehicle_id` naar de bestaande `id` in `vehicle_examples`. Gebruik een unieke advertentie-ID, `record_type: "verified_listing"` en een HTTP(S)-link in `url`. Bewaar de vraagprijs onder `asking_price_eur`, de kilometerstand onder `odometer_km` en een geldige controledatum onder `checked_on`. Laat onbekende gegevens leeg of gebruik `null`.
 
